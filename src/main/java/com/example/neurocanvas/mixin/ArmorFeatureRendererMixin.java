@@ -4,6 +4,7 @@ import com.example.neurocanvas.client.NeuroCanvasClient;
 import com.example.neurocanvas.fx.ModelFx;
 import com.example.neurocanvas.module.Shimmer;
 import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.feature.ArmorFeatureRenderer;
 import net.minecraft.client.util.math.MatrixStack;
@@ -36,15 +37,22 @@ public abstract class ArmorFeatureRendererMixin {
         neurocanvas$currentEntity = null;
     }
 
-    @Redirect(method = "renderArmorParts", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/RenderLayer;getArmorCutoutNoCull(Lnet/minecraft/util/Identifier;)Lnet/minecraft/client/render/RenderLayer;"), require = 0)
-    private RenderLayer neurocanvas$redirectArmorLayer(Identifier texture) {
+    @org.spongepowered.asm.mixin.gen.Invoker("getArmorTexture")
+    public abstract Identifier neurocanvas$callGetArmorTexture(net.minecraft.item.ArmorItem item, boolean secondLayer, String overlay);
+
+    @Inject(method = "renderArmorParts", at = @At("HEAD"), cancellable = true, require = 0)
+    private void neurocanvas$overrideArmorParts(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light,
+                                                net.minecraft.item.ArmorItem item, net.minecraft.client.render.entity.model.BipedEntityModel<?> model,
+                                                boolean secondLayer, float red, float green, float blue, String overlay, CallbackInfo ci) {
         if (com.example.neurocanvas.fx.ModelFx.isDrawing() && neurocanvas$currentEntity != null) {
+            Identifier texture = neurocanvas$callGetArmorTexture(item, secondLayer, overlay);
             RenderLayer custom = com.example.neurocanvas.fx.ModelFx.override(neurocanvas$currentEntity, texture);
             if (custom != null) {
-                return custom;
+                VertexConsumer vertexConsumer = vertexConsumers.getBuffer(custom);
+                model.render(matrices, vertexConsumer, light, net.minecraft.client.render.OverlayTexture.DEFAULT_UV, red, green, blue, 1.0F);
+                ci.cancel();
             }
         }
-        return RenderLayer.getArmorCutoutNoCull(texture);
     }
 
     @Inject(method = "renderTrim", at = @At("HEAD"), cancellable = true, require = 0)
