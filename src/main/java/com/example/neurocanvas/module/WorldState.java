@@ -90,6 +90,19 @@ public final class WorldState {
         }
     }
 
+    public boolean wasAttacked(LivingEntity e, long windowMs) {
+        long now = System.currentTimeMillis();
+        if (e == target && now - targetTime < windowMs) {
+            return true;
+        }
+        for (Attacked a : attacked) {
+            if (a.entity == e && now - a.time < windowMs) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** An entity is leaving the world: it counts as a kill when it is dead, or when you hit it moments ago and it vanishes close by. */
     public void onRemoved(LivingEntity e) {
         net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();

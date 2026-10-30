@@ -348,6 +348,9 @@ public final class FakePlayer extends Module {
         fake.setHealth(Math.max(0f, fake.getHealth() - damage));
         fake.hurtTime = 10;
         fake.maxHurtTime = 10;
+        if (fake.isDead()) {
+            NeuroCanvasClient.state().onDeathStatus(fake);
+        }
 
         if (knockback.on()) {
             double kx = attacker.getX() - fake.getX();

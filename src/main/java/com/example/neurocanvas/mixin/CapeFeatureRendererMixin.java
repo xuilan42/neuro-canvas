@@ -19,6 +19,10 @@ public abstract class CapeFeatureRendererMixin {
     private void neurocanvas$hideCape(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light,
                                       AbstractClientPlayerEntity player, float limbAngle, float limbDistance, float tickDelta,
                                       float animationProgress, float headYaw, float headPitch, CallbackInfo ci) {
+        if (com.example.neurocanvas.fx.ModelFx.isDrawing()) {
+            ci.cancel();
+            return;
+        }
         if (NeuroCanvasClient.modules() != null && NeuroCanvasClient.modules().get(Capes.class).hidesCape(player)) {
             ci.cancel();
         }

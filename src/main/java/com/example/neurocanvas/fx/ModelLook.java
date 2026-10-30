@@ -41,7 +41,10 @@ public final class ModelLook {
                         .program(new RenderPhase.ShaderProgram(ModelLook::program))
                         .texture(new RenderPhase.Texture(t, false, false))
                         .transparency(RenderPhase.TRANSLUCENT_TRANSPARENCY)
-                        .build(true)));
+                        .cull(RenderPhase.DISABLE_CULLING)
+                        .depthTest(RenderPhase.LEQUAL_DEPTH_TEST)
+                        .writeMaskState(RenderPhase.ALL_MASK)
+                        .build(false)));
     }
 
     private static ShaderProgram program() {

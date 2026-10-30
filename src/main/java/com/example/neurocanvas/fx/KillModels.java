@@ -46,6 +46,14 @@ public final class KillModels {
         return !list.isEmpty();
     }
 
+    /** True when the shader for the given model style is available. */
+    public static boolean possible(int style) {
+        if (style == HOLOGRAM) {
+            return Shaders.get("neuro_ghost") != null;
+        }
+        return ModelLook.available();
+    }
+
     /** True when the shader that all the model looks use can be built (without it the module falls back to particles). */
     public static boolean possible() {
         return ModelLook.available();
@@ -66,7 +74,9 @@ public final class KillModels {
 
     public void clear() {
         for (Active a : list) {
-            ModelFx.show(a.e);
+            if (a.e != null) {
+                ModelFx.show(a.e);
+            }
         }
         list.clear();
     }
@@ -82,9 +92,13 @@ public final class KillModels {
             float sec = (now - a.start) / 1000f;
             float total = SECONDS[a.style];
             if (sec >= total || a.e == null) {
-                ModelFx.show(a.e);
+                if (a.e != null && a.e.isRemoved()) {
+                    ModelFx.show(a.e);
+                }
                 list.remove(i);
-                finish.done(a.style, a.e, a.pos);
+                if (finish != null && a.e != null) {
+                    finish.done(a.style, a.e, a.pos);
+                }
                 continue;
             }
             float p = sec / total;

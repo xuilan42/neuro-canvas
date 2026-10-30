@@ -75,13 +75,10 @@ public final class KillEffects extends Module implements WorldState.CombatListen
         long now = mc.world.getTime();
         seen.values().removeIf(t -> now - t > 30 || now < t);
         int mode = whose.index();
-        if (mode == 0) {
-            watched.clear();
-            return;
-        }
         java.util.Map<Integer, LivingEntity> current = new java.util.HashMap<>();
         for (net.minecraft.entity.Entity en : mc.world.getEntities()) {
             if (!(en instanceof LivingEntity e) || e == mc.player || e instanceof net.minecraft.entity.decoration.ArmorStandEntity
+                    || mode == 0 && !com.example.neurocanvas.client.NeuroCanvasClient.state().wasAttacked(e, 15000)
                     || mode == 1 && !(e instanceof net.minecraft.entity.player.PlayerEntity)
                     || e.squaredDistanceTo(mc.player) > 48 * 48 || Teams.ignores(e)) {
                 continue;
@@ -90,7 +87,7 @@ public final class KillEffects extends Module implements WorldState.CombatListen
             if (e.hurtTime > 0) {
                 hurtAt.put(e.getId(), now);
             }
-            if (e.isDead() && seen.putIfAbsent(e.getId(), now) == null) {
+            if ((e.isDead() || e.getHealth() <= 0) && seen.putIfAbsent(e.getId(), now) == null) {
                 trace(e, "health reached zero");
                 play(e);
             }
@@ -122,9 +119,10 @@ public final class KillEffects extends Module implements WorldState.CombatListen
             }
         }
         // The effects that change the dead body itself keep its model; without the shader they fall back to particles.
-        if ((s == 18 || s >= 20 && s <= 22) && com.example.neurocanvas.fx.KillModels.possible()) {
+        int modelStyle = s == 18 ? com.example.neurocanvas.fx.KillModels.ICE : s - 20 + 1;
+        if ((s == 18 || s >= 20 && s <= 22) && com.example.neurocanvas.fx.KillModels.possible(modelStyle)) {
             models.attach(fx);
-            models.start(e, s == 18 ? com.example.neurocanvas.fx.KillModels.ICE : s - 20 + 1);
+            models.start(e, modelStyle);
             return;
         }
         if (s == 20 || s == 21 || s == 22) {
@@ -236,12 +234,14 @@ public final class KillEffects extends Module implements WorldState.CombatListen
         }
     }
 
+    private double curEx, curEy, curEz, curW = 0.6, curH = 1.8;
+
     private FxParticles.P inBody(LivingEntity e) {
-        return base(e.getX() + (rnd() - 0.5) * e.getWidth(), e.getY() + rnd() * e.getHeight(), e.getZ() + (rnd() - 0.5) * e.getWidth());
+        return base(curEx + (rnd() - 0.5) * curW, curEy + rnd() * curH, curEz + (rnd() - 0.5) * curW);
     }
 
     private void outward(FxParticles.P p, LivingEntity e, double speed, double up) {
-        double dx = p.x - e.getX(), dz = p.z - e.getZ();
+        double dx = p.x - curEx, dz = p.z - curEz;
         double len = Math.max(0.05, Math.hypot(dx, dz));
         double th = rnd() * Math.PI * 2;
         double v = speed * (0.6 + 0.8 * rnd());
@@ -256,9 +256,18 @@ public final class KillEffects extends Module implements WorldState.CombatListen
 
     /** The effects that only use particles: the same bounding box, each with its own motion. */
     private void extra(int s, LivingEntity e) {
+        extra(s, e, null);
+    }
+
+    private void extra(int s, LivingEntity e, net.minecraft.util.math.Vec3d at) {
         int n = (int) count.value;
-        double ex = e.getX(), ey = e.getY(), ez = e.getZ();
-        double h = e.getHeight();
+        curEx = at != null ? at.x : (e != null ? e.getX() : 0);
+        curEy = at != null ? at.y : (e != null ? e.getY() : 0);
+        curEz = at != null ? at.z : (e != null ? e.getZ() : 0);
+        curH = e != null ? e.getHeight() : 1.8;
+        curW = e != null ? e.getWidth() : 0.6;
+        double ex = curEx, ey = curEy, ez = curEz;
+        double h = curH;
         switch (s) {
             case 4 -> { // ash: flakes that drift away on the wind, one after another
                 for (int i = 0; i < n * 5; i++) {
@@ -636,14 +645,15 @@ public final class KillEffects extends Module implements WorldState.CombatListen
                 if (st == com.example.neurocanvas.fx.KillModels.ICE) {
                     instantShards = true;
                     try {
-                        extra(18, e);
+                        extra(18, e, pos);
                     } finally {
                         instantShards = false;
                     }
                 } else if (st == com.example.neurocanvas.fx.KillModels.IMPLODE) {
-                    extra(14, e);
+                    extra(14, e, pos);
                 }
             });
+            com.example.neurocanvas.fx.Shaders.finish();
         }
         RenderSystem.enableDepthTest();
         RenderSystem.depthMask(false);

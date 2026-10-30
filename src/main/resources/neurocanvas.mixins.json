@@ -35,6 +35,7 @@
     "PlayerEntityRendererMixin",
     "PlayerEntityModelMixin",
     "CapeFeatureRendererMixin",
+    "HeldItemFeatureRendererMixin",
     "GameRendererMixin",
     "GlintProgramMixin",
     "HeldItemRendererMixin",

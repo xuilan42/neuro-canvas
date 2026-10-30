@@ -31,12 +31,19 @@ public final class ModelFx {
     private static boolean drawing;
     private static final java.util.Map<Integer, Long> HIDDEN = new java.util.HashMap<>();
 
+    public static boolean isDrawing() {
+        return drawing;
+    }
+
     /** Hides the real body of a creature (its own death animation) for a while, so a copy drawn by us replaces it. */
     public static void hide(LivingEntity e, long millis) {
         HIDDEN.put(e.getId(), System.currentTimeMillis() + millis);
     }
 
     public static void show(LivingEntity e) {
+        if (e == null) {
+            return;
+        }
         HIDDEN.remove(e.getId());
     }
 
@@ -76,6 +83,9 @@ public final class ModelFx {
      * hurt flash are switched off for the moment of drawing).
      */
     public static void draw(LivingEntity entity, RenderEnv env, Vec3d pos, float yaw, float scale, Look look) {
+        if (entity == null) {
+            return;
+        }
         MinecraftClient mc = MinecraftClient.getInstance();
         EntityRenderDispatcher dispatcher = mc.getEntityRenderDispatcher();
         MatrixStack ms = new MatrixStack();
@@ -87,14 +97,26 @@ public final class ModelFx {
         drawing = true;
         int death = entity.deathTime;
         int hurt = entity.hurtTime;
+        float prevBodyYaw = entity.prevBodyYaw;
+        float bodyYaw = entity.bodyYaw;
+        float prevHeadYaw = entity.prevHeadYaw;
+        float headYaw = entity.headYaw;
         entity.deathTime = 0;
         entity.hurtTime = 0;
+        entity.prevBodyYaw = yaw;
+        entity.bodyYaw = yaw;
+        entity.prevHeadYaw = yaw;
+        entity.headYaw = yaw;
         try {
             ms.translate(pos.x - env.cam().x, pos.y - env.cam().y, pos.z - env.cam().z);
             ms.scale(scale, scale, scale);
             dispatcher.render(entity, 0, 0, 0, yaw, env.tickDelta(), ms, consumers, LightmapTextureManager.MAX_LIGHT_COORDINATE);
             consumers.draw();
         } finally {
+            entity.prevBodyYaw = prevBodyYaw;
+            entity.bodyYaw = bodyYaw;
+            entity.prevHeadYaw = prevHeadYaw;
+            entity.headYaw = headYaw;
             entity.deathTime = death;
             entity.hurtTime = hurt;
             drawing = false;
