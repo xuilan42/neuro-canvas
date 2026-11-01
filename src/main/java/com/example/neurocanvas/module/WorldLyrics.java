@@ -18,6 +18,7 @@ import java.util.regex.Pattern;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.texture.AbstractTexture;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.util.Identifier;
@@ -143,6 +144,9 @@ public final class WorldLyrics extends Module {
     private final Setting offset = add(Setting.number("Lyrics offset (s)", -5, 5, 0));
     private final Setting showPlayer = add(Setting.bool("Show player", true));
     private final Setting musicIcon = add(Setting.bool("Music icon in the player", true));
+    private final Setting toastEnabled = add(Setting.bool("Toast on track change", true));
+    private final Setting toastSide = add(Setting.choice("Toast position", 0, "Top right", "Top left", "Bottom right", "Bottom left"));
+    private final Setting toastDuration = add(Setting.number("Toast duration (s)", 2, 10, 4));
     private final Setting song = add(Setting.choice("Song (songs folder)", 0, "(none)"));
     private final Setting layout = add(Setting.choice("Layout", 3, "Float around", "Ring", "Stage", "Scattered words"));
     private final Setting reveal = add(Setting.choice("Reveal", 1, "Whole line", "Word by word"));
@@ -206,11 +210,60 @@ public final class WorldLyrics extends Module {
     private String liveStatus = WAITING;
     private String artKey = "";
     private Identifier artId;
+    private String lastToastKey = "";
+    private long toastStartMs = 0;
+    private NowPlaying.Track toastTrack = null;
+    private Identifier toastArtId = null;
+    private double lastPosition = 0;
+
+    private boolean isToastActive() {
+        if (!enabled || source.index() != 0 || !toastEnabled.on() || toastTrack == null) {
+            return false;
+        }
+        long durationMs = (long) (toastDuration.value * 1000);
+        long elapsed = System.currentTimeMillis() - toastStartMs;
+        return elapsed >= 0 && elapsed < durationMs;
+    }
+
+    private void cleanupToastArt(MinecraftClient mc) {
+        if (toastArtId != null && !isToastActive()) {
+            if (toastArtId != artId) {
+                mc.getTextureManager().destroyTexture(toastArtId);
+            }
+            toastArtId = null;
+        }
+    }
+
+    private void checkToast(MinecraftClient mc, NowPlaying.Track t) {
+        if (t == null || !t.playing()) {
+            lastToastKey = "";
+            lastPosition = 0;
+            return;
+        }
+        double pos = NowPlaying.position();
+        if (pos < 1.0 && lastPosition > 5.0) {
+            lastToastKey = "";
+        }
+        lastPosition = pos;
+
+        if (!t.key().isEmpty() && !t.key().equals(lastToastKey)) {
+            lastToastKey = t.key();
+            toastStartMs = System.currentTimeMillis();
+            toastTrack = t;
+            if (toastArtId != null && toastArtId != artId) {
+                mc.getTextureManager().destroyTexture(toastArtId);
+            }
+            toastArtId = artId;
+        } else if (toastTrack != null && t.key().equals(toastTrack.key())) {
+            toastTrack = t;
+        }
+    }
 
     private void pollLive(MinecraftClient mc) {
         NowPlaying.Track t = NowPlaying.current();
         String key = t == null ? "" : t.key();
         if (key.equals(liveKey)) {
+            checkToast(mc, t);
             return;
         }
         liveKey = key;
@@ -219,6 +272,7 @@ public final class WorldLyrics extends Module {
         timed = true;
         lastIndex = -1;
         releaseArt(mc);
+        checkToast(mc, t);
         if (t == null) {
             liveStatus = WAITING;
             return;
@@ -245,9 +299,17 @@ public final class WorldLyrics extends Module {
     private void releaseArt(MinecraftClient mc) {
         artKey = "";
         if (artId != null) {
-            mc.getTextureManager().destroyTexture(artId);
+            if (toastArtId == artId && isToastActive()) {
+                // Keep texture alive for active toast; toastArtId will destroy it when toast completes.
+            } else {
+                mc.getTextureManager().destroyTexture(artId);
+                if (toastArtId == artId) {
+                    toastArtId = null;
+                }
+            }
             artId = null;
         }
+        cleanupToastArt(mc);
     }
 
     /** Covers come only from https hosts with a real name (never an address on this computer or the local network) or from a file the player wrote. */
@@ -324,10 +386,25 @@ public final class WorldLyrics extends Module {
             tex.setFilter(true, false);
             Identifier id = new Identifier("neurocanvas", "nowplaying/" + java.util.UUID.randomUUID());
             mc.getTextureManager().registerTexture(id, tex);
-            if (artId != null) {
-                mc.getTextureManager().destroyTexture(artId);
-            }
+            Identifier oldArtId = artId;
             artId = id;
+            boolean toastMatches = toastTrack != null && artKey.equals(toastTrack.key());
+            if (toastMatches) {
+                if (toastArtId != null && toastArtId != oldArtId && toastArtId != id) {
+                    mc.getTextureManager().destroyTexture(toastArtId);
+                }
+                toastArtId = id;
+            }
+            if (oldArtId != null) {
+                if (toastArtId == oldArtId && isToastActive()) {
+                    // Retain texture until toast completes
+                } else {
+                    mc.getTextureManager().destroyTexture(oldArtId);
+                    if (toastArtId == oldArtId) {
+                        toastArtId = null;
+                    }
+                }
+            }
         }));
     }
 
@@ -492,6 +569,7 @@ public final class WorldLyrics extends Module {
             cues.clear();
             floaters.clear();
             timed = live;
+            releaseArt(mc);
         }
         if (live) {
             if (enabled) {
@@ -512,7 +590,11 @@ public final class WorldLyrics extends Module {
             }
         }
         restart.set(0);
+        if (wasOn && !enabled) {
+            releaseArt(mc);
+        }
         wasOn = enabled;
+        cleanupToastArt(mc);
         if (mc.world == null) {
             floaters.clear();
             words.clear();
@@ -900,9 +982,119 @@ public final class WorldLyrics extends Module {
         }
     }
 
+    private void renderToast(DrawContext ctx, MinecraftClient mc) {
+        if (!toastEnabled.on() || toastTrack == null) {
+            return;
+        }
+        long durationMs = (long) (toastDuration.value * 1000);
+        long elapsed = System.currentTimeMillis() - toastStartMs;
+        if (elapsed < 0 || elapsed > durationMs) {
+            toastTrack = null;
+            cleanupToastArt(mc);
+            return;
+        }
+        double slide;
+        if (elapsed < 350) {
+            double t = elapsed / 350.0;
+            slide = 1.0 - Math.pow(1.0 - t, 3.0);
+        } else if (elapsed > durationMs - 350) {
+            double t = (durationMs - elapsed) / 350.0;
+            slide = Math.max(0.0, 1.0 - Math.pow(1.0 - t, 3.0));
+        } else {
+            slide = 1.0;
+        }
+        if (slide <= 0.001f) {
+            return;
+        }
+
+        ctx.getMatrices().push();
+        try {
+            if (HudLayout.current != 1f && HudLayout.current > 0f) {
+                float inv = 1f / HudLayout.current;
+                ctx.getMatrices().scale(inv, inv, 1f);
+            }
+
+            int tw = 236;
+            int th = 46;
+            int sw = mc.getWindow().getScaledWidth();
+            int sh = mc.getWindow().getScaledHeight();
+            int x;
+            int y;
+            switch (toastSide.index()) {
+                case 1 -> {
+                    x = -tw + (int) ((tw + 12) * slide);
+                    y = 12;
+                }
+                case 2 -> {
+                    x = sw - (int) ((tw + 12) * slide);
+                    y = sh - th - 12;
+                }
+                case 3 -> {
+                    x = -tw + (int) ((tw + 12) * slide);
+                    y = sh - th - 12;
+                }
+                default -> {
+                    x = sw - (int) ((tw + 12) * slide);
+                    y = 12;
+                }
+            }
+
+            Theme thTheme = Interface.theme();
+            Ui.surface(ctx, x, y, tw, th, 8, thTheme.panel());
+            Ui.outline(ctx, x, y, tw, th, 8, -1f, 0f, Ui.alpha(thTheme.text() & 0xFFFFFF, 0.08f), Ui.alpha(thTheme.text() & 0xFFFFFF, 0.08f));
+
+            int iconX = x + 6;
+            int iconY = y + 6;
+            int iconSize = 34;
+            int iconRad = 6;
+            AbstractTexture toastTex = toastArtId != null ? mc.getTextureManager().getOrDefault(toastArtId, null) : null;
+            if (toastTex != null) {
+                Ui.texturedRoundUv(ctx, iconX, iconY, iconSize, iconSize, iconRad,
+                        toastTex.getGlId(), 0f, 0f, 1f, 1f);
+            } else {
+                Ui.roundRect(ctx, iconX, iconY, iconSize, iconSize, iconRad, Ui.alpha(thTheme.accent() & 0xFFFFFF, 0.25f));
+                drawNote(ctx, iconX + iconSize / 2, iconY + iconSize / 2, thTheme.accent());
+            }
+
+            TextRenderer tr = mc.textRenderer;
+            int textX = x + 46;
+            int textW = tw - 54;
+            Ui.text(ctx, tr, tr.trimToWidth(toastTrack.title(), textW), textX, y + 8, thTheme.text());
+
+            String sub;
+            if (!toastTrack.artist().isEmpty() && !toastTrack.album().isEmpty()) {
+                sub = toastTrack.artist() + " - " + toastTrack.album();
+            } else if (!toastTrack.artist().isEmpty()) {
+                sub = toastTrack.artist();
+            } else if (!toastTrack.album().isEmpty()) {
+                sub = toastTrack.album();
+            } else {
+                sub = toastTrack.source();
+            }
+            Ui.text(ctx, tr, tr.trimToWidth(sub, textW), textX, y + 21, thTheme.accent());
+
+            int barX = x + 46;
+            int barY = y + 34;
+            int barW = tw - 54;
+            int barH = 2;
+            Ui.roundRect(ctx, barX, barY, barW, barH, 1, Ui.alpha(0xFFFFFF, 0.15f));
+            double progress = MathHelper.clamp(1.0 - (double) elapsed / durationMs, 0.0, 1.0);
+            int fill = (int) Math.round(barW * progress);
+            if (fill > 0) {
+                Ui.roundRect(ctx, barX, barY, Math.max(2, Math.min(barW, fill)), barH, 1, thTheme.accent());
+            }
+        } finally {
+            ctx.getMatrices().pop();
+        }
+    }
+
     @Override
     public void renderHud(DrawContext ctx, MinecraftClient mc) {
-        if (!showPlayer.on() || source.index() != 0 || mc.options.hudHidden) {
+        if (source.index() != 0 || mc.options.hudHidden) {
+            return;
+        }
+        renderToast(ctx, mc);
+        if (!showPlayer.on()) {
             return;
         }
         NowPlaying.Track t = NowPlaying.current();
@@ -922,8 +1114,9 @@ public final class WorldLyrics extends Module {
             return;
         }
         int cover = 42;
-        if (artId != null) {
-            Ui.texturedRoundUv(ctx, x + 6, y + 6, cover, cover, 7, mc.getTextureManager().getTexture(artId).getGlId(), 0f, 0f, 1f, 1f);
+        AbstractTexture hudTex = artId != null ? mc.getTextureManager().getOrDefault(artId, null) : null;
+        if (hudTex != null) {
+            Ui.texturedRoundUv(ctx, x + 6, y + 6, cover, cover, 7, hudTex.getGlId(), 0f, 0f, 1f, 1f);
         } else {
             Ui.roundRect(ctx, x + 6, y + 6, cover, cover, 7, Ui.alpha(th.accent() & 0xFFFFFF, 0.3f));
             if (musicIcon.on()) {
