@@ -22,9 +22,8 @@ sourceSets {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings files("mappings-26.2.jar")
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // Reads the WebP icons of Modrinth projects (pure Java, BSD-3); shipped inside our jar.
     implementation "com.twelvemonkeys.imageio:imageio-webp:3.12.0"

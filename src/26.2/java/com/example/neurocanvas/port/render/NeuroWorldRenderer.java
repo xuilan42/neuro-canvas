@@ -5,7 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -21,6 +20,9 @@ public final class NeuroWorldRenderer {
     }
 
     public void line(Vec3 from, Vec3 to, int argb, float width) {
+        if (from.distanceToSqr(to) < 1.0E-8) {
+            return;
+        }
         lines.add(new Line(from, to, argb, Math.max(1f, width)));
     }
 
@@ -45,17 +47,16 @@ public final class NeuroWorldRenderer {
         if (lines.isEmpty()) {
             return;
         }
-        Minecraft minecraft = Minecraft.getInstance();
-        Vec3 camera = minecraft.gameRenderer.mainCamera().position();
+        Vec3 camera = context.levelState().cameraRenderState.pos;
         PoseStack poses = context.poseStack();
         SubmitNodeCollector collector = context.submitNodeCollector();
         List<Line> snapshot = List.copyOf(lines);
+        lines.clear();
         collector.submitCustomGeometry(poses, RenderTypes.linesTranslucent(), (pose, vertices) -> {
             for (Line line : snapshot) {
                 emit(vertices, pose, camera, line);
             }
         });
-        lines.clear();
     }
 
     private static void emit(VertexConsumer vertices, PoseStack.Pose pose, Vec3 camera, Line line) {

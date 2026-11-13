@@ -24,7 +24,7 @@ public final class NeuroCanvas26Client implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         HudElementRegistry.addLast(HUD_ID, NeuroCanvas26Client::extractHud);
-        LevelRenderEvents.END_MAIN.register(context -> {
+        LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
             if (Minecraft.getInstance().player != null) {
                 WORLD.box(Minecraft.getInstance().player.getBoundingBox(), 0xFF9AE6FF, 1.5f);
             }
