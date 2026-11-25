@@ -23,6 +23,7 @@ public final class NeuroCanvas26Client implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.example.neurocanvas.port.gui.GuiKeys.register();
         HudElementRegistry.addLast(HUD_ID, NeuroCanvas26Client::extractHud);
         LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
             if (Minecraft.getInstance().player != null) {

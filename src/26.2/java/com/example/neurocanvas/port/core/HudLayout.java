@@ -26,12 +26,40 @@ public final class HudLayout {
         private Anchor anchor;
         private double offsetX;
         private double offsetY;
+        private final Anchor defaultAnchor;
+        private final double defaultOffsetX;
+        private final double defaultOffsetY;
+        private int width = 80;
+        private int height = 16;
 
         private Element(String id, Anchor anchor, double offsetX, double offsetY) {
             this.id = id;
             this.anchor = anchor;
             this.offsetX = offsetX;
             this.offsetY = offsetY;
+            this.defaultAnchor = anchor;
+            this.defaultOffsetX = offsetX;
+            this.defaultOffsetY = offsetY;
+        }
+
+        /** Last known on-screen size, reported by the renderer so editors can draw a matching box. */
+        public int width() {
+            return width;
+        }
+
+        public int height() {
+            return height;
+        }
+
+        public void setSize(int width, int height) {
+            this.width = Math.max(1, width);
+            this.height = Math.max(1, height);
+        }
+
+        public void reset() {
+            anchor = defaultAnchor;
+            offsetX = defaultOffsetX;
+            offsetY = defaultOffsetY;
         }
 
         public String id() {
@@ -88,6 +116,12 @@ public final class HudLayout {
 
     public Element get(String id) {
         return elements.get(id);
+    }
+
+    public void resetAll() {
+        for (Element element : elements.values()) {
+            element.reset();
+        }
     }
 
     public Collection<Element> elements() {
