@@ -174,7 +174,7 @@ public final class ClickGui extends Screen {
 
     // ---- card layout -----------------------------------------------------------------------------
 
-    private enum Kind { HEAD, KEY, ROW }
+    private enum Kind { HEAD, KEY, MODE, ROW }
 
     private record Item(Kind kind, Module m, Setting s, int y, int h) { }
 
@@ -187,7 +187,7 @@ public final class ClickGui extends Screen {
     }
 
     private int expandedExtra(Module m) {
-        int h = 6 + 8 + KEY_H;
+        int h = 6 + 8 + 2 * KEY_H;
         for (Setting s : m.settings()) {
             h += rowH(s);
         }
@@ -223,6 +223,8 @@ public final class ClickGui extends Screen {
             if (a > 0.001f) {
                 int ry = y + HEAD_H + 6;
                 out.add(new Item(Kind.KEY, m, null, ry, KEY_H));
+                ry += KEY_H;
+                out.add(new Item(Kind.MODE, m, null, ry, KEY_H));
                 ry += KEY_H;
                 for (Setting s : m.settings()) {
                     out.add(new Item(Kind.ROW, m, s, ry, rowH(s)));
@@ -370,6 +372,8 @@ public final class ClickGui extends Screen {
         for (Item it : items) {
             if (it.kind == Kind.KEY) {
                 renderKey(g, th, it, mx, my);
+            } else if (it.kind == Kind.MODE) {
+                renderMode(g, th, it, mx, my);
             } else if (it.kind == Kind.ROW) {
                 renderRow(g, th, it, mx, my);
             }
@@ -407,6 +411,15 @@ public final class ClickGui extends Screen {
         boolean hover = Ui.inside(mx, my, bx, it.y + 3, bw, KEY_H - 6);
         Ui.roundRect(g, bx, it.y + 3, bw, KEY_H - 6, 6, binding ? th.accent() : hover ? th.hover() : th.panel2());
         Ui.textCentered(g, font, label, bx + bw / 2, it.y + 3 + (KEY_H - 6 - 8) / 2, binding ? th.bg() | 0xFF000000 : th.text());
+    }
+
+    private void renderMode(GuiGraphicsExtractor g, Theme th, Item it, int mx, int my) {
+        Ui.text(g, font, "Key mode", rowX(), it.y + 10, th.dim());
+        int bw = 110;
+        int bx = rowX() + rowW() - bw;
+        boolean hover = Ui.inside(mx, my, bx, it.y + 3, bw, KEY_H - 6);
+        Ui.roundRect(g, bx, it.y + 3, bw, KEY_H - 6, 6, hover ? th.hover() : th.panel2());
+        Ui.textCentered(g, font, it.m.hold() ? "Hold" : "Toggle", bx + bw / 2, it.y + 3 + (KEY_H - 6 - 8) / 2, th.text());
     }
 
     private void renderRow(GuiGraphicsExtractor g, Theme th, Item it, int mx, int my) {
@@ -542,6 +555,10 @@ public final class ClickGui extends Screen {
             }
             if (it.kind == Kind.KEY) {
                 bindingFor = it.m;
+                return true;
+            }
+            if (it.kind == Kind.MODE) {
+                it.m.setHold(!it.m.hold());
                 return true;
             }
             if (it.kind == Kind.ROW && clickRow(it, mx, my)) {

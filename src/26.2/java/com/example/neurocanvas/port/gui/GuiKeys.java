@@ -41,6 +41,10 @@ public final class GuiKeys {
                 continue;
             }
             boolean down = InputConstants.isKeyDown(mc.getWindow(), m.keybind());
+            if (m.hold()) {
+                m.setEnabled(down);
+                continue;
+            }
             if (down && HELD.add(m.id())) {
                 m.toggle();
             } else if (!down) {

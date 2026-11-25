@@ -91,6 +91,7 @@ public final class ModuleManager {
             JsonObject state = new JsonObject();
             state.addProperty("enabled", module.enabled());
             state.addProperty("keybind", module.keybind());
+            state.addProperty("hold", module.hold());
             JsonObject settings = new JsonObject();
             for (Setting setting : module.settings()) {
                 Object value = setting.persistedValue();
@@ -134,6 +135,10 @@ public final class ModuleManager {
             if (key >= -1) {
                 module.setKeybind(key);
             }
+        }
+        JsonElement hold = state.get("hold");
+        if (hold != null && hold.isJsonPrimitive() && hold.getAsJsonPrimitive().isBoolean()) {
+            module.setHold(hold.getAsBoolean());
         }
         JsonElement savedSettings = state.get("settings");
         if (savedSettings == null || !savedSettings.isJsonObject()) {

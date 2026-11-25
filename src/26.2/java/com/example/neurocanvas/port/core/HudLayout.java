@@ -31,6 +31,7 @@ public final class HudLayout {
         private final double defaultOffsetY;
         private int width = 80;
         private int height = 16;
+        private float scale = 1f;
 
         private Element(String id, Anchor anchor, double offsetX, double offsetY) {
             this.id = id;
@@ -56,7 +57,20 @@ public final class HudLayout {
             this.height = Math.max(1, height);
         }
 
+        /** Size multiplier chosen in the HUD editor (0.5 to 2); renderers apply it around the element's top-left corner. */
+        public float scale() {
+            return scale;
+        }
+
+        public void setScale(float scale) {
+            if (!Float.isFinite(scale)) {
+                throw new IllegalArgumentException("HUD scale must be finite");
+            }
+            this.scale = Math.max(0.5f, Math.min(2f, scale));
+        }
+
         public void reset() {
+            scale = 1f;
             anchor = defaultAnchor;
             offsetX = defaultOffsetX;
             offsetY = defaultOffsetY;
@@ -135,6 +149,7 @@ public final class HudLayout {
             state.put("anchor", element.anchor.name());
             state.put("x", element.offsetX);
             state.put("y", element.offsetY);
+            state.put("scale", (double) element.scale);
             result.put(element.id, state);
         }
         return result;
@@ -157,6 +172,9 @@ public final class HudLayout {
                 } catch (IllegalArgumentException ignored) {
                     // Keep the current anchor for unknown enum values.
                 }
+            }
+            if (state.get("scale") instanceof Number scale && Float.isFinite(scale.floatValue())) {
+                element.setScale(scale.floatValue());
             }
             Object x = state.get("x");
             Object y = state.get("y");

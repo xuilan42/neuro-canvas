@@ -25,12 +25,20 @@ public final class HudEditor extends Screen {
         return GuiHost.modules().hudLayout();
     }
 
+    private static int sw(HudLayout.Element e) {
+        return Math.round(e.width() * e.scale());
+    }
+
+    private static int sh(HudLayout.Element e) {
+        return Math.round(e.height() * e.scale());
+    }
+
     private int realX(HudLayout.Element e) {
-        return (int) Math.round(e.x(width, e.width()));
+        return (int) Math.round(e.x(width, sw(e)));
     }
 
     private int realY(HudLayout.Element e) {
-        return (int) Math.round(e.y(height, e.height()));
+        return (int) Math.round(e.y(height, sh(e)));
     }
 
     private int resetX() { return width / 2 - 60; }
@@ -46,7 +54,7 @@ public final class HudEditor extends Screen {
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Theme th = Theme.current();
         g.fill(0, 0, width, height, Ui.alpha(0x000000, 0.55f));
-        Ui.textCentered(g, font, "Drag the elements. They stick to the left, centre or right and the top, middle or bottom. Esc to finish.", width / 2, 14, th.text());
+        Ui.textCentered(g, font, "Drag the elements. They stick to the left, centre or right and the top, middle or bottom. Wheel over an element changes its size. Esc to finish.", width / 2, 14, th.text());
 
         int guide = Ui.alpha(0xFFFFFF, 0.18f);
         g.fill(width / 2, 0, width / 2 + 1, height, guide);
@@ -56,12 +64,15 @@ public final class HudEditor extends Screen {
         for (HudLayout.Element e : layout().elements()) {
             int x = realX(e);
             int y = realY(e);
-            int ew = e.width();
-            int eh = e.height();
+            int ew = sw(e);
+            int eh = sh(e);
             boolean hover = Ui.inside(mouseX, mouseY, x, y, ew, eh) || e == dragging;
             Ui.roundRect(g, x - 2, y - 2, ew + 4, eh + 4, 5, hover ? th.accent() : Ui.alpha(0xFFFFFF, 0.35f));
             Ui.roundRect(g, x - 1, y - 1, ew + 2, eh + 2, 4, 0xFF000000 | (th.panel() & 0xFFFFFF));
             Ui.textCentered(g, font, Ui.fit(font, e.id(), ew), x + ew / 2, y + Math.max(0, (Math.min(eh, 14) - 8) / 2 + 1), th.text());
+            if (hover) {
+                Ui.textCentered(g, font, "size x" + String.format(java.util.Locale.ROOT, "%.2f", e.scale()) + "  (wheel)", x + ew / 2, y + eh + 6, th.dim());
+            }
             if (e == dragging) {
                 String[] h = {"left", "centre", "right"};
                 String[] v = {"top", "middle", "bottom"};
@@ -86,7 +97,7 @@ public final class HudEditor extends Screen {
         for (HudLayout.Element e : topFirst()) {
             int x = realX(e);
             int y = realY(e);
-            if (Ui.inside(mx, my, x, y, e.width(), e.height())) {
+            if (Ui.inside(mx, my, x, y, sw(e), sh(e))) {
                 dragging = e;
                 grabX = (int) mx - x;
                 grabY = (int) my - y;
@@ -101,8 +112,8 @@ public final class HudEditor extends Screen {
         if (dragging == null) {
             return super.mouseDragged(event, dx, dy);
         }
-        int w = dragging.width();
-        int h = dragging.height();
+        int w = sw(dragging);
+        int h = sh(dragging);
         int left = (int) event.x() - grabX;
         int top = (int) event.y() - grabY;
         left = Math.max(0, Math.min(width - w, left));
@@ -114,6 +125,18 @@ public final class HudEditor extends Screen {
         dragging.setAnchor(anchor);
         dragging.setOffset(left - col / 2.0 * (width - w), top - row / 2.0 * (height - h));
         return true;
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+        for (HudLayout.Element e : topFirst()) {
+            if (Ui.inside(mx, my, realX(e), realY(e), sw(e), sh(e))) {
+                // Keep the anchor corner fixed: only the offset-relative top-left moves with the new size.
+                e.setScale(e.scale() + (float) scrollY * 0.05f);
+                return true;
+            }
+        }
+        return super.mouseScrolled(mx, my, scrollX, scrollY);
     }
 
     @Override
