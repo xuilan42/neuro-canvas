@@ -57,7 +57,15 @@
     "ParticleManagerMixin",
     "SimpleOptionMixin",
     "WorldMixin",
-    "WorldRendererMixin"
+    "WorldRendererMixin",
+    "CheatInteractionMixin",
+    "CheatVelocityMixin",
+    "CheatNetworkMixin",
+    "CheatEntityMixin",
+    "CheatClientPlayerMixin",
+    "CheatBlockMixin",
+    "CheatRenderTickMixin",
+    "CheatConnectionMixin"
   ],
   "injectors": {
     "defaultRequire": 0
