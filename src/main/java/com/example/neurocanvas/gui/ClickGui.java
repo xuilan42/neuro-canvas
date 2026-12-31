@@ -593,10 +593,10 @@ public final class ClickGui extends Screen {
         int y = bodyTop() + 10;
         if (searchBox.isEmpty()) {
             iconScaled(ctx, tab, x, y + 2, 2, th.accent());
-            textScaled(ctx, tab.label, x + 28, y, 1.25f, th.text());
+            Ui.text(ctx, textRenderer, tab.label, x + 28, y, th.text());
             Ui.text(ctx, textRenderer, subtitle(tab), x + 28, y + 17, th.dim());
         } else {
-            textScaled(ctx, "Результаты поиска", x, y, 1.25f, th.text());
+            Ui.text(ctx, textRenderer, "Результаты поиска", x, y, th.text());
             Ui.text(ctx, textRenderer, "Modules matching \"" + searchBox.text() + "\"", x, y + 17, th.dim());
         }
         String n = count + (count == 1 ? " модуль" : " модулей");

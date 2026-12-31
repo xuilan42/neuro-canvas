@@ -243,7 +243,7 @@ public class NeuroCanvasClient implements ClientModInitializer {
                 modules.get(com.example.neurocanvas.module.ViewModel.class).hookChat(screen);
                 return;
             }
-            if (screen instanceof ClickGui || screen instanceof net.minecraft.client.gui.screen.option.KeybindsScreen) {
+            if (screen instanceof ClickGui || screen instanceof com.example.neurocanvas.gui.PanelGui || screen instanceof net.minecraft.client.gui.screen.option.KeybindsScreen) {
                 return;
             }
             net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents.allowKeyPress(screen).register((s, key, scancode, mods) -> {
@@ -251,7 +251,7 @@ public class NeuroCanvasClient implements ClientModInitializer {
                         || s instanceof com.example.neurocanvas.gui.HudEditor) {
                     return true;
                 }
-                mc.setScreen(new ClickGui(s));
+                mc.setScreen(new com.example.neurocanvas.gui.PanelGui(s));
                 return false;
             });
         });
@@ -265,7 +265,7 @@ public class NeuroCanvasClient implements ClientModInitializer {
                         .withUnderline(true)), false);
             }
             while (openGui.wasPressed()) {
-                mc.setScreen(new ClickGui());
+                mc.setScreen(new com.example.neurocanvas.gui.PanelGui());
             }
             PingWheel pings = modules.get(PingWheel.class);
             boolean pingDown = pings.key >= 0 && mc.getWindow() != null && InputUtil.isKeyPressed(mc.getWindow().getHandle(), pings.key);

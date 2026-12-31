@@ -21,18 +21,30 @@ public final class KillAura extends Module {
     private final Setting players = add(Setting.bool("Игроки", true));
     private final Setting mobs = add(Setting.bool("Мобы", false));
     private final Setting ignoreInvisible = add(Setting.bool("Игнорировать невидимых", false));
-    private final Setting swing = add(Setting.bool("Махать", true));
+    private final Setting onlyVisible = add(Setting.bool("Только видимые", false));
+    private final Setting swing = add(Setting.bool("Взмах", true));
     private final Setting waitCooldown = add(Setting.bool("Ждать кулдаун", true));
     private final Setting rotation = add(Setting.choice("Ротация", 0, "Тихая", "Выкл"));
-    private final Setting preset = add(Setting.choice("Пресет", 0, "Легит", "Баланс", "Наглый"));
+    private final Setting rotSpeed = add(Setting.number("Скорость поворота", 5, 90, 25));
+    private final Setting smoothness = add(Setting.number("Плавность", 0, 95, 75));
+    private final Setting jitter = add(Setting.number("Дрожание", 0, 1, 0.15));
+    private final Setting reaction = add(Setting.number("Задержка реакции", 0, 500, 120));
+    private final Setting fov = add(Setting.number("Угол обзора", 0, 180, 70));
+    private final Setting aimPoint = add(Setting.choice("Точка прицела", 0, "Центр", "Глаза", "Ноги"));
+    private final Setting predict = add(Setting.bool("Упреждение", false));
+    private final Setting predictTicks = add(Setting.number("Тиков упреждения", 0, 10, 2));
+    private final Setting switchCooldown = add(Setting.number("Кулдаун смены цели", 0, 1000, 250));
+    private final Setting keepTarget = add(Setting.bool("Держать цель", true));
     private final Setting missChance = add(Setting.number("Шанс промаха", 0, 50, 5));
 
     private Entity currentTarget;
     private long targetSince;
+    private long lastSwitchMs;
     private long nextAttackMs;
     private float silentYaw;
     private float silentPitch;
     private boolean silentInit;
+    private boolean engaged;
 
     public KillAura() {
         super("KillAura", Category.COMBAT, "Автоматически атакует лучшую цель в радиусе с человеческой ротацией и CPS", false);
@@ -46,45 +58,52 @@ public final class KillAura extends Module {
             return;
         }
         if (p.isSpectator() || !p.isAlive() || mc.currentScreen != null) {
-            currentTarget = null;
-            silentInit = false;
+            clearTarget();
             return;
         }
         long now = System.currentTimeMillis();
         double maxRange = Math.max(range.value, Reach.reachRange());
+        Vec3d eye = p.getEyePos();
         if (currentTarget != null && (!CheatUtil.attackable(currentTarget, p, players.on(), mobs.on(), ignoreInvisible.on())
-                || CheatUtil.distanceToBox(p.getEyePos(), currentTarget) > maxRange)) {
-            currentTarget = null;
-            silentInit = false;
+                || CheatUtil.distanceToBox(eye, currentTarget) > maxRange)) {
+            clearTarget();
+        }
+        Entity best = CheatUtil.findBest(mc, p, maxRange, players.on(), mobs.on(), ignoreInvisible.on(), target.option(), 0.0);
+        if (best != null && onlyVisible.on()) {
+            Vec3d point = predictedPoint(best);
+            if (!CheatUtil.visible(mc, p, best, eye, point)) {
+                best = null;
+            }
         }
         if (currentTarget == null) {
-            currentTarget = CheatUtil.findBest(mc, p, maxRange, players.on(), mobs.on(), ignoreInvisible.on(), target.option(), 0.0);
-            if (currentTarget != null) {
+            if (best != null && now - lastSwitchMs >= (long) switchCooldown.value) {
+                currentTarget = best;
                 targetSince = now;
+                lastSwitchMs = now;
                 silentInit = false;
+                engaged = false;
             }
+        } else if (!keepTarget.on() && best != null && best != currentTarget
+                && now - lastSwitchMs >= (long) switchCooldown.value) {
+            currentTarget = best;
+            targetSince = now;
+            lastSwitchMs = now;
+            silentInit = false;
+            engaged = false;
         }
         if (currentTarget == null) {
             return;
         }
 
-        double maxYaw;
-        double smooth;
-        int reaction;
-        switch (preset.option()) {
-            case "Баланс" -> { maxYaw = 45.0; smooth = 0.55; reaction = 80; }
-            case "Наглый" -> { maxYaw = 180.0; smooth = 0.0; reaction = 0; }
-            default -> { maxYaw = 25.0; smooth = 0.75; reaction = 120; }
-        }
-        if (NeuroAura.ready()) {
-            maxYaw = Math.min(maxYaw, NeuroAura.turnSpeedCap());
-        }
-        Vec3d eye = p.getEyePos();
-        Vec3d point = CheatUtil.aimPoint(currentTarget);
+        Vec3d point = predictedPoint(currentTarget);
         float targetYaw = CheatUtil.yawTo(eye, point);
         float targetPitch = CheatUtil.pitchTo(eye, point);
         String rot = rotation.option();
         boolean silent = "Тихая".equals(rot);
+        double angle = CheatUtil.angle(p.getYaw(), p.getPitch(), targetYaw, targetPitch);
+        if (fov.value > 0.0 && !engaged && angle > fov.value) {
+            return;
+        }
         if (silent && !silentInit) {
             silentYaw = p.getYaw();
             silentPitch = p.getPitch();
@@ -94,27 +113,27 @@ public final class KillAura extends Module {
         float basePitch = silent ? silentPitch : p.getPitch();
         float stepYaw = 0f;
         float stepPitch = 0f;
-        if (now - targetSince >= reaction && !"Выкл".equals(rot)) {
+        if (now - targetSince >= (long) reaction.value && !"Выкл".equals(rot)) {
+            engaged = true;
             float dYaw = MathHelper.wrapDegrees(targetYaw - baseYaw);
             float dPitch = targetPitch - basePitch;
-            float alpha = (float) (1.0 - smooth);
-            stepYaw = MathHelper.clamp(dYaw * alpha, (float) -maxYaw, (float) maxYaw);
-            stepPitch = MathHelper.clamp(dPitch * alpha * 0.75f, (float) -maxYaw * 0.75f, (float) maxYaw * 0.75f);
+            float alpha = (float) (1.0 - smoothness.value / 100.0);
+            float maxStep = rotSpeed.f();
+            stepYaw = MathHelper.clamp(dYaw * alpha, -maxStep, maxStep);
+            stepPitch = MathHelper.clamp(dPitch * alpha * 0.75f, -maxStep * 0.75f, maxStep * 0.75f);
             if (Math.abs(dYaw) > 0.01f) {
-                stepYaw += (float) (ThreadLocalRandom.current().nextGaussian() * 0.15);
+                stepYaw += (float) (ThreadLocalRandom.current().nextGaussian() * jitter.value);
             }
             if (Math.abs(dPitch) > 0.01f) {
-                stepPitch += (float) (ThreadLocalRandom.current().nextGaussian() * 0.08);
+                stepPitch += (float) (ThreadLocalRandom.current().nextGaussian() * jitter.value * 0.6);
             }
         }
-        float newYaw = baseYaw + stepYaw;
-        float newPitch = MathHelper.clamp(basePitch + stepPitch, -89f, 89f);
         if (silent) {
-            silentYaw = newYaw;
-            silentPitch = newPitch;
+            silentYaw = baseYaw + stepYaw;
+            silentPitch = MathHelper.clamp(basePitch + stepPitch, -89f, 89f);
         }
 
-        if (now < nextAttackMs || now - targetSince < reaction) {
+        if (now < nextAttackMs || now - targetSince < (long) reaction.value) {
             return;
         }
         if (waitCooldown.on() && p.getAttackCooldownProgress(0.5f) < 0.92f) {
@@ -133,6 +152,20 @@ public final class KillAura extends Module {
         }
         mc.interactionManager.attackEntity(p, currentTarget);
         nextAttackMs = now + nextIntervalMs();
+    }
+
+    private Vec3d predictedPoint(Entity target) {
+        Vec3d point = CheatUtil.aimPoint(target, aimPoint.option());
+        if (predict.on() && predictTicks.value > 0.0) {
+            point = point.add(target.getVelocity().multiply(predictTicks.value));
+        }
+        return point;
+    }
+
+    private void clearTarget() {
+        currentTarget = null;
+        silentInit = false;
+        engaged = false;
     }
 
     private long nextIntervalMs() {

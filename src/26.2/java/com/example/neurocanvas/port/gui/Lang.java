@@ -214,7 +214,18 @@ public final class Lang {
             Map.entry("OnDamage", "По урону"),
             Map.entry("Always", "Всегда"),
             Map.entry("OnAttack", "При атаке"),
-            Map.entry("Walk", "Ходить"));
+            Map.entry("Walk", "Ходить"),
+            Map.entry("OnlyVisible", "Только видимые"),
+            Map.entry("RotSpeed", "Скорость поворота"),
+            Map.entry("Reaction", "Задержка реакции"),
+            Map.entry("AimPoint", "Точка прицела"),
+            Map.entry("Predict", "Упреждение"),
+            Map.entry("PredictTicks", "Тиков упреждения"),
+            Map.entry("SwitchCooldown", "Кулдаун смены цели"),
+            Map.entry("KeepTarget", "Держать цель"),
+            Map.entry("Center", "Центр"),
+            Map.entry("Eyes", "Глаза"),
+            Map.entry("Feet", "Ноги"));
 
     private Lang() { }
 

@@ -22,19 +22,31 @@ public final class KillAura extends Module {
     private final Setting players;
     private final Setting mobs;
     private final Setting ignoreInvisible;
+    private final Setting onlyVisible;
     private final Setting swing;
     private final Setting waitCooldown;
     private final Setting rotationMode;
-    private final Setting rotationPreset;
+    private final Setting rotSpeed;
+    private final Setting smoothness;
+    private final Setting jitter;
+    private final Setting reaction;
+    private final Setting fov;
+    private final Setting aimPoint;
+    private final Setting predict;
+    private final Setting predictTicks;
+    private final Setting switchCooldown;
+    private final Setting keepTarget;
     private final Setting missChance;
 
     private final RotationController controller = new RotationController();
     private Entity currentTarget;
     private long targetSinceMs;
+    private long lastSwitchMs;
     private long nextAttackMs;
     private float silentYaw;
     private float silentPitch;
     private boolean silentRotationActive;
+    private boolean engaged;
 
     public KillAura() {
         super("killaura", "KillAura", "Automatically attacks the best target in range with humanised rotation and CPS.", Category.COMBAT);
@@ -45,10 +57,20 @@ public final class KillAura extends Module {
         players = add(Setting.bool("Players", true));
         mobs = add(Setting.bool("Mobs", false));
         ignoreInvisible = add(Setting.bool("IgnoreInvisible", false));
+        onlyVisible = add(Setting.bool("OnlyVisible", false));
         swing = add(Setting.bool("Swing", true));
         waitCooldown = add(Setting.bool("WaitCooldown", true));
         rotationMode = add(Setting.choice("Rotation", "Silent", "Silent", "Off"));
-        rotationPreset = add(Setting.choice("RotationPreset", "Legit", "Legit", "Balanced", "Blatant"));
+        rotSpeed = add(Setting.number("RotSpeed", 25.0, 5.0, 90.0));
+        smoothness = add(Setting.number("Smoothness", 75.0, 0.0, 95.0));
+        jitter = add(Setting.number("Jitter", 0.15, 0.0, 1.0));
+        reaction = add(Setting.number("Reaction", 120.0, 0.0, 500.0));
+        fov = add(Setting.number("Fov", 70.0, 0.0, 180.0));
+        aimPoint = add(Setting.choice("AimPoint", "Center", "Center", "Eyes", "Feet"));
+        predict = add(Setting.bool("Predict", false));
+        predictTicks = add(Setting.number("PredictTicks", 2.0, 0.0, 10.0));
+        switchCooldown = add(Setting.number("SwitchCooldown", 250.0, 0.0, 1000.0));
+        keepTarget = add(Setting.bool("KeepTarget", true));
         missChance = add(Setting.number("MissChance", 5.0, 0.0, 50.0));
     }
 
@@ -59,10 +81,9 @@ public final class KillAura extends Module {
 
     @Override
     protected void onDisable() {
-        currentTarget = null;
+        clearTarget();
         controller.clearTarget();
         nextAttackMs = 0L;
-        silentRotationActive = false;
     }
 
     private void tick(ClientTickEvent event) {
@@ -72,27 +93,46 @@ public final class KillAura extends Module {
             return;
         }
         if (player.isSpectator() || !player.isAlive() || minecraft.gui.screen() != null) {
-            clearTargetState();
+            clearTarget();
+            controller.clearTarget();
             return;
         }
 
         long now = System.currentTimeMillis();
         double maxRange = Math.max(range.number(), Reach.reachRange());
+        Vec3 eye = player.getEyePosition();
         if (currentTarget != null && (!TargetUtil.isAttackable(
                 currentTarget, player, players.bool(), mobs.bool(), ignoreInvisible.bool())
-                || TargetUtil.distanceToBox(player.getEyePosition(), currentTarget) > maxRange)) {
-            clearTargetState();
+                || TargetUtil.distanceToBox(eye, currentTarget) > maxRange)) {
+            currentTarget = null;
+            controller.clearTarget();
+            silentRotationActive = false;
+            engaged = false;
+        }
+
+        Entity best = TargetUtil.findBest(
+                minecraft, player, maxRange, players.bool(), mobs.bool(), ignoreInvisible.bool(),
+                targetMode.choice(), 0.0);
+        if (best != null && onlyVisible.bool() && !player.hasLineOfSight(best)) {
+            best = null;
         }
         if (currentTarget == null) {
-            Entity found = TargetUtil.findBest(
-                    minecraft, player, maxRange, players.bool(), mobs.bool(), ignoreInvisible.bool(),
-                    targetMode.choice(), 0.0);
-            if (found != null) {
-                currentTarget = found;
+            if (best != null && now - lastSwitchMs >= (long) switchCooldown.number()) {
+                currentTarget = best;
                 targetSinceMs = now;
+                lastSwitchMs = now;
                 controller.clearTarget();
                 silentRotationActive = false;
+                engaged = false;
             }
+        } else if (!keepTarget.bool() && best != null && best != currentTarget
+                && now - lastSwitchMs >= (long) switchCooldown.number()) {
+            currentTarget = best;
+            targetSinceMs = now;
+            lastSwitchMs = now;
+            controller.clearTarget();
+            silentRotationActive = false;
+            engaged = false;
         }
         if (currentTarget == null) {
             controller.clearTarget();
@@ -102,6 +142,13 @@ public final class KillAura extends Module {
         RotationController.Settings settings = buildRotation();
         controller.setSettings(settings);
         boolean silent = settings.mode() == RotationController.Mode.SILENT;
+        Vec3 point = aimPoint(currentTarget);
+        float targetYaw = TargetUtil.yawTo(eye, point);
+        float targetPitch = TargetUtil.pitchTo(eye, point);
+        double angle = RotationController.angularDistance(player.getYRot(), player.getXRot(), targetYaw, targetPitch);
+        if (fov.number() > 0.0 && !engaged && angle > fov.number()) {
+            return;
+        }
         if (silent && !silentRotationActive) {
             silentYaw = player.getYRot();
             silentPitch = player.getXRot();
@@ -109,10 +156,11 @@ public final class KillAura extends Module {
         }
         float baseYaw = silent ? silentYaw : player.getYRot();
         float basePitch = silent ? silentPitch : player.getXRot();
-        Vec3 eye = player.getEyePosition();
-        Vec3 point = TargetUtil.aimPoint(currentTarget, 1.0F);
-        controller.setTarget(TargetUtil.yawTo(eye, point), TargetUtil.pitchTo(eye, point), now);
+        controller.setTarget(targetYaw, targetPitch, now);
         RotationController.Step step = controller.step(baseYaw, basePitch, now);
+        if (now - targetSinceMs >= (long) reaction.number()) {
+            engaged = true;
+        }
         if (silent) {
             silentYaw = step.yaw();
             silentPitch = step.pitch();
@@ -121,7 +169,7 @@ public final class KillAura extends Module {
         if (now < nextAttackMs) {
             return;
         }
-        if (now - targetSinceMs < settings.reactionDelayMs()) {
+        if (now - targetSinceMs < (long) reaction.number()) {
             return;
         }
         if (waitCooldown.bool() && player.getAttackStrengthScale(0.5F) < 0.92F) {
@@ -144,32 +192,39 @@ public final class KillAura extends Module {
         nextAttackMs = now + nextIntervalMs();
     }
 
-    private void clearTargetState() {
+    private Vec3 aimPoint(Entity target) {
+        Vec3 point = switch (aimPoint.choice()) {
+            case "Eyes" -> target.getPosition(1.0F).add(0.0, target.getEyeHeight(), 0.0);
+            case "Feet" -> target.getPosition(1.0F);
+            default -> TargetUtil.aimPoint(target, 1.0F);
+        };
+        if (predict.bool() && predictTicks.number() > 0.0) {
+            point = point.add(target.getDeltaMovement().scale(predictTicks.number()));
+        }
+        return point;
+    }
+
+    private void clearTarget() {
         currentTarget = null;
-        controller.clearTarget();
         silentRotationActive = false;
+        engaged = false;
     }
 
     private RotationController.Settings buildRotation() {
-        RotationController.Preset preset = switch (rotationPreset.choice()) {
-            case "Balanced" -> RotationController.Preset.BALANCED;
-            case "Blatant" -> RotationController.Preset.BLATANT;
-            default -> RotationController.Preset.LEGIT;
-        };
-        RotationController.Settings base = RotationController.Settings.preset(preset);
         RotationController.Mode mode = "Off".equals(rotationMode.choice())
                 ? RotationController.Mode.OFF
                 : RotationController.Mode.SILENT;
-        double yawSpeed = base.maxYawSpeed();
+        double maxYaw = rotSpeed.number();
         if (NeuroAura.ready()) {
-            yawSpeed = Math.min(yawSpeed, NeuroAura.turnSpeedCap());
+            maxYaw = Math.min(maxYaw, NeuroAura.turnSpeedCap());
         }
-        if (mode == base.mode() && yawSpeed == base.maxYawSpeed()) {
-            return base;
-        }
-        return new RotationController.Settings(mode, yawSpeed, base.maxPitchSpeed(), base.smoothness(),
-                base.jitterYaw(), base.jitterPitch(), base.fovLimit(), base.maxPitch(), base.reactionDelayMs(),
-                base.humanOverrideMs(), base.lossOfTargetDecayTicks());
+        return new RotationController.Settings(
+                mode,
+                maxYaw, maxYaw * 0.75,
+                smoothness.number() / 100.0,
+                jitter.number(), jitter.number() * 0.6,
+                fov.number(), 89.0,
+                (int) reaction.number(), 0L, 4);
     }
 
     private long nextIntervalMs() {

@@ -30,7 +30,7 @@ public final class GuiKeys {
 
     private static void tick(Minecraft mc) {
         while (openGui.consumeClick()) {
-            mc.setScreenAndShow(new ClickGui(null));
+            mc.setScreenAndShow(new PanelGui(null));
         }
         if (mc.gui.screen() != null || mc.getWindow() == null) {
             HELD.clear();

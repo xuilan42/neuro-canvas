@@ -9,8 +9,11 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.c2s.play.UpdateSelectedSlotC2SPacket;
+import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.RaycastContext;
 
 /** Shared targeting, aiming and inventory helpers for the cheat modules. */
 public final class CheatUtil {
@@ -27,6 +30,29 @@ public final class CheatUtil {
 
     public static Vec3d aimPoint(Entity entity) {
         return entity.getBoundingBox().getCenter();
+    }
+
+    public static Vec3d aimPoint(Entity entity, String mode) {
+        return switch (mode) {
+            case "Глаза" -> entity.getEyePos();
+            case "Ноги" -> entity.getPos();
+            default -> entity.getBoundingBox().getCenter();
+        };
+    }
+
+    public static boolean visible(MinecraftClient mc, ClientPlayerEntity player, Entity target, Vec3d eye, Vec3d point) {
+        if (mc.world == null) {
+            return true;
+        }
+        HitResult hit = mc.world.raycast(new RaycastContext(eye, point, RaycastContext.ShapeType.COLLIDER, RaycastContext.FluidHandling.NONE, player));
+        return hit.getType() == HitResult.Type.MISS;
+    }
+
+    public static double angle(float yawA, float pitchA, float yawB, float pitchB) {
+        Vec3d a = Vec3d.fromPolar(pitchA, yawA);
+        Vec3d b = Vec3d.fromPolar(pitchB, yawB);
+        double dot = Math.max(-1.0, Math.min(1.0, a.dotProduct(b)));
+        return Math.toDegrees(Math.acos(dot));
     }
 
     public static float yawTo(Vec3d eye, Vec3d point) {
