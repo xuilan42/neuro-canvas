@@ -251,7 +251,7 @@ public class NeuroCanvasClient implements ClientModInitializer {
                         || s instanceof com.example.neurocanvas.gui.HudEditor) {
                     return true;
                 }
-                mc.setScreen(new com.example.neurocanvas.gui.PanelGui(s));
+                openMenu(s);
                 return false;
             });
         });
@@ -265,7 +265,7 @@ public class NeuroCanvasClient implements ClientModInitializer {
                         .withUnderline(true)), false);
             }
             while (openGui.wasPressed()) {
-                mc.setScreen(new com.example.neurocanvas.gui.PanelGui());
+                openMenu(null);
             }
             PingWheel pings = modules.get(PingWheel.class);
             boolean pingDown = pings.key >= 0 && mc.getWindow() != null && InputUtil.isKeyPressed(mc.getWindow().getHandle(), pings.key);
@@ -514,6 +514,18 @@ public class NeuroCanvasClient implements ClientModInitializer {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player != null) {
             mc.player.sendMessage(net.minecraft.text.Text.literal("[Teams] " + message), false);
+        }
+    }
+
+    /** Opens the menu in the view chosen in Interface -> Вид меню. */
+    private static void openMenu(net.minecraft.client.gui.screen.Screen parent) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        boolean window = com.example.neurocanvas.module.Interface.menuView() == 1;
+        if (window) {
+            mc.setScreen(parent == null ? new ClickGui() : new ClickGui(parent));
+        } else {
+            mc.setScreen(parent == null ? new com.example.neurocanvas.gui.PanelGui()
+                    : new com.example.neurocanvas.gui.PanelGui(parent));
         }
     }
 

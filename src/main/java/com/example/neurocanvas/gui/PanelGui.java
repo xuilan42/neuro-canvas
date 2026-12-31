@@ -31,6 +31,7 @@ public final class PanelGui extends Screen {
     private static final int ROW = 13;
     private static final int SET_H = 12;
     private static final int NUM_H = 17;
+    private static final String[] TOP_TABS = {"Модули", "Косметика", "Друзья", "NeuroConfig", "Конфиги"};
     private static final int BG = 0xE6121318;
     private static final int BORDER = 0x33FFFFFF;
     private static final int HEADER = 0xFF1B1E26;
@@ -88,7 +89,7 @@ public final class PanelGui extends Screen {
     protected void init() {
         loadPositions();
         int x = 8;
-        int y = 10;
+        int y = 22;
         int rowHeight = Math.max(120, height / 2 - 8);
         for (Category category : categories()) {
             if (!POSITIONS.containsKey(category)) {
@@ -96,7 +97,7 @@ public final class PanelGui extends Screen {
                     x = 8;
                     y += rowHeight;
                 }
-                POSITIONS.put(category, new int[] {x, y});
+                POSITIONS.put(category, new int[] {x, Math.max(22, y)});
                 x += W + 6;
             }
         }
@@ -179,8 +180,7 @@ public final class PanelGui extends Screen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         int acc = Interface.theme().accent();
-        // Small top-right controls.
-        renderTopButton(ctx, mouseX, mouseY, width - 54, 4, 48, "Окно");
+        renderTopBar(ctx, mouseX, mouseY, acc);
 
         for (Category category : categories()) {
             int[] pos = POSITIONS.get(category);
@@ -273,6 +273,51 @@ public final class PanelGui extends Screen {
         }
     }
 
+    private void renderTopBar(DrawContext ctx, int mouseX, int mouseY, int acc) {
+        int x = 8;
+        for (int i = 0; i < TOP_TABS.length; i++) {
+            String tab = TOP_TABS[i];
+            int w = Ui.width(textRenderer, tab) + 14;
+            boolean active = i == 0;
+            boolean hover = inside(mouseX, mouseY, x, 3, w, 14);
+            if (active || hover) {
+                ctx.fill(x, 3, x + w, 17, active ? (0x33000000 | (acc & 0xFFFFFF)) : 0x22FFFFFF);
+            }
+            Ui.textCentered(ctx, textRenderer, tab, x + w / 2, 6, active ? acc : (hover ? TEXT : DIM));
+            x += w + 2;
+        }
+        renderTopButton(ctx, mouseX, mouseY, width - 54, 4, 48, "Окно");
+    }
+
+    private boolean clickTopTab(double mx, double my) {
+        int x = 8;
+        for (int i = 0; i < TOP_TABS.length; i++) {
+            String tab = TOP_TABS[i];
+            int w = Ui.width(textRenderer, tab) + 14;
+            if (inside(mx, my, x, 3, w, 14)) {
+                if (i == 0) {
+                    return true;
+                }
+                Category target = switch (tab) {
+                    case "Косметика" -> Category.COSMETICS;
+                    case "Друзья" -> Category.FRIENDS;
+                    case "NeuroConfig" -> Category.AI;
+                    default -> Category.CONFIG;
+                };
+                Module full = null;
+                if ("Косметика".equals(tab)) {
+                    full = NeuroCanvasClient.modules().get(com.example.neurocanvas.module.Market.class);
+                } else if ("Друзья".equals(tab)) {
+                    full = NeuroCanvasClient.modules().get(com.example.neurocanvas.module.Friends.class);
+                }
+                client.setScreen(ClickGui.at(target, full, parent));
+                return true;
+            }
+            x += w + 2;
+        }
+        return false;
+    }
+
     private void renderTopButton(DrawContext ctx, int mouseX, int mouseY, int x, int y, int w, String label) {
         boolean hover = inside(mouseX, mouseY, x, y, w, 14);
         ctx.fill(x, y, x + w, y + 14, hover ? 0xCC252A35 : 0xCC151820);
@@ -291,6 +336,9 @@ public final class PanelGui extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (inside(mx, my, width - 54, 4, 48, 14)) {
             client.setScreen(new ClickGui(parent));
+            return true;
+        }
+        if (my < 20 && clickTopTab(mx, my)) {
             return true;
         }
         for (Category category : categories()) {
@@ -388,7 +436,7 @@ public final class PanelGui extends Screen {
             int[] pos = POSITIONS.get(draggingPanel);
             if (pos != null) {
                 pos[0] = (int) Math.max(0, Math.min(width - W, mx - dragOffsetX));
-                pos[1] = (int) Math.max(0, Math.min(height - HEAD, my - dragOffsetY));
+                pos[1] = (int) Math.max(22, Math.min(height - HEAD, my - dragOffsetY));
             }
             return true;
         }
@@ -450,7 +498,7 @@ public final class PanelGui extends Screen {
                 }
                 try {
                     Category category = Category.valueOf(parts[0]);
-                    POSITIONS.put(category, new int[] {Integer.parseInt(parts[1]), Integer.parseInt(parts[2])});
+                    POSITIONS.put(category, new int[] {Integer.parseInt(parts[1]), Math.max(22, Integer.parseInt(parts[2]))});
                 } catch (IllegalArgumentException ignored) {
                     // Skip malformed lines.
                 }

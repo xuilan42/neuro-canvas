@@ -37,6 +37,7 @@ public final class Interface extends Module {
     private final Setting listSort = add(Setting.choice("Module list sort", 0, "Longest first", "Shortest first", "A to Z", "Z to A",
             "By category", "By name length, then A to Z", "Shuffled"));
     private final Setting font = add(Setting.choice("Font", FONTS.length - 1, FONTS));
+    private final Setting menuView = add(Setting.choice("Вид меню", 0, "Столбики", "Окно"));
     private final Setting animations = add(Setting.bool("Animations", true));
     private final Setting openAnimation = add(Setting.choice("Open animation", 0, "Slide", "Zoom", "Pop"));
     private final Setting background = add(Setting.choice("Background", 0, "Dim", "Gradient", "Glow"));
@@ -200,6 +201,9 @@ public final class Interface extends Module {
     }
 
     /** @return the bundled font to use, or null for the vanilla font */
+    /** 0 = Meteor-style panels, 1 = classic window. */
+    public static int menuView() { return instance == null ? 0 : instance.menuView.index(); }
+
     public static Identifier font() {
         int i = instance.font.index();
         String id = i == FONTS.length - 1 ? (style().font() == null ? "inter" : style().font()) : FONT_IDS[i];

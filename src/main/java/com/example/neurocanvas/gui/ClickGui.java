@@ -90,6 +90,16 @@ public final class ClickGui extends Screen {
         this.parent = parent;
     }
 
+    /** Opens the classic window directly on a section (and module full page when given). */
+    public static ClickGui at(Category category, Module full, net.minecraft.client.gui.screen.Screen parent) {
+        ClickGui gui = new ClickGui(parent);
+        tab = category;
+        fullView = full;
+        listScroll = 0;
+        settingsScroll = 0;
+        return gui;
+    }
+
     @Override
     public void close() {
         if (client != null && parent != null) {

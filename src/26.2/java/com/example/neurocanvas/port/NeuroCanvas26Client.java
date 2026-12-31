@@ -30,6 +30,7 @@ import com.example.neurocanvas.port.modules.misc.AntiAFK;
 import com.example.neurocanvas.port.modules.misc.AutoEat;
 import com.example.neurocanvas.port.modules.misc.AutoTool;
 import com.example.neurocanvas.port.modules.misc.ChestStealer;
+import com.example.neurocanvas.port.modules.misc.InterfaceModule;
 import com.example.neurocanvas.port.modules.misc.PacketLogger;
 import com.example.neurocanvas.port.modules.misc.ShulkerTooltip;
 import com.example.neurocanvas.port.modules.movement.AirJump;
@@ -163,6 +164,7 @@ public final class NeuroCanvas26Client implements ClientModInitializer {
         manager.register(new AntiAFK());
         manager.register(new AutoEat());
         manager.register(new PacketLogger());
+        manager.register(new InterfaceModule());
     }
 
     private static void tick(Minecraft client) {

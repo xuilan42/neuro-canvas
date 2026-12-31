@@ -23,6 +23,13 @@ public final class GuiKeys {
         ClientTickEvents.END_CLIENT_TICK.register(GuiKeys::tick);
     }
 
+    /** Opens the menu in the view chosen in Interface -> Вид меню. */
+    private static net.minecraft.client.gui.screens.Screen menuScreen() {
+        Module iface = GuiHost.modules().get("interface");
+        boolean window = iface instanceof com.example.neurocanvas.port.modules.misc.InterfaceModule im && im.windowView();
+        return window ? new ClickGui(null) : new PanelGui(null);
+    }
+
     /** Key code currently bound to the menu. */
     public static int openKey() {
         return openGui == null ? GLFW.GLFW_KEY_RIGHT_SHIFT : KeyMappingHelper.getBoundKeyOf(openGui).getValue();
@@ -30,7 +37,7 @@ public final class GuiKeys {
 
     private static void tick(Minecraft mc) {
         while (openGui.consumeClick()) {
-            mc.setScreenAndShow(new PanelGui(null));
+            mc.setScreenAndShow(menuScreen());
         }
         if (mc.gui.screen() != null || mc.getWindow() == null) {
             HELD.clear();

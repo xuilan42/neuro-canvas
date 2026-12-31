@@ -225,7 +225,12 @@ public final class Lang {
             Map.entry("KeepTarget", "Держать цель"),
             Map.entry("Center", "Центр"),
             Map.entry("Eyes", "Глаза"),
-            Map.entry("Feet", "Ноги"));
+            Map.entry("Feet", "Ноги"),
+            Map.entry("Interface", "Интерфейс"),
+            Map.entry("Настройки вида интерфейса.", "Настройки вида интерфейса."),
+            Map.entry("View", "Вид меню"),
+            Map.entry("Panels", "Столбики"),
+            Map.entry("Window", "Окно"));
 
     private Lang() { }
 
