@@ -12,7 +12,7 @@ Criticals, Velocity, Reach, Fly, Speed, Scaffold, XRay, FreeCam, ESP, AntiBot, N
 Сборки есть под две версии Minecraft:
 
 - **26.2** — сборка из корня репозитория, jar `build/libs/neuro-canvas-1.56.0.jar` (Java 25, Fabric Loader 0.19.5, Fabric API 0.161.0+26.2).
-  Модули и клавиши лежат в `neurocanvas/modules-26.2.json` (`keybind`, по умолчанию `-1`).
+  Меню открывается на **Right Shift** в игре; модули и клавиши сохраняются в `neurocanvas/modules-26.2.json`.
 - **1.20.1** — легаси-сборка из `legacy-1.20.1/`, jar `legacy-1.20.1/build/libs/neuro-canvas-1.56.0.jar`
   (Java 17, Fabric Loader 0.16.14, Fabric API 0.92.12+1.20.1). В игре меню открывается на **Right Shift**.
 

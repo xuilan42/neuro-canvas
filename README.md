@@ -12,7 +12,7 @@ singleplayer and on servers, and needs no server-side part.
 Builds exist for two Minecraft versions:
 
 - **26.2** — repo root build, jar `build/libs/neuro-canvas-1.56.0.jar` (Java 25, Fabric Loader 0.19.5, Fabric API 0.161.0+26.2).
-  Modules and keybinds live in `neurocanvas/modules-26.2.json` (`keybind`, default `-1`).
+  Press **Right Shift** in game to open the menu; modules and keybinds are saved in `neurocanvas/modules-26.2.json`.
 - **1.20.1** — legacy build from `legacy-1.20.1/`, jar `legacy-1.20.1/build/libs/neuro-canvas-1.56.0.jar`
   (Java 17, Fabric Loader 0.16.14, Fabric API 0.92.12+1.20.1). Press **Right Shift** in game to open the menu.
 
