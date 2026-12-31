@@ -158,6 +158,7 @@ public final class PanelGui extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Font f = font;
+        g.fill(0, 0, width, height, 0x4010141A);
         renderTopBar(g, mouseX, mouseY, f);
 
         for (Category category : categories()) {
@@ -170,13 +171,14 @@ public final class PanelGui extends Screen {
             int color = categoryColor(category);
             int ph = panelHeight(category);
             boolean panelHover = Ui.inside(mouseX, mouseY, px, py, W, ph);
-            int border = panelHover ? (0x99000000 | (color & 0xFFFFFF)) : BORDER;
-            g.fill(px, py, px + W, py + ph, BG);
+            int border = panelHover ? (0xCC000000 | (color & 0xFFFFFF)) : BORDER;
+            g.fill(px, py, px + W, py + ph, panelHover ? 0xF21D212A : BG);
             g.fill(px, py, px + W, py + 1, border);
             g.fill(px, py + ph - 1, px + W, py + ph, border);
             g.fill(px, py, px + 1, py + ph, border);
             g.fill(px + W - 1, py, px + W, py + ph, border);
-            g.fill(px + 1, py + 1, px + W - 1, py + HEAD, draggingPanel == category ? 0xFF252A35 : HEADER);
+            g.fill(px + 1, py + 1, px + W - 1, py + HEAD,
+                    draggingPanel == category ? 0xFF2F3748 : panelHover ? 0xFF262C38 : HEADER);
             g.fill(px + 1, py + 1, px + 3, py + HEAD, color);
             Ui.text(g, f, category.displayName(), px + 7, py + 4, color);
             String count = String.valueOf(modulesIn(category).size());
@@ -262,8 +264,7 @@ public final class PanelGui extends Screen {
     private void renderTopBar(GuiGraphicsExtractor g, int mouseX, int mouseY, Font f) {
         int x = topBarStart();
         int tabW = f.width("Модули") + 14;
-        boolean hover = Ui.inside(mouseX, mouseY, x, 3, tabW, 14);
-        g.fill(x, 3, x + tabW, 17, 0x33000000 | 0xFF4DD2FF & 0xFFFFFF);
+        g.fill(x, 3, x + tabW, 17, 0x55000000 | (0xFF4DD2FF & 0xFFFFFF));
         Ui.textCentered(g, f, "Модули", x + tabW / 2, 6, 0xFF4DD2FF);
         renderTopButton(g, mouseX, mouseY, x + tabW + 2, 4, 48, "Окно");
     }
