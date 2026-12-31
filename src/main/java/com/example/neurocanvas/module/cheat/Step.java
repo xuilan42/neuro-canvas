@@ -12,7 +12,7 @@ public final class Step extends Module {
     private final Setting height = add(Setting.number("Высота", 0.6, 2.0, 1.0));
 
     public Step() {
-        super("Step", Category.MISC, "Поднимает высоту шага: игрок заходит на полные блоки", false);
+        super("Step", Category.MOVEMENT, "Поднимает высоту шага: игрок заходит на полные блоки", false);
         aiControllable = false;
     }
 

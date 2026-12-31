@@ -27,6 +27,7 @@ public final class KillAura extends Module {
     private final Setting waitCooldown;
     private final Setting rotationMode;
     private final Setting rotSpeed;
+    private final Setting rotSpeedSpread;
     private final Setting smoothness;
     private final Setting jitter;
     private final Setting reaction;
@@ -62,6 +63,7 @@ public final class KillAura extends Module {
         waitCooldown = add(Setting.bool("WaitCooldown", true));
         rotationMode = add(Setting.choice("Rotation", "Silent", "Silent", "Off"));
         rotSpeed = add(Setting.number("RotSpeed", 25.0, 5.0, 90.0));
+        rotSpeedSpread = add(Setting.number("RotSpeedSpread", 25.0, 0.0, 100.0));
         smoothness = add(Setting.number("Smoothness", 75.0, 0.0, 95.0));
         jitter = add(Setting.number("Jitter", 0.15, 0.0, 1.0));
         reaction = add(Setting.number("Reaction", 120.0, 0.0, 500.0));
@@ -161,9 +163,16 @@ public final class KillAura extends Module {
         if (now - targetSinceMs >= (long) reaction.number()) {
             engaged = true;
         }
+        boolean sentRotation = false;
         if (silent) {
+            boolean moved = Math.abs(step.yaw() - silentYaw) > 0.001F || Math.abs(step.pitch() - silentPitch) > 0.001F;
             silentYaw = step.yaw();
             silentPitch = step.pitch();
+            if (moved) {
+                player.connection.send(new ServerboundMovePlayerPacket.Rot(
+                        silentYaw, silentPitch, player.onGround(), player.horizontalCollision));
+                sentRotation = true;
+            }
         }
 
         if (now < nextAttackMs) {
@@ -180,7 +189,7 @@ public final class KillAura extends Module {
             return;
         }
 
-        if (silent) {
+        if (silent && !sentRotation) {
             player.connection.send(new ServerboundMovePlayerPacket.Rot(
                     silentYaw, silentPitch, player.onGround(), player.horizontalCollision));
         }
@@ -215,6 +224,9 @@ public final class KillAura extends Module {
                 ? RotationController.Mode.OFF
                 : RotationController.Mode.SILENT;
         double maxYaw = rotSpeed.number();
+        double spread = rotSpeedSpread.number() / 100.0;
+        maxYaw *= 1.0 + (ThreadLocalRandom.current().nextDouble() * 2.0 - 1.0) * spread;
+        maxYaw = Math.max(1.0, maxYaw);
         if (NeuroAura.ready()) {
             maxYaw = Math.min(maxYaw, NeuroAura.turnSpeedCap());
         }

@@ -90,7 +90,7 @@ public final class Showcase extends Module {
     private long lastNano = System.nanoTime();
 
     public Showcase() {
-        super("Showcase", Category.FRIENDS, "Show the cosmetics other users wear, and let them see yours (shared items only)", true);
+        super("Showcase", Category.COSMETICS, "Show the cosmetics other users wear, and let them see yours (shared items only)", true);
         aiControllable = false;
         alwaysOn = true;
     }

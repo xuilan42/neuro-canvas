@@ -14,7 +14,7 @@ public final class FreeLook extends Module {
     private Perspective previous;
 
     public FreeLook() {
-        super("FreeLook", Category.WORLD, "Look around with the camera while your character keeps facing forward (Left Alt, toggle)", false);
+        super("FreeLook", Category.VISUALS, "Look around with the camera while your character keeps facing forward (Left Alt, toggle)", false);
         aiControllable = false;
         key = 342;
         hold = false;

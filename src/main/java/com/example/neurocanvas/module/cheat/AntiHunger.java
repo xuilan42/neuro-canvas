@@ -9,7 +9,7 @@ public final class AntiHunger extends Module {
     private static volatile AntiHunger active;
 
     public AntiHunger() {
-        super("AntiHunger", Category.COMBAT, "Скрывает команду спринта от сервера, снижая расход голода", false);
+        super("AntiHunger", Category.PLAYER, "Скрывает команду спринта от сервера, снижая расход голода", false);
         aiControllable = false;
     }
 

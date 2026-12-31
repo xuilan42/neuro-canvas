@@ -12,7 +12,7 @@ public final class Spider extends Module {
     private final Setting climbSpeed = add(Setting.number("Скорость лазания", 0.1, 0.5, 0.25));
 
     public Spider() {
-        super("Spider", Category.MISC, "Лазает по стенам при движении вперёд в блок", false);
+        super("Spider", Category.MOVEMENT, "Лазает по стенам при движении вперёд в блок", false);
         aiControllable = false;
     }
 

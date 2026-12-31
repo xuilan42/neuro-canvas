@@ -18,7 +18,7 @@ public final class AutoEat extends Module {
     private long nextUseMs;
 
     public AutoEat() {
-        super("AutoEat", Category.MISC, "Автоматически ест еду и пьёт зелья при низком здоровье или голоде", false);
+        super("AutoEat", Category.PLAYER, "Автоматически ест еду и пьёт зелья при низком здоровье или голоде", false);
         aiControllable = false;
     }
 

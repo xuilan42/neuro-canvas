@@ -75,11 +75,11 @@ tasks.register('deployToPrism') {
         def dir = new File('/home/dbnz/.local/share/PrismLauncher/instances/26.2/minecraft/mods')
         if (dir.isDirectory()) {
             def built = tasks.named('jar').get().archiveFile.get().asFile
-            copy {
-                from built
-                into dir
-                rename { "neuro-canvas-26.2-${project.version}.jar" }
-            }
+            // Atomic replace: overwriting a jar in place while MC runs makes Knot read garbage offsets
+            def tmp = new File(dir, "neuro-canvas-26.2-${project.version}.jar.tmp")
+            def target = new File(dir, "neuro-canvas-26.2-${project.version}.jar").toPath()
+            java.nio.file.Files.copy(built.toPath(), tmp.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            java.nio.file.Files.move(tmp.toPath(), target, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE)
         }
     }
 }

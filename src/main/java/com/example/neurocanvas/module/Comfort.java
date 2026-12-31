@@ -13,7 +13,7 @@ public final class Comfort extends Module {
     private final Setting noTotem = add(Setting.bool("No totem animation", false));
 
     public Comfort() {
-        super("Comfort", Category.WORLD, "Lower fire, no camera bobbing or shake, steady field of view and fewer screen overlays", false);
+        super("Comfort", Category.VISUALS, "Lower fire, no camera bobbing or shake, steady field of view and fewer screen overlays", false);
     }
 
     /** How far to move the fire overlay down (0 when off). */

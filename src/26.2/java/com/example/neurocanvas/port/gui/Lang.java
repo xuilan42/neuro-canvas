@@ -216,6 +216,7 @@ public final class Lang {
             Map.entry("OnAttack", "При атаке"),
             Map.entry("Walk", "Ходить"),
             Map.entry("OnlyVisible", "Только видимые"),
+            Map.entry("RotSpeedSpread", "Разброс скорости"),
             Map.entry("RotSpeed", "Скорость поворота"),
             Map.entry("Reaction", "Задержка реакции"),
             Map.entry("AimPoint", "Точка прицела"),

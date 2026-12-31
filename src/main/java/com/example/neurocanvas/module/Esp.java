@@ -54,7 +54,7 @@ public final class Esp extends Module {
     private final Map<Integer, Integer> glow = new HashMap<>();
 
     public Esp() {
-        super("ESP", Category.COMBAT, "Boxes, 2D frames or outlines around players, mobs and items", false);
+        super("ESP", Category.VISUALS, "Boxes, 2D frames or outlines around players, mobs and items", false);
         aiControllable = false;
         playerColor.setArgb(0xFFFFFFFF);
         hostileColor.setArgb(0xFFFF4D4D);

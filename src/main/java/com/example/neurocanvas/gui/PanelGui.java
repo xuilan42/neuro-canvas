@@ -28,21 +28,22 @@ import org.lwjgl.glfw.GLFW;
  * and top section tabs. The classic window menu is still available through the "Окно" button.
  */
 public final class PanelGui extends Screen {
-    private static final int W = 152;
-    private static final int HEAD = 16;
-    private static final int ROW = 13;
-    private static final int SET_H = 12;
-    private static final int NUM_H = 17;
+    private static final int DEFAULT_W = 152;
+    private static final int PANEL_TOP = 34;
+    private static final int PANEL_GAP = 8;
+    private static final int RADIUS = 7;
+    private int W = DEFAULT_W;
+    private static final int HEAD = 24;
+    private static final int ROW = 15;
+    private static final int SET_H = 14;
+    private static final int NUM_H = 20;
     private static final int CW = 248;
     private static final String[] TOP_TABS = {"Модули", "Косметика", "Друзья", "NeuroConfig", "Конфиги"};
-    private static final int BG = 0xE6121318;
-    private static final int BG_HOVER = 0xF21D212A;
-    private static final int BORDER = 0x33FFFFFF;
-    private static final int HEADER = 0xFF1B1E26;
-    private static final int HEADER_HOVER = 0xFF262C38;
-    private static final int TEXT = 0xFFE6E6E6;
-    private static final int DIM = 0xFF7A808C;
-    private static final int HOVER = 0x26FFFFFF;
+    private static final int BG = 0xD91B202B;
+    private static final int BORDER = 0x30CDD9F2;
+    private static final int TEXT = 0xFFEAF0FA;
+    private static final int DIM = 0xFFA0AABD;
+    private static final int HOVER = 0x22DCE8FF;
     private static final int[] PALETTE = {
             0xFFFFFFFF, 0xFFFF4D4D, 0xFFFF9F43, 0xFFFFE14D, 0xFF4DFF88, 0xFF4DD2FF,
             0xFF4D7CFF, 0xFFB07CFF, 0xFFFF7AC6, 0xFF9AA4B2, 0xFF101318, 0xFF000000
@@ -51,7 +52,24 @@ public final class PanelGui extends Screen {
     private static final Map<Category, int[]> POSITIONS = new HashMap<>();
     private static boolean positionsLoaded;
     private static final Set<String> EXPANDED = new HashSet<>();
+    private static final Map<Category, Integer> SCROLL = new HashMap<>();
     private static int activeTab;
+    private static int lastPanelWidth;
+    private static int lastRowHeight;
+    private int columns;
+    private int rows;
+    private final Map<String, Float> expansion = new HashMap<>();
+    private final Map<String, Float> toggles = new HashMap<>();
+    private final Map<String, Float> hovers = new HashMap<>();
+    private final Map<Category, Float> panelHovers = new HashMap<>();
+    private final Map<Setting, Float> switches = new HashMap<>();
+    private final List<Category> raised = new ArrayList<>();
+    private final Map<Category, Float> scrollMotion = new HashMap<>();
+    private float tabIn = 1f;
+    private float tabX = Float.NaN;
+    private float tabW;
+    private boolean blur;
+    private float frameDt;
 
     private Screen parent;
     private Category draggingPanel;
@@ -102,19 +120,21 @@ public final class PanelGui extends Screen {
     @Override
     protected void init() {
         loadPositions();
-        int x = 8;
-        int y = 22;
-        int rowHeight = Math.max(120, height / 2 - 8);
+        List<Category> common = new ArrayList<>();
         for (Category category : allCategories()) {
-            if (!POSITIONS.containsKey(category)) {
-                if (x + W > width - 4 && x > 8) {
-                    x = 8;
-                    y += rowHeight;
-                }
-                POSITIONS.put(category, new int[] {x, Math.max(22, y)});
-                x += W + 6;
+            if (isCommon(category)) {
+                common.add(category);
+            } else {
+                POSITIONS.putIfAbsent(category, new int[] {8, PANEL_TOP});
             }
         }
+        // Fit the seven module columns in a grid; compact screens use narrower panels and more rows.
+        columns = Math.max(1, Math.min(common.size(), (width - 16 + PANEL_GAP) / (112 + PANEL_GAP)));
+        W = Math.max(1, Math.min(DEFAULT_W, (width - 16 - (columns - 1) * PANEL_GAP) / columns));
+        rows = Math.max(1, (common.size() + columns - 1) / columns);
+        placeMissingPanels(common);
+        lastPanelWidth = W;
+        lastRowHeight = rowHeight();
         if (activeTab == 4) {
             refreshPresets();
         }
@@ -130,6 +150,92 @@ public final class PanelGui extends Screen {
         return out;
     }
 
+    private static boolean isCommon(Category category) {
+        return category != Category.COSMETICS && category != Category.FRIENDS
+                && category != Category.AI && category != Category.CONFIG;
+    }
+
+    private int rowHeight() {
+        return Math.max(HEAD + ROW + 4, (height - PANEL_TOP - PANEL_GAP * rows) / rows);
+    }
+
+    private int[] gridPosition(int index) {
+        return new int[] {8 + (index % columns) * (W + PANEL_GAP),
+                PANEL_TOP + (index / columns) * (rowHeight() + PANEL_GAP)};
+    }
+
+    private void placeMissingPanels(List<Category> categories) {
+        // Try the existing arrangement first, so upgrades don't unnecessarily discard dragged positions.
+        boolean clamped = false;
+        for (Category category : categories) {
+            int[] pos = POSITIONS.get(category);
+            if (pos != null) {
+                int x = pos[0];
+                int y = pos[1];
+                clampPanel(category);
+                clamped |= pos[0] != x || pos[1] != y;
+            }
+        }
+        if ((clamped || lastPanelWidth == 0 || (lastPanelWidth > 0 && W > lastPanelWidth)
+                || (lastRowHeight > 0 && rowHeight() > lastRowHeight)) && panelsOverlap(categories)) {
+            // A smaller viewport can stack saved columns on the same screen edge.
+            resetCommonPositions(categories);
+            return;
+        }
+        for (Category category : categories) {
+            if (POSITIONS.containsKey(category)) {
+                continue;
+            }
+            for (int i = 0; i < columns * rows; i++) {
+                int[] candidate = gridPosition(i);
+                boolean free = true;
+                for (Category other : categories) {
+                    int[] pos = POSITIONS.get(other);
+                    if (pos != null && candidate[0] < pos[0] + W && candidate[0] + W > pos[0]
+                            && candidate[1] < pos[1] + rowHeight() && candidate[1] + rowHeight() > pos[1]) {
+                        free = false;
+                        break;
+                    }
+                }
+                if (free) {
+                    POSITIONS.put(category, candidate);
+                    break;
+                }
+            }
+            if (!POSITIONS.containsKey(category)) {
+                // The old layout has no free cell for the new categories: reflow the common panels only.
+                resetCommonPositions(categories);
+                return;
+            }
+        }
+    }
+
+    private boolean panelsOverlap(List<Category> categories) {
+        for (int i = 0; i < categories.size(); i++) {
+            Category first = categories.get(i);
+            int[] a = POSITIONS.get(first);
+            if (a == null) {
+                continue;
+            }
+            for (int j = i + 1; j < categories.size(); j++) {
+                Category second = categories.get(j);
+                int[] b = POSITIONS.get(second);
+                if (b != null && a[0] < b[0] + W && a[0] + W > b[0]
+                        && a[1] < b[1] + Math.max(panelHeight(second), rowHeight())
+                        && a[1] + Math.max(panelHeight(first), rowHeight()) > b[1]) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private void resetCommonPositions(List<Category> categories) {
+        for (int i = 0; i < categories.size(); i++) {
+            POSITIONS.put(categories.get(i), gridPosition(i));
+        }
+    }
+
     private List<Category> visibleCategories() {
         List<Category> out = new ArrayList<>();
         if (activeTab == 4) {
@@ -137,7 +243,7 @@ public final class PanelGui extends Screen {
         }
         for (Category c : allCategories()) {
             if (activeTab == 0) {
-                if (c != Category.COSMETICS && c != Category.FRIENDS && c != Category.AI) {
+                if (isCommon(c)) {
                     out.add(c);
                 }
             } else {
@@ -149,6 +255,12 @@ public final class PanelGui extends Screen {
                 if (c == wanted) {
                     out.add(c);
                 }
+            }
+        }
+        // The last interacted window is drawn on top and receives input first.
+        for (Category category : raised) {
+            if (out.remove(category)) {
+                out.add(category);
             }
         }
         return out;
@@ -172,36 +284,77 @@ public final class PanelGui extends Screen {
             case WORLD -> 0xFF66C97A;
             case HUD -> 0xFFFFC857;
             case FRIENDS -> 0xFF57D3C4;
+            case MOVEMENT -> 0xFF4DC4FF;
+            case PLAYER -> 0xFFFF9F43;
             case MISC -> 0xFF9AA4B2;
             case AI -> 0xFF7FD1FF;
             case CONFIG -> 0xFF9AA4B2;
         };
     }
 
-    private int panelHeight(Category category) {
-        int h = HEAD + 3;
-        for (Module m : modulesIn(category)) {
-            h += ROW;
-            if (EXPANDED.contains(m.name)) {
-                for (Setting s : m.settings) {
-                    h += s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
-                }
-                h += 2;
-            }
+    private static float smooth(float value, float target, float dt, float speed) {
+        if (Math.abs(value - target) < 0.003f || !Interface.animations()) {
+            return target;
         }
-        return h + 2;
+        return target + (value - target) * (float) Math.exp(-dt * speed);
     }
 
-    /** Keeps a panel fully inside the screen when it fits; tall panels stay at the top edge. */
+    private float animate(Map<String, Float> values, String name, float target, float speed) {
+        float value = smooth(values.getOrDefault(name, target), target, frameDt, speed);
+        values.put(name, value);
+        return value;
+    }
+
+    private int settingsHeight(Module m) {
+        int h = 2;
+        for (Setting s : m.settings) {
+            h += s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
+        }
+        return h;
+    }
+
+    private float expandedAmount(Module m) {
+        return expansion.getOrDefault(m.name, EXPANDED.contains(m.name) ? 1f : 0f);
+    }
+
+    private int expandedHeight(Module m) {
+        return Math.round(settingsHeight(m) * expandedAmount(m));
+    }
+
+    private int contentHeight(Category category) {
+        int h = HEAD + 5;
+        for (Module m : modulesIn(category)) {
+            h += ROW + expandedHeight(m);
+        }
+        return h;
+    }
+
+    private int panelHeight(Category category) {
+        int[] pos = POSITIONS.get(category);
+        int available = height - (pos == null ? PANEL_TOP : pos[1]);
+        int limit = isCommon(category) ? Math.min(available, rowHeight()) : available;
+        return Math.min(contentHeight(category), Math.max(HEAD + 4, limit));
+    }
+
+    private int maxScroll(Category category) {
+        return Math.max(0, contentHeight(category) - panelHeight(category));
+    }
+
+    private int scroll(Category category) {
+        int offset = Math.max(0, Math.min(maxScroll(category), SCROLL.getOrDefault(category, 0)));
+        SCROLL.put(category, offset);
+        return Math.round(Math.max(0, Math.min(maxScroll(category), scrollMotion.getOrDefault(category, (float) offset))));
+    }
+
+    /** Keep the header and at least one row reachable without shifting the panel when settings unfold. */
     private void clampPanel(Category category) {
         int[] pos = POSITIONS.get(category);
         if (pos == null) {
             return;
         }
-        int ph = panelHeight(category);
         pos[0] = Math.max(0, Math.min(Math.max(0, width - W), pos[0]));
-        int maxY = Math.max(22, height - ph);
-        pos[1] = Math.max(22, Math.min(maxY, pos[1]));
+        int maxY = Math.max(PANEL_TOP, height - HEAD - ROW - 4);
+        pos[1] = Math.max(PANEL_TOP, Math.min(maxY, pos[1]));
     }
 
     private String clip(String text, int maxWidth) {
@@ -226,128 +379,213 @@ public final class PanelGui extends Screen {
         return key < 0 ? "" : InputUtil.fromKeyCode(key, 0).getLocalizedText().getString();
     }
 
+    private void glass(DrawContext ctx, int x, int y, int w, int h, int color, float focus) {
+        Ui.glow(ctx, x, y, w, h, RADIUS, color, 0.12f + focus * 0.28f, 9f);
+        Ui.roundRect(ctx, x, y + 3, w, h, RADIUS, 0x32000000);
+        if (blur) {
+            GuiFx.drawBlurred(ctx, x, y, w, h, RADIUS, 1f);
+        }
+        Ui.roundRect(ctx, x, y, w, h, RADIUS, blur
+                ? Ui.alpha(BG, 0.58f + 0.36f * Interface.glassOpacity()) : 0xF41B202B);
+        Ui.outline(ctx, x, y, w, h, RADIUS, -0.75f, 0f,
+                Ui.mix(BORDER, Ui.alpha(color, 0.72f), focus), Ui.mix(BORDER, Ui.alpha(color, 0.72f), focus));
+    }
+
+    private void panelHeader(DrawContext ctx, int x, int y, int w, String title, String count, int color, float focus) {
+        Ui.roundRect(ctx, x + 3, y + 3, w - 6, HEAD - 5, 5,
+                Ui.alpha(color, 0.10f + focus * 0.08f));
+        ctx.fill(x + 7, y + 7, x + 9, y + HEAD - 7, color);
+        int badgeW = count.isEmpty() ? 0 : Ui.width(textRenderer, count) + 10;
+        Ui.textMid(ctx, textRenderer, clip(title, Math.max(10, w - badgeW - 25)), x + 15, y, HEAD, TEXT);
+        if (badgeW > 0) {
+            Ui.roundRect(ctx, x + w - badgeW - 7, y + 5, badgeW, HEAD - 10, 4, Ui.alpha(color, 0.18f));
+            Ui.textCentered(ctx, textRenderer, count, x + w - 7 - badgeW / 2, y + (HEAD - 8) / 2, color);
+        }
+    }
+
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         long now = System.nanoTime();
-        float dt = Math.min(0.1f, (now - lastNano) / 1e9f);
+        frameDt = Math.max(0f, Math.min(0.1f, (now - lastNano) / 1e9f));
         lastNano = now;
-        open = Math.min(1f, open + dt * 7f);
-        float ease = 1f - (1f - open) * (1f - open) * (1f - open);
-        int slide = Math.round((1f - ease) * 22f);
-        // Full-screen backdrop: gives a calm dark canvas and repaints the whole area each frame.
-        ctx.fill(0, 0, width, height, 0x4010141A);
-        ctx.getMatrices().push();
-        ctx.getMatrices().translate(slide, 0, 0);
+        boolean anim = Interface.animations();
+        open = anim ? Math.min(1f, open + frameDt * 3.8f) : 1f;
+        tabIn = anim ? Math.min(1f, tabIn + frameDt * 5f) : 1f;
+        float ease = 1f - (float) Math.pow(1f - open, 3);
+        float blurStrength = Interface.guiBlur();
+        blur = Interface.shaderEffects() && blurStrength > 0.01f;
+        if (blur) {
+            GuiFx.captureBlur(client, ctx, blurStrength);
+            blur = GuiFx.blurAvailable();
+        }
+        if (blur) {
+            GuiFx.drawBlurred(ctx, 0, 0, width, height, 0, ease * 0.8f);
+        }
+        ctx.fill(0, 0, width, height, Ui.alpha(0x101521, 0.53f * ease));
         int acc = Interface.theme().accent();
-        renderTopBar(ctx, mouseX - slide, mouseY, acc);
-
+        renderTopBar(ctx, mouseX, mouseY, acc);
         if (activeTab == 4) {
-            renderConfigs(ctx, mouseX - slide, mouseY);
-            ctx.getMatrices().pop();
+            renderConfigs(ctx, mouseX, mouseY);
             return;
         }
-        mouseX -= slide;
 
-        for (Category category : visibleCategories()) {
+        List<Category> visible = visibleCategories();
+        for (Category category : visible) {
+            for (Module m : modulesIn(category)) {
+                animate(expansion, m.name, EXPANDED.contains(m.name) ? 1f : 0f, 19f);
+            }
+            int target = Math.max(0, Math.min(maxScroll(category), SCROLL.getOrDefault(category, 0)));
+            SCROLL.put(category, target);
+            float current = Math.min(maxScroll(category), scrollMotion.getOrDefault(category, (float) target));
+            scrollMotion.put(category, smooth(current, target, frameDt, 22f));
+        }
+        for (int i = 0; i < visible.size(); i++) {
+            Category category = visible.get(i);
             int[] pos = POSITIONS.get(category);
             if (pos == null) {
                 continue;
             }
             clampPanel(category);
+            float entrance = Math.max(0f, Math.min(1f, open * 1.4f - i * 0.055f));
+            int slide = Math.round((float) Math.pow(1f - entrance, 3) * 20f
+                    + (float) Math.pow(1f - tabIn, 3) * 12f);
             int px = pos[0];
-            int py = pos[1];
+            int py = pos[1] + slide;
             int color = categoryColor(category);
             int ph = panelHeight(category);
             boolean panelHover = inside(mouseX, mouseY, px, py, W, ph);
-            int border = panelHover ? (0xCC000000 | (color & 0xFFFFFF)) : BORDER;
-            ctx.fill(px, py, px + W, py + ph, panelHover ? BG_HOVER : BG);
-            ctx.fill(px, py, px + W, py + 1, border);
-            ctx.fill(px, py + ph - 1, px + W, py + ph, border);
-            ctx.fill(px, py, px + 1, py + ph, border);
-            ctx.fill(px + W - 1, py, px + W, py + ph, border);
-            int headerColor = draggingPanel == category ? 0xFF2F3748 : panelHover ? HEADER_HOVER : HEADER;
-            ctx.fill(px + 1, py + 1, px + W - 1, py + HEAD, headerColor);
-            ctx.fill(px + 1, py + 1, px + 3, py + HEAD, color);
-            Ui.text(ctx, textRenderer, category.label, px + 7, py + 4, color);
-            String count = String.valueOf(modulesIn(category).size());
-            Ui.text(ctx, textRenderer, count, px + W - 6 - Ui.width(textRenderer, count), py + 4, DIM);
+            for (int j = i + 1; panelHover && j < visible.size(); j++) {
+                Category above = visible.get(j);
+                int[] other = POSITIONS.get(above);
+                if (other != null && inside(mouseX, mouseY, other[0], other[1], W, panelHeight(above))) {
+                    panelHover = false;
+                }
+            }
+            float focus = smooth(panelHovers.getOrDefault(category, 0f), panelHover || draggingPanel == category ? 1f : 0f, frameDt, 14f);
+            panelHovers.put(category, focus);
+            glass(ctx, px, py, W, ph, color, focus);
+            List<Module> modules = modulesIn(category);
+            panelHeader(ctx, px, py, W, category.label, String.valueOf(modules.size()), color, focus);
 
-            int y = py + HEAD + 2;
-            for (Module m : modulesIn(category)) {
-                boolean hover = inside(mouseX, mouseY, px, y, W, ROW);
-                if (hover) {
-                    ctx.fill(px + 1, y, px + W - 1, y + ROW, HOVER);
-                }
-                boolean on = m.enabled;
-                ctx.fill(px + 6, y + 4, px + 10, y + 8, on ? color : DIM);
-                boolean expanded = EXPANDED.contains(m.name);
-                int textW = W - 32;
-                String key = m.key >= 0 ? keyName(m.key) : "";
-                if (!key.isEmpty()) {
-                    Ui.text(ctx, textRenderer, key, px + W - 14 - Ui.width(textRenderer, key), y + 2, DIM);
-                    textW -= Ui.width(textRenderer, key) + 4;
-                }
-                Ui.text(ctx, textRenderer, clip(m.name, Math.max(10, textW)), px + 14, y + 2, on ? color : TEXT);
-                if (!m.settings.isEmpty()) {
-                    Ui.text(ctx, textRenderer, expanded ? "-" : "+", px + W - 10, y + 2, DIM);
+            int viewTop = py + HEAD + 2;
+            int viewBottom = py + ph - 3;
+            boolean contentHover = panelHover && inside(mouseX, mouseY, px, viewTop, W, viewBottom - viewTop);
+            ctx.enableScissor(px + 2, viewTop, px + W - 2, viewBottom);
+            int y = viewTop - scroll(category);
+            for (Module m : modules) {
+                boolean hover = contentHover && inside(mouseX, mouseY, px, y, W, ROW);
+                float hoverAmount = animate(hovers, m.name, hover ? 1f : 0f, 18f);
+                float on = animate(toggles, m.name, m.enabled ? 1f : 0f, 16f);
+                int extra = expandedHeight(m);
+                if (y + ROW > viewTop && y < viewBottom) {
+                    if (on > 0.01f || hoverAmount > 0.01f) {
+                        Ui.roundRect(ctx, px + 4, y + 1, W - 8, ROW - 2, 4,
+                                Ui.mix(Ui.alpha(color, on * 0.17f), HOVER, hoverAmount * 0.75f));
+                    }
+                    int dot = Ui.mix(DIM, color, on);
+                    if (on > 0.02f) {
+                        Ui.glow(ctx, px + 8, y + 5, 5, 5, 2, color, on * 0.65f, 4f);
+                    }
+                    Ui.roundRect(ctx, px + 8, y + 5, 5, 5, 2, dot);
+                    int textW = W - 38;
+                    String key = m.key >= 0 ? clip(keyName(m.key), Math.max(12, W / 4)) : "";
+                    if (!key.isEmpty()) {
+                        int keyW = Ui.width(textRenderer, key);
+                        Ui.textMid(ctx, textRenderer, key, px + W - 17 - keyW, y, ROW, DIM);
+                        textW -= keyW + 4;
+                    }
+                    Ui.textMid(ctx, textRenderer, clip(m.name, Math.max(10, textW)), px + 18, y, ROW, Ui.mix(TEXT, color, on));
+                    if (!m.settings.isEmpty()) {
+                        int cx = px + W - 10;
+                        int cy = y + ROW / 2;
+                        ctx.fill(cx - 2, cy, cx + 3, cy + 1, DIM);
+                        int arm = Math.round(2f * (1f - expandedAmount(m)));
+                        ctx.fill(cx, cy - arm, cx + 1, cy + arm + 1, DIM);
+                    }
                 }
                 y += ROW;
-                if (!expanded) {
+                if (extra <= 0) {
                     continue;
                 }
-                int sx = px + 14;
-                int sw = W - 22;
-                for (Setting s : m.settings) {
-                    int sh = s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
-                    boolean shover = inside(mouseX, mouseY, px + 4, y, W - 8, sh);
-                    if (shover) {
-                        ctx.fill(px + 2, y, px + W - 2, y + sh, 0x16FFFFFF);
+                int end = y + extra;
+                if (end > viewTop && y < viewBottom) {
+                    ctx.enableScissor(px + 3, Math.max(viewTop, y), px + W - 3, Math.min(viewBottom, end));
+                    ctx.fill(px + 6, y, px + W - 6, end, 0x31101620);
+                    ctx.fill(px + 8, y + 1, px + 9, end, Ui.alpha(color, 0.45f));
+                    int sx = px + 15;
+                    int sw = W - 25;
+                    int sy = y;
+                    for (Setting s : m.settings) {
+                        int sh = s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
+                        if (sy + sh > viewTop && sy < Math.min(viewBottom, end)) {
+                            renderSetting(ctx, s, sx, sy, sw, sh, color,
+                                    contentHover && myIn(mouseY, sy, sh, end) && mouseX >= px + 4 && mouseX < px + W - 4);
+                        }
+                        sy += sh;
                     }
-                    switch (s.kind) {
-                        case BOOL -> {
-                            boolean b = s.on();
-                            ctx.fill(sx, y + 3, sx + 6, y + 9, b ? acc : DIM);
-                            Ui.text(ctx, textRenderer, clip(s.name, sw - 10), sx + 10, y + 2, b ? TEXT : DIM);
-                        }
-                        case CHOICE -> {
-                            String val = s.option();
-                            int vw = Ui.width(textRenderer, val);
-                            Ui.text(ctx, textRenderer, clip(s.name, Math.max(10, sw - vw - 8)), sx, y + 2, TEXT);
-                            Ui.text(ctx, textRenderer, val, sx + sw - vw, y + 2, acc);
-                        }
-                        case NUMBER -> {
-                            String val = numberText(s);
-                            Ui.text(ctx, textRenderer, clip(s.name, Math.max(10, sw - Ui.width(textRenderer, val) - 6)), sx, y + 2, TEXT);
-                            Ui.text(ctx, textRenderer, val, sx + sw - Ui.width(textRenderer, val), y + 2, acc);
-                            double t = (s.value - s.min) / Math.max(1.0E-9, s.max - s.min);
-                            int barY = y + sh - 4;
-                            ctx.fill(sx, barY, sx + sw, barY + 2, 0x33FFFFFF);
-                            int fill = (int) Math.round(sw * Math.max(0.0, Math.min(1.0, t)));
-                            if (fill > 0) {
-                                ctx.fill(sx, barY, sx + fill, barY + 2, acc);
-                            }
-                        }
-                        case COLOR -> {
-                            int argb = s.argb();
-                            ctx.fill(sx, y + 2, sx + 8, y + 10, argb);
-                            String hex = String.format(Locale.ROOT, "#%06X", argb & 0xFFFFFF);
-                            Ui.text(ctx, textRenderer, clip(s.name, Math.max(10, sw - 46)), sx + 12, y + 2, TEXT);
-                            Ui.text(ctx, textRenderer, hex, sx + sw - Ui.width(textRenderer, hex), y + 2, DIM);
-                        }
-                        case BUTTON -> Ui.text(ctx, textRenderer, clip(s.name, sw), sx, y + 2, acc);
-                    }
-                    y += sh;
+                    ctx.disableScissor();
                 }
-                y += 2;
+                y = end;
+            }
+            ctx.disableScissor();
+            int maxScroll = maxScroll(category);
+            if (maxScroll > 0) {
+                int viewH = viewBottom - viewTop;
+                int thumbH = Math.min(viewH, Math.max(8, viewH * viewH / (viewH + maxScroll)));
+                int thumbY = viewTop + scroll(category) * (viewH - thumbH) / maxScroll;
+                Ui.roundRect(ctx, px + W - 4, thumbY, 2, thumbH, 1, Ui.alpha(color, 0.72f));
             }
         }
-        ctx.getMatrices().pop();
+    }
+
+    private static boolean myIn(int mouseY, int y, int h, int end) {
+        return mouseY >= y && mouseY < Math.min(y + h, end);
+    }
+
+    private void renderSetting(DrawContext ctx, Setting s, int sx, int y, int sw, int sh, int acc, boolean hover) {
+        if (hover) {
+            ctx.fill(sx - 3, y, sx + sw + 3, y + sh, 0x16FFFFFF);
+        }
+        switch (s.kind) {
+            case BOOL -> {
+                float target = s.on() ? 1f : 0f;
+                float amount = smooth(switches.getOrDefault(s, target), target, frameDt, 20f);
+                switches.put(s, amount);
+                Ui.textMid(ctx, textRenderer, clip(s.name, sw - 23), sx, y, sh, Ui.mix(DIM, TEXT, amount));
+                Ui.roundRect(ctx, sx + sw - 17, y + 3, 17, 8, 4, Ui.mix(0xFF414B5C, Ui.alpha(acc, 0.65f), amount));
+                Ui.roundRect(ctx, sx + sw - 15 + Math.round(8 * amount), y + 4, 6, 6, 3, TEXT);
+            }
+            case CHOICE -> {
+                String val = clip(s.option(), Math.max(12, sw / 2));
+                int vw = Ui.width(textRenderer, val);
+                Ui.textMid(ctx, textRenderer, clip(s.name, Math.max(10, sw - vw - 8)), sx, y, sh, TEXT);
+                Ui.textMid(ctx, textRenderer, val, sx + sw - vw, y, sh, acc);
+            }
+            case NUMBER -> {
+                String val = numberText(s);
+                Ui.text(ctx, textRenderer, clip(s.name, Math.max(10, sw - Ui.width(textRenderer, val) - 6)), sx, y + 2, TEXT);
+                Ui.text(ctx, textRenderer, val, sx + sw - Ui.width(textRenderer, val), y + 2, acc);
+                float t = (float) Math.max(0, Math.min(1, (s.value - s.min) / Math.max(1.0E-9, s.max - s.min)));
+                int barY = y + sh - 6;
+                Ui.roundRect(ctx, sx, barY, sw, 3, 1, 0x504F617A);
+                Ui.roundRect(ctx, sx, barY, Math.round(sw * t), 3, 1, acc);
+                Ui.roundRect(ctx, sx + Math.round((sw - 5) * t), barY - 1, 5, 5, 2, TEXT);
+            }
+            case COLOR -> {
+                int argb = s.argb();
+                Ui.roundRect(ctx, sx, y + 3, 9, 8, 2, argb);
+                String hex = String.format(Locale.ROOT, "#%06X", argb & 0xFFFFFF);
+                Ui.textMid(ctx, textRenderer, clip(s.name, Math.max(10, sw - 48)), sx + 13, y, sh, TEXT);
+                Ui.textMid(ctx, textRenderer, hex, sx + sw - Ui.width(textRenderer, hex), y, sh, DIM);
+            }
+            case BUTTON -> Ui.textMid(ctx, textRenderer, clip(s.name, sw), sx, y, sh, acc);
+        }
     }
 
     // ---- configs tab -----------------------------------------------------------------------------
 
     private int configX() { return Math.max(8, (width - CW) / 2); }
-    private int configY() { return 22; }
+    private int configY() { return PANEL_TOP; }
     private int configListY() { return configY() + HEAD + 84 + (configStatus.isEmpty() ? 0 : 14); }
     private int presetRows() {
         return Math.max(0, (height - configListY() - 26) / 13);
@@ -368,15 +606,8 @@ public final class PanelGui extends Screen {
         int cy = configY();
         int color = 0xFF9AA4B2;
         boolean hover = inside(mouseX, mouseY, cx, cy, CW, configHeight());
-        int border = hover ? (0xCC000000 | (color & 0xFFFFFF)) : BORDER;
-        ctx.fill(cx, cy, cx + CW, cy + configHeight(), hover ? BG_HOVER : BG);
-        ctx.fill(cx, cy, cx + CW, cy + 1, border);
-        ctx.fill(cx, cy + configHeight() - 1, cx + CW, cy + configHeight(), border);
-        ctx.fill(cx, cy, cx + 1, cy + configHeight(), border);
-        ctx.fill(cx + CW - 1, cy, cx + CW, cy + configHeight(), border);
-        ctx.fill(cx + 1, cy + 1, cx + CW - 1, cy + HEAD, hover ? HEADER_HOVER : HEADER);
-        ctx.fill(cx + 1, cy + 1, cx + 3, cy + HEAD, color);
-        Ui.text(ctx, textRenderer, "Конфиги", cx + 7, cy + 4, color);
+        glass(ctx, cx, cy, CW, configHeight(), color, hover ? 0.75f : 0f);
+        panelHeader(ctx, cx, cy, CW, "Конфиги", String.valueOf(presets.size()), color, 0f);
 
         int innerX = cx + 10;
         int innerW = CW - 20;
@@ -416,11 +647,8 @@ public final class PanelGui extends Screen {
 
     private void drawButton(DrawContext ctx, int mouseX, int mouseY, int x, int y, int w, int h, String label) {
         boolean hover = inside(mouseX, mouseY, x, y, w, h);
-        ctx.fill(x, y, x + w, y + h, hover ? 0xCC2E3442 : 0xCC1A1E27);
-        ctx.fill(x, y, x + w, y + 1, hover ? 0x99FFFFFF : BORDER);
-        ctx.fill(x, y + h - 1, x + w, y + h, hover ? 0x99FFFFFF : BORDER);
-        ctx.fill(x, y, x + 1, y + h, hover ? 0x99FFFFFF : BORDER);
-        ctx.fill(x + w - 1, y, x + w, y + h, hover ? 0x99FFFFFF : BORDER);
+        Ui.roundRect(ctx, x, y, w, h, 4, hover ? 0xCC36435A : 0xAA283244);
+        Ui.outline(ctx, x, y, w, h, 4, -0.65f, 0f, BORDER, BORDER);
         Ui.textCentered(ctx, textRenderer, label, x + w / 2, y + (h - 8) / 2, hover ? 0xFFFFFFFF : TEXT);
     }
 
@@ -491,17 +719,25 @@ public final class PanelGui extends Screen {
 
     private void renderTopBar(DrawContext ctx, int mouseX, int mouseY, int acc) {
         int x = topBarStart();
+        int targetX = x;
+        for (int i = 0; i < activeTab; i++) {
+            targetX += Ui.width(textRenderer, TOP_TABS[i]) + 16;
+        }
+        int targetW = Ui.width(textRenderer, TOP_TABS[activeTab]) + 14;
+        tabX = smooth(Float.isNaN(tabX) ? targetX : tabX, targetX, frameDt, 20f);
+        tabW = smooth(tabW == 0 ? targetW : tabW, targetW, frameDt, 20f);
+        glass(ctx, x - 5, 4, topBarWidth() + 10, 24, acc, 0f);
+        Ui.roundRect(ctx, Math.round(tabX), 7, Math.round(tabW), 18, 5, Ui.alpha(acc, 0.30f));
+        Ui.roundRect(ctx, Math.round(tabX) + 6, 23, Math.max(1, Math.round(tabW) - 12), 1, 1, acc);
         for (int i = 0; i < TOP_TABS.length; i++) {
             String tab = TOP_TABS[i];
             int w = Ui.width(textRenderer, tab) + 14;
             boolean active = i == activeTab;
-            boolean hover = inside(mouseX, mouseY, x, 3, w, 14);
-            if (active) {
-                ctx.fill(x, 3, x + w, 17, 0x55000000 | (acc & 0xFFFFFF));
-            } else if (hover) {
-                ctx.fill(x, 3, x + w, 17, 0x44FFFFFF);
+            boolean hover = inside(mouseX, mouseY, x, 7, w, 18);
+            if (!active && hover) {
+                Ui.roundRect(ctx, x, 7, w, 18, 5, HOVER);
             }
-            Ui.textCentered(ctx, textRenderer, tab, x + w / 2, 6, active ? 0xFFFFFFFF : (hover ? 0xFFFFFFFF : DIM));
+            Ui.textCentered(ctx, textRenderer, tab, x + w / 2, 12, active || hover ? TEXT : DIM);
             x += w + 2;
         }
     }
@@ -511,9 +747,10 @@ public final class PanelGui extends Screen {
         for (int i = 0; i < TOP_TABS.length; i++) {
             String tab = TOP_TABS[i];
             int w = Ui.width(textRenderer, tab) + 14;
-            if (inside(mx, my, x, 3, w, 14)) {
+            if (inside(mx, my, x, 7, w, 18)) {
                 if (activeTab != i) {
                     activeTab = i;
+                    tabIn = 0f;
                     presetBox.focused = false;
                     if (activeTab == 4) {
                         refreshPresets();
@@ -534,14 +771,19 @@ public final class PanelGui extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        if (my < 20 && clickTopBar(mx, my)) {
+        if (my < PANEL_TOP && clickTopBar(mx, my)) {
             return true;
         }
         if (activeTab == 4) {
             return clickConfigs(mx, my, button);
         }
+        if (open < 1f || tabIn < 1f) {
+            return true;
+        }
         presetBox.focused = false;
-        for (Category category : visibleCategories()) {
+        List<Category> visible = visibleCategories();
+        for (int i = visible.size() - 1; i >= 0; i--) {
+            Category category = visible.get(i);
             int[] pos = POSITIONS.get(category);
             if (pos == null) {
                 continue;
@@ -553,17 +795,27 @@ public final class PanelGui extends Screen {
             if (!inside(mx, my, px, py, W, ph)) {
                 continue;
             }
+            raised.remove(category);
+            raised.add(category);
             if (my < py + HEAD) {
+                if (button != 0) {
+                    return true;
+                }
                 draggingPanel = category;
                 dragOffsetX = mx - px;
                 dragOffsetY = my - py;
                 return true;
             }
-            int y = py + HEAD + 2;
+            int viewTop = py + HEAD + 2;
+            if (my < viewTop || my >= py + ph - 3) {
+                return true;
+            }
+            int y = viewTop - scroll(category);
             for (Module m : modulesIn(category)) {
                 if (inside(mx, my, px, y, W, ROW)) {
                     if (button == 1 || mx >= px + W - 14) {
                         if (!m.settings.isEmpty()) {
+                            expansion.putIfAbsent(m.name, EXPANDED.contains(m.name) ? 1f : 0f);
                             if (!EXPANDED.remove(m.name)) {
                                 EXPANDED.add(m.name);
                             }
@@ -575,20 +827,24 @@ public final class PanelGui extends Screen {
                     return true;
                 }
                 y += ROW;
-                if (!EXPANDED.contains(m.name)) {
-                    continue;
-                }
-                int sx = px + 14;
-                int sw = W - 22;
-                for (Setting s : m.settings) {
-                    int sh = s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
-                    if (inside(mx, my, px + 4, y, W - 8, sh)) {
-                        clickSetting(s, mx, button, sx, sw);
-                        return true;
+                int extra = expandedHeight(m);
+                int end = y + extra;
+                if (my >= y && my < end) {
+                    if (EXPANDED.contains(m.name)) {
+                        int sx = px + 15;
+                        int sw = W - 25;
+                        for (Setting s : m.settings) {
+                            int sh = s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
+                            if (inside(mx, my, px + 4, y, W - 8, sh)) {
+                                clickSetting(s, mx, button, sx, sw);
+                                break;
+                            }
+                            y += sh;
+                        }
                     }
-                    y += sh;
+                    return true;
                 }
-                y += 2;
+                y = end;
             }
             return true;
         }
@@ -680,10 +936,9 @@ public final class PanelGui extends Screen {
         if (draggingPanel != null) {
             int[] pos = POSITIONS.get(draggingPanel);
             if (pos != null) {
-                int ph = panelHeight(draggingPanel);
-                int maxY = Math.max(22, height - ph);
-                pos[0] = (int) Math.max(0, Math.min(Math.max(0, width - W), mx - dragOffsetX));
-                pos[1] = (int) Math.max(22, Math.min(maxY, my - dragOffsetY));
+                pos[0] = (int) (mx - dragOffsetX);
+                pos[1] = (int) (my - dragOffsetY);
+                clampPanel(draggingPanel);
             }
             return true;
         }
@@ -713,6 +968,18 @@ public final class PanelGui extends Screen {
             int max = Math.max(0, presets.size() - presetRows());
             presetScroll = Math.max(0, Math.min(max, presetScroll - (int) Math.signum(amount)));
             return true;
+        }
+        if (open < 1f || tabIn < 1f) {
+            return true;
+        }
+        List<Category> visible = visibleCategories();
+        for (int i = visible.size() - 1; i >= 0; i--) {
+            Category category = visible.get(i);
+            int[] pos = POSITIONS.get(category);
+            if (pos != null && inside(mx, my, pos[0], pos[1], W, panelHeight(category))) {
+                SCROLL.put(category, Math.max(0, Math.min(maxScroll(category), (int) (SCROLL.getOrDefault(category, 0) - amount * ROW * 3))));
+                return true;
+            }
         }
         return super.mouseScrolled(mx, my, amount);
     }
@@ -775,8 +1042,13 @@ public final class PanelGui extends Screen {
                     continue;
                 }
                 try {
+                    if (parts[0].equals("geometry")) {
+                        lastPanelWidth = Integer.parseInt(parts[1]);
+                        lastRowHeight = Integer.parseInt(parts[2]);
+                        continue;
+                    }
                     Category category = Category.valueOf(parts[0]);
-                    POSITIONS.put(category, new int[] {Integer.parseInt(parts[1]), Math.max(22, Integer.parseInt(parts[2]))});
+                    POSITIONS.put(category, new int[] {Integer.parseInt(parts[1]), Math.max(PANEL_TOP, Integer.parseInt(parts[2]))});
                 } catch (IllegalArgumentException ignored) {
                     // Skip malformed lines.
                 }
@@ -791,6 +1063,7 @@ public final class PanelGui extends Screen {
             Path file = positionsFile();
             Files.createDirectories(file.getParent());
             StringBuilder out = new StringBuilder();
+            out.append("geometry ").append(lastPanelWidth).append(' ').append(lastRowHeight).append('\n');
             for (Map.Entry<Category, int[]> entry : POSITIONS.entrySet()) {
                 out.append(entry.getKey().name()).append(' ')
                         .append(entry.getValue()[0]).append(' ').append(entry.getValue()[1]).append('\n');

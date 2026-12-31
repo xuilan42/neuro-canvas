@@ -15,7 +15,7 @@ public final class EntitySpeed extends Module {
     private final Setting jumpControl = add(Setting.bool("Управление прыжком", false));
 
     public EntitySpeed() {
-        super("EntitySpeed", Category.MISC, "Ускоряет транспорт; JumpControl добавляет вертикальный полёт", false);
+        super("EntitySpeed", Category.MOVEMENT, "Ускоряет транспорт; JumpControl добавляет вертикальный полёт", false);
         aiControllable = false;
     }
 

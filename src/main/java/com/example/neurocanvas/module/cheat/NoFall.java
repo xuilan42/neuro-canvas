@@ -12,7 +12,7 @@ public final class NoFall extends Module {
     private final Setting minFall = add(Setting.number("Мин. высота падения", 0.5, 10.0, 1.5));
 
     public NoFall() {
-        super("NoFall", Category.MISC, "Шлёт пакеты с onGround=true в падении, снимая урон", false);
+        super("NoFall", Category.PLAYER, "Шлёт пакеты с onGround=true в падении, снимая урон", false);
         aiControllable = false;
     }
 

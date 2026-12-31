@@ -14,7 +14,7 @@ public final class ElytraFly extends Module {
     private final Setting vertical = add(Setting.number("Вертикально", 0.0, 2.0, 0.5));
 
     public ElytraFly() {
-        super("ElytraFly", Category.MISC, "Разгоняет в направлении взгляда при полёте на элитре", false);
+        super("ElytraFly", Category.MOVEMENT, "Разгоняет в направлении взгляда при полёте на элитре", false);
         aiControllable = false;
     }
 

@@ -24,7 +24,7 @@ public final class Scaffold extends Module {
     private long nextPlaceMs;
 
     public Scaffold() {
-        super("Scaffold", Category.MISC, "Ставит блоки под игрока на ходу; Tower строит вверх на прыжке", false);
+        super("Scaffold", Category.WORLD, "Ставит блоки под игрока на ходу; Tower строит вверх на прыжке", false);
         aiControllable = false;
     }
 

@@ -15,7 +15,7 @@ public final class VClip extends Module {
     private boolean wasEnabled;
 
     public VClip() {
-        super("VClip", Category.MISC, "Одноразовый рывок по взгляду при включении", false);
+        super("VClip", Category.MOVEMENT, "Одноразовый рывок по взгляду при включении", false);
         aiControllable = false;
     }
 

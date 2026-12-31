@@ -13,7 +13,7 @@ public final class NoFall extends Module {
     private final Setting minFallDistance;
 
     public NoFall() {
-        super("nofall", "NoFall", "Sends a ground-flagged position packet while falling to negate fall damage.", Category.MOVEMENT);
+        super("nofall", "NoFall", "Sends a ground-flagged position packet while falling to negate fall damage.", Category.PLAYER);
         minFallDistance = add(Setting.number("MinFallDistance", 1.5, 0.5, 10.0));
     }
 

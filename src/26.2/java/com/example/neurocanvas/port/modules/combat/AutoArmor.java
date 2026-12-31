@@ -20,7 +20,7 @@ public final class AutoArmor extends Module {
     private long nextActionMs;
 
     public AutoArmor() {
-        super("autoarmor", "AutoArmor", "Moves armor pieces from the hotbar into empty armor slots.", Category.COMBAT);
+        super("autoarmor", "AutoArmor", "Moves armor pieces from the hotbar into empty armor slots.", Category.PLAYER);
         onlyEmpty = add(Setting.bool("OnlyEmpty", true));
         delayMs = add(Setting.number("Delay", 150.0, 50.0, 500.0));
     }

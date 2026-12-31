@@ -49,7 +49,7 @@ public final class Teams extends Module {
     private final Set<String> friends = new TreeSet<>();
 
     public Teams(Path file) {
-        super("Teams", Category.COMBAT, "Teammates are skipped by Arrow and target modules (/teams add <name> for a manual list)", false);
+        super("Teams", Category.FRIENDS, "Teammates are skipped by Arrow and target modules (/teams add <name> for a manual list)", false);
         aiControllable = false;
         this.file = file;
         instance = this;

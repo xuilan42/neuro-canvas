@@ -67,6 +67,26 @@ public final class Icons {
         "######.##",
         "######...",
         "........."};
+    private static final String[] MOVEMENT = {
+        "....#....",
+        "....##...",
+        "....###..",
+        "########.",
+        "#########",
+        "########.",
+        "....###..",
+        "....##...",
+        "....#...."};
+    private static final String[] PLAYER = {
+        "..#####..",
+        "..#...#..",
+        "..#...#..",
+        "..#####..",
+        "...###...",
+        ".#######.",
+        ".#######.",
+        "##.###.##",
+        "##.###.##"};
     private static final String[] MISC = {
         "..#......",
         "#########",
@@ -108,6 +128,8 @@ public final class Icons {
             case WORLD -> WORLD;
             case HUD -> HUD;
             case FRIENDS -> FRIENDS;
+            case MOVEMENT -> MOVEMENT;
+            case PLAYER -> PLAYER;
             case MISC -> MISC;
             case AI -> AI;
             case CONFIG -> CONFIG;

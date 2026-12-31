@@ -20,7 +20,7 @@ public final class Blink extends Module {
     private float lastHealth;
 
     public Blink() {
-        super("Blink", Category.MISC, "Задерживает пакеты движения, синхронизируя позицию при выключении", false);
+        super("Blink", Category.MOVEMENT, "Задерживает пакеты движения, синхронизируя позицию при выключении", false);
         aiControllable = false;
     }
 

@@ -55,6 +55,7 @@ public final class ClickGui extends Screen {
     private static boolean expandedLoaded;
     private static double listScroll;
     private static double settingsScroll;
+    private double sideScroll;
 
     private Setting dragging;
     private int dragX0;
@@ -114,8 +115,14 @@ public final class ClickGui extends Screen {
         fit();
         NeuroCanvasClient.modules().get(com.example.neurocanvas.module.Friends.class).setMenuOpen(true);
         NeuroCanvasClient.modules().get(com.example.neurocanvas.module.Friends.class).refresh();
+        List<Category> cats = categories();
         if (tab == null) {
-            tab = categories().get(0);
+            tab = cats.get(0);
+        }
+        int ih = sideItemH(cats.size());
+        int selected = cats.indexOf(tab);
+        if (selected >= 0) {
+            sideScroll = clamp((selected + 1) * (ih + 2) - sideViewH(), 0, sideMaxScroll(cats.size()));
         }
         loadExpanded();
         if (tab == Category.CONFIG) {
@@ -215,6 +222,8 @@ public final class ClickGui extends Screen {
             case WORLD -> "Мир вокруг вас";
             case HUD -> "Информация на экране";
             case FRIENDS -> "Играть с друзьями";
+            case MOVEMENT -> "Двигайтесь быстрее и дальше";
+            case PLAYER -> "Настройка поведения игрока";
             case MISC -> "Меню и прочее";
             case AI -> "Опишите образ — ИИ настроит его";
             case CONFIG -> "Сохранить, загрузить и поделиться настройками";
@@ -259,11 +268,19 @@ public final class ClickGui extends Screen {
     private int userY() { return wy() + H - PAD - 42; }
     private static boolean needsAccount() { return !com.example.neurocanvas.client.AccountClient.signedIn(); }
     private int bannerY() { return userY() - 46; }
+    private int sideTop() { return bodyTop() + 2; }
+    private int sideBottom() { return (needsAccount() ? bannerY() : userY()) - 8; }
+    private int sideViewH() { return Math.max(0, sideBottom() - sideTop()); }
     private int sideItemH(int n) {
-        int room = userY() - 8 - bodyTop() - (needsAccount() ? 46 : 0);
-        return Math.max(20, Math.min(30, room / Math.max(1, n) - 2));
+        return Math.max(20, Math.min(30, sideViewH() / Math.max(1, n) - 2));
     }
-    private int sideItemY(int i, int ih) { return bodyTop() + 2 + i * (ih + 2); }
+    private int sideMaxScroll(int n) {
+        return Math.max(0, n * (sideItemH(n) + 2) - 2 - sideViewH());
+    }
+    private int sideItemY(int i, int ih) { return sideTop() + i * (ih + 2) - (int) sideScroll; }
+    private boolean overSidebar(double mx, double my) {
+        return inside(mx, my, sideX(), sideTop(), sideW(), sideViewH());
+    }
 
     private int vy0() { return bodyTop() + SEC_H; }
     private int vy1() { return bodyTop() + bodyH() - 6; }
@@ -530,14 +547,21 @@ public final class ClickGui extends Screen {
         int ih = sideItemH(cats.size());
         int x = sideX();
         int w = sideW();
+        sideScroll = clamp(sideScroll, 0, sideMaxScroll(cats.size()));
+        // DrawContext's 1.20.1 scissor uses screen coordinates, not the opening animation's matrix.
+        org.joml.Matrix4f matrix = ctx.getMatrices().peek().getPositionMatrix();
+        org.joml.Vector3f topLeft = matrix.transformPosition(x - 2, sideTop(), 0, new org.joml.Vector3f());
+        org.joml.Vector3f bottomRight = matrix.transformPosition(x + w + 2, sideBottom(), 0, new org.joml.Vector3f());
+        ctx.enableScissor((int) Math.floor(topLeft.x), (int) Math.floor(topLeft.y),
+                (int) Math.ceil(bottomRight.x), (int) Math.ceil(bottomRight.y));
         int idx = searchBox.isEmpty() ? cats.indexOf(tab) : -1;
         if (idx >= 0) {
-            float target = sideItemY(idx, ih);
+            float target = sideItemY(idx, ih) + (int) sideScroll;
             if (Float.isNaN(selY) || !anim) {
                 selY = target;
             }
             selY += (target - selY) * 0.3f;
-            int y = Math.round(selY);
+            int y = Math.round(selY) - (int) sideScroll;
             Ui.roundRect(ctx, x, y, w, ih, 9, Ui.alpha(th.accent() & 0xFFFFFF, 0.30f));
             Ui.roundRect(ctx, x + 1, y + 1, w - 2, ih / 2, 8, Ui.alpha(0xFFFFFF, 0.05f));
             Ui.glow(ctx, x, y, w, ih, 9, th.accent(), 0.35f, 8f);
@@ -546,7 +570,7 @@ public final class ClickGui extends Screen {
         for (int i = 0; i < cats.size(); i++) {
             Category c = cats.get(i);
             int y = sideItemY(i, ih);
-            boolean hover = inside(mx, my, x, y, w, ih);
+            boolean hover = overSidebar(mx, my) && inside(mx, my, x, y, w, ih);
             boolean active = i == idx;
             int color = active || hover ? th.text() : th.dim();
             if (hover && !active) {
@@ -554,6 +578,13 @@ public final class ClickGui extends Screen {
             }
             Icons.draw(ctx, c, x + 12, y + (ih - Icons.SIZE) / 2, active ? th.accent() : color);
             Ui.text(ctx, textRenderer, c.label, x + 12 + Icons.SIZE + 9, y + (ih - 8) / 2, color);
+        }
+        ctx.disableScissor();
+        int maxScroll = sideMaxScroll(cats.size());
+        if (maxScroll > 0) {
+            int thumbH = Math.max(12, sideViewH() * sideViewH() / (sideViewH() + maxScroll));
+            int thumbY = sideTop() + (int) (sideScroll / maxScroll * (sideViewH() - thumbH));
+            ctx.fill(x + w - 2, thumbY, x + w, thumbY + thumbH, th.dim());
         }
 
         int uy = userY();
@@ -1997,13 +2028,18 @@ public final class ClickGui extends Screen {
             Interface.click(1.2f);
             return true;
         }
-        List<Category> cats = categories();
-        int ih = sideItemH(cats.size());
-        for (int i = 0; i < cats.size(); i++) {
-            if (inside(mx, my, sideX(), sideItemY(i, ih), sideW(), ih)) {
-                switchTab(cats.get(i));
-                return true;
+        if (overSidebar(mx, my)) {
+            List<Category> cats = categories();
+            int ih = sideItemH(cats.size());
+            sideScroll = clamp(sideScroll, 0, sideMaxScroll(cats.size()));
+            for (int i = 0; i < cats.size(); i++) {
+                if (inside(mx, my, sideX(), sideItemY(i, ih), sideW(), ih)) {
+                    switchTab(cats.get(i));
+                    sideScroll = clamp(sideScroll, i * (ih + 2) + ih - sideViewH(), i * (ih + 2));
+                    return true;
+                }
             }
+            return true;
         }
 
         if (aiView()) {
@@ -2167,6 +2203,10 @@ public final class ClickGui extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double amount) {
         pickerFor = null;
+        if (overSidebar(mx, my)) {
+            sideScroll = clamp(sideScroll - amount * 24, 0, sideMaxScroll(categories().size()));
+            return true;
+        }
         if (aiView()) {
             AI.scroll(amount);
             return true;

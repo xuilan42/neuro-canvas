@@ -9,7 +9,7 @@ public final class AutoRespawn extends Module {
     private int deadTicks;
 
     public AutoRespawn() {
-        super("AutoRespawn", Category.MISC, "Respawn automatically after dying", false);
+        super("AutoRespawn", Category.PLAYER, "Respawn automatically after dying", false);
         aiControllable = false;
     }
 

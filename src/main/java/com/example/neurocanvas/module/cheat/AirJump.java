@@ -14,7 +14,7 @@ public final class AirJump extends Module {
     private boolean jumpWasDown;
 
     public AirJump() {
-        super("AirJump", Category.MISC, "Allows one extra jump while airborne on a fresh jump key press", false);
+        super("AirJump", Category.MOVEMENT, "Allows one extra jump while airborne on a fresh jump key press", false);
         aiControllable = false;
     }
 

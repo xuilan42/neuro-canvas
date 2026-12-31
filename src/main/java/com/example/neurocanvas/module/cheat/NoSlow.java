@@ -12,7 +12,7 @@ public final class NoSlow extends Module {
     private final Setting useItem = add(Setting.bool("Использование предметов", true));
 
     public NoSlow() {
-        super("NoSlow", Category.MISC, "Убирает замедление при использовании предметов", false);
+        super("NoSlow", Category.MOVEMENT, "Убирает замедление при использовании предметов", false);
         aiControllable = false;
     }
 

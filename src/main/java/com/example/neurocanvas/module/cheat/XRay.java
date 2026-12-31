@@ -24,7 +24,7 @@ public final class XRay extends Module {
     private boolean wasEnabled;
 
     public XRay() {
-        super("XRay", Category.VISUALS, "Скрывает все блоки, кроме выбранных руд", false);
+        super("XRay", Category.WORLD, "Скрывает все блоки, кроме выбранных руд", false);
         aiControllable = false;
     }
 

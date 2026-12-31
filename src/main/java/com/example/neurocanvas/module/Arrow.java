@@ -19,7 +19,7 @@ public final class Arrow extends Module {
     private final Setting color = add(Setting.color("Color", 0.0));
 
     public Arrow() {
-        super("Arrow", Category.COMBAT, "Arrow pointing at your target or the nearest player", false);
+        super("Arrow", Category.HUD, "Arrow pointing at your target or the nearest player", false);
     }
 
     private Entity pick(MinecraftClient mc) {

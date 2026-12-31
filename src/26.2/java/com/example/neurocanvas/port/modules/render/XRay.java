@@ -22,7 +22,7 @@ public final class XRay extends Module {
     private final Setting coal;
 
     public XRay() {
-        super("xray", "XRay", "Hides all blocks except the selected ores.", Category.VISUALS);
+        super("xray", "XRay", "Hides all blocks except the selected ores.", Category.WORLD);
         diamond = add(Setting.bool("Diamond", true));
         ancientDebris = add(Setting.bool("AncientDebris", true));
         emerald = add(Setting.bool("Emerald", true));

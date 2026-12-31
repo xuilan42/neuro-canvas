@@ -72,7 +72,7 @@ public final class FakePlayer extends Module {
     private double appliedMaxHealth = -1;
 
     public FakePlayer() {
-        super("FakePlayer", Category.COMBAT, "A test dummy only you can see: has health, takes hits, dies and respawns", false);
+        super("FakePlayer", Category.MISC, "A test dummy only you can see: has health, takes hits, dies and respawns", false);
         aiControllable = false;
     }
 

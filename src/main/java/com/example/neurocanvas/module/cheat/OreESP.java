@@ -33,7 +33,7 @@ public final class OreESP extends Module {
     private long lastScanTick = Long.MIN_VALUE;
 
     public OreESP() {
-        super("OreESP", Category.VISUALS, "Подсвечивает руду рядом боксами", false);
+        super("OreESP", Category.WORLD, "Подсвечивает руду рядом боксами", false);
         aiControllable = false;
         color.setArgb(0xFFFFC857);
     }

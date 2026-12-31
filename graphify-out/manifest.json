@@ -1,0 +1,2432 @@
+{
+  ".github/workflows/build.yml": {
+    "mtime": 1791661492.183727,
+    "seen": 1798755684.216169,
+    "ast_hash": "e8dfad6978305ae5d1a56e6d456a4745",
+    "semantic_hash": ""
+  },
+  "build.gradle": {
+    "mtime": 1798754996.0440943,
+    "seen": 1798755684.2161927,
+    "ast_hash": "a04e89e2045f84b82289aff36b66fa64",
+    "semantic_hash": ""
+  },
+  "gradlew": {
+    "mtime": 1791548941.382359,
+    "seen": 1798755684.216201,
+    "ast_hash": "6fb879f157b4ed904c6849aa34bb4c24",
+    "semantic_hash": ""
+  },
+  "legacy-1.20.1/build.gradle": {
+    "mtime": 1798754996.113105,
+    "seen": 1798755684.2162097,
+    "ast_hash": "a37884f4bea306d2a46a68cffe53de06",
+    "semantic_hash": ""
+  },
+  "legacy-1.20.1/gradlew": {
+    "mtime": 1798744982.4731336,
+    "seen": 1798755684.2162173,
+    "ast_hash": "6fb879f157b4ed904c6849aa34bb4c24",
+    "semantic_hash": ""
+  },
+  "legacy-1.20.1/settings.gradle": {
+    "mtime": 1798744982.530127,
+    "seen": 1798755684.2162242,
+    "ast_hash": "095c8957633f278e991db4b82cb51fe0",
+    "semantic_hash": ""
+  },
+  "settings.gradle": {
+    "mtime": 1791548952.1979988,
+    "seen": 1798755684.2162344,
+    "ast_hash": "9715bf91c539bdd3e2804ef5aba42b79",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/BlockMixin.java": {
+    "mtime": 1798744105.2894268,
+    "seen": 1798755684.2162464,
+    "ast_hash": "f02490cdb97e65267ccb9014794b94d1",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/CameraMixin.java": {
+    "mtime": 1798744105.1804237,
+    "seen": 1798755684.2162576,
+    "ast_hash": "91e1276663ba4f8c744210f77f8cb355",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/ClientCommonPacketListenerImplMixin.java": {
+    "mtime": 1798744097.3172057,
+    "seen": 1798755684.2162647,
+    "ast_hash": "de9d3d3400cd5bc828b682233c9fb81c",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/ClientInputMixin.java": {
+    "mtime": 1798744105.2354252,
+    "seen": 1798755684.2162712,
+    "ast_hash": "70383520876d8c04cd242ed19d0b36a4",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/ClientPacketListenerMixin.java": {
+    "mtime": 1798744097.3752072,
+    "seen": 1798755684.2162797,
+    "ast_hash": "c03ffd3ce913d7429beb44acc57c1136",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/ConnectionMixin.java": {
+    "mtime": 1798744097.440209,
+    "seen": 1798755684.2162862,
+    "ast_hash": "240728257a6403dacb3da3853ef14d17",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/DeltaTrackerTimerMixin.java": {
+    "mtime": 1798744184.1555774,
+    "seen": 1798755684.2162955,
+    "ast_hash": "233a8739937441dc825711f03220e395",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/EntityMixin.java": {
+    "mtime": 1798744097.5692127,
+    "seen": 1798755684.2163005,
+    "ast_hash": "a4c704b42a11ea938e226844bed2c855",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/KeyboardInputMixin.java": {
+    "mtime": 1798744105.3484282,
+    "seen": 1798755684.2163057,
+    "ast_hash": "18bfbf17e06fd9ec4f778d7d5f88f44e",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/LightmapRenderStateExtractorMixin.java": {
+    "mtime": 1798741395.2194939,
+    "seen": 1798755684.2163122,
+    "ast_hash": "dba9b92f6559cc472bd319a665b74287",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/LocalPlayerMixin.java": {
+    "mtime": 1798744097.6272142,
+    "seen": 1798755684.216318,
+    "ast_hash": "eea5e1724d32b5e51e5610e1c9c17ee2",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/MultiPlayerGameModeMixin.java": {
+    "mtime": 1798744097.4952106,
+    "seen": 1798755684.2163246,
+    "ast_hash": "03a6a9d298427c0271a4440e4eaa4fc0",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/mixin/PlayerReachMixin.java": {
+    "mtime": 1798743439.044358,
+    "seen": 1798755684.2163322,
+    "ast_hash": "26d96cdbf63ba4740035c23303f0aa41",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/NeuroCanvas26Client.java": {
+    "mtime": 1798750139.1776474,
+    "seen": 1798755684.216338,
+    "ast_hash": "c2c32c46f6419d9f26293f004fd3ecb9",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/Category.java": {
+    "mtime": 1798748477.5364063,
+    "seen": 1798755684.216344,
+    "ast_hash": "5bd7d4003271443a82e8a9ae26d916b3",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/EventBus.java": {
+    "mtime": 1798742631.5995123,
+    "seen": 1798755684.216355,
+    "ast_hash": "e8723f68a91c992ab9d0b413dbf055f0",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/HudLayout.java": {
+    "mtime": 1798747078.2771592,
+    "seen": 1798755684.216361,
+    "ast_hash": "60e1d9455b3f31cdb16663f4fc857feb",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/InventoryUtil.java": {
+    "mtime": 1798743997.2893572,
+    "seen": 1798755684.216366,
+    "ast_hash": "dcd25facc8bb71cb1b0a625edd8f904a",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/KeybindManager.java": {
+    "mtime": 1798742623.8048,
+    "seen": 1798755684.2163725,
+    "ast_hash": "4d646ce850001ab56748bb7bc2f34434",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/Module.java": {
+    "mtime": 1798747078.2781591,
+    "seen": 1798755684.2163773,
+    "ast_hash": "ee34fac08da860419353450a1565ac6b",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/ModuleManager.java": {
+    "mtime": 1798747078.2791593,
+    "seen": 1798755684.216384,
+    "ast_hash": "cd228962c90d153fd2c0b9e2630f7dc1",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/RotationController.java": {
+    "mtime": 1798742623.754802,
+    "seen": 1798755684.2163904,
+    "ast_hash": "9a1e6ec1bcda72687b803944289f82eb",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/Setting.java": {
+    "mtime": 1793700951.7778056,
+    "seen": 1798755684.216397,
+    "ast_hash": "e3ccfc5b3899145b7e41c700be3444e8",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/event/ClientTickEvent.java": {
+    "mtime": 1798741353.1173642,
+    "seen": 1798755684.216404,
+    "ast_hash": "c6f69180aec6e9831d58737aa82e51e8",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/event/RenderHudEvent.java": {
+    "mtime": 1798741353.1973665,
+    "seen": 1798755684.2164097,
+    "ast_hash": "0c1a3800dd7c29e412bd98b183271695",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/core/event/RenderWorldEvent.java": {
+    "mtime": 1798742639.0542328,
+    "seen": 1798755684.216415,
+    "ast_hash": "9a86158772c9c72e1a3578c7a9fb63ca",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/ClickGui.java": {
+    "mtime": 1798748526.6448212,
+    "seen": 1798755684.2164214,
+    "ast_hash": "d898e1de31ba78503fa2d36c488fed6e",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/GuiHost.java": {
+    "mtime": 1798747078.2809317,
+    "seen": 1798755684.2164268,
+    "ast_hash": "98998caba7194d82cd7963cdeeebe3b2",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/GuiKeys.java": {
+    "mtime": 1798750139.178112,
+    "seen": 1798755684.2164316,
+    "ast_hash": "479fc8515d777793a5ce5e7834e5e424",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/HudEditor.java": {
+    "mtime": 1798748526.6469703,
+    "seen": 1798755684.2164361,
+    "ast_hash": "392224a3f96e1ac84cfda2fbe7e9a0cb",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/Lang.java": {
+    "mtime": 1798750139.1808274,
+    "seen": 1798755684.216447,
+    "ast_hash": "d7efaba54ea2392d03ba809c20510971",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/PanelGui.java": {
+    "mtime": 1798755413.514617,
+    "seen": 1798755684.2164524,
+    "ast_hash": "384f93393e0f7567a9161cbc1ff013db",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/PanelLayout.java": {
+    "mtime": 1798755386.3192804,
+    "seen": 1798755684.2164583,
+    "ast_hash": "e3ecc76a01b750faf402721ad575e4da",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/TextField.java": {
+    "mtime": 1798747078.2809317,
+    "seen": 1798755684.2164626,
+    "ast_hash": "0006941f87c9835168c1f3e5067dab97",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/Theme.java": {
+    "mtime": 1798747078.2809317,
+    "seen": 1798755684.2164679,
+    "ast_hash": "0a2fdc07081564e21f128937a9add0fc",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/gui/Ui.java": {
+    "mtime": 1798747078.2811592,
+    "seen": 1798755684.2164724,
+    "ast_hash": "73f14a58ecc841045014fa56ef19832c",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/hud/HudRenderUtils.java": {
+    "mtime": 1793700958.0548723,
+    "seen": 1798755684.2165084,
+    "ast_hash": "89b853143316229ff60edd87b1867cc8",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/hud/NowPlayingToastRenderer.java": {
+    "mtime": 1793700989.7092092,
+    "seen": 1798755684.2165148,
+    "ast_hash": "3d243ba268819d6bec78496c549d463d",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/hud/StatusHudCardRenderer.java": {
+    "mtime": 1793700973.1690333,
+    "seen": 1798755684.2165194,
+    "ast_hash": "ca9ffefaa161f430c5f400564f40794b",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AimAssist.java": {
+    "mtime": 1798743422.8002756,
+    "seen": 1798755684.216524,
+    "ast_hash": "66fd1df1d127e07ee4adb94ef80806fd",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AnchorAura.java": {
+    "mtime": 1798744018.878985,
+    "seen": 1798755684.2165315,
+    "ast_hash": "dda8641f00455d1ac6a390553ddc3762",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AntiBot.java": {
+    "mtime": 1798743997.3333585,
+    "seen": 1798755684.2165382,
+    "ast_hash": "e81efcfa20054217709e4089cc83d38e",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AntiHunger.java": {
+    "mtime": 1798755028.3309393,
+    "seen": 1798755684.2165456,
+    "ast_hash": "d6e8d5f5bdaf91dac5eeafac6e17de45",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AntiKnockback.java": {
+    "mtime": 1798743997.38636,
+    "seen": 1798755684.2166235,
+    "ast_hash": "57f6fd987f83e4a0c29e0b6ddaac0b12",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AntiTotem.java": {
+    "mtime": 1798744006.022612,
+    "seen": 1798755684.216635,
+    "ast_hash": "b5617a203460205c456f12856d584fba",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AutoArmor.java": {
+    "mtime": 1798755028.4559577,
+    "seen": 1798755684.2166429,
+    "ast_hash": "cc62c22f0de033df4bc62ebde5db5cbc",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AutoClicker.java": {
+    "mtime": 1798743450.591102,
+    "seen": 1798755684.2166483,
+    "ast_hash": "f0fca24e7ed862b583521ba6dab2e195",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/AutoSword.java": {
+    "mtime": 1798744005.9186091,
+    "seen": 1798755684.216654,
+    "ast_hash": "da94287d0885c75799f4710e7c97ea8b",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/Criticals.java": {
+    "mtime": 1798743422.895282,
+    "seen": 1798755684.2166588,
+    "ast_hash": "e9fb123f63c8c3c9f4cc1597b1fd664c",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/CrystalAura.java": {
+    "mtime": 1798744018.8389838,
+    "seen": 1798755684.2166648,
+    "ast_hash": "aea871d1871971ba7d88f4cd6960fc45",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/KillAura.java": {
+    "mtime": 1798749195.5505745,
+    "seen": 1798755684.2166739,
+    "ast_hash": "5e1ce75d710c9218cb6bd6abc14e768b",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/NeuroAura.java": {
+    "mtime": 1798744018.7619815,
+    "seen": 1798755684.2166831,
+    "ast_hash": "a3a75c4037a11d6b51f5046972142498",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/Pace.java": {
+    "mtime": 1798744006.0666134,
+    "seen": 1798755684.21669,
+    "ast_hash": "7844a110e68b5a23b63684c22b71034e",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/Reach.java": {
+    "mtime": 1798743430.1897733,
+    "seen": 1798755684.2166986,
+    "ast_hash": "397da81c824aefc9b515e7f043d44c33",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/Surround.java": {
+    "mtime": 1798744018.9259863,
+    "seen": 1798755684.2167065,
+    "ast_hash": "de399fa01dfda49893286ac26cac4f39",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/TargetUtil.java": {
+    "mtime": 1798744110.2315633,
+    "seen": 1798755684.2167158,
+    "ast_hash": "74833e3f2123c8276486b90e1d35b1bd",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/combat/Velocity.java": {
+    "mtime": 1798743430.1207688,
+    "seen": 1798755684.216725,
+    "ast_hash": "f57f57b44833673db205e61e83212802",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/hud/ArrayListHud.java": {
+    "mtime": 1798742647.29192,
+    "seen": 1798755684.2167325,
+    "ast_hash": "8415a1c9dd145535b4a40b5ba034a791",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/hud/HudInfo.java": {
+    "mtime": 1798741382.16413,
+    "seen": 1798755684.2167404,
+    "ast_hash": "d08568cdc79e4396a2ebc8c000aa9ea6",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/misc/AntiAFK.java": {
+    "mtime": 1798744086.1058934,
+    "seen": 1798755684.2167475,
+    "ast_hash": "5ec20b3ee3f3c478eb8b563bd44d79f3",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/misc/AutoEat.java": {
+    "mtime": 1798744086.1608949,
+    "seen": 1798755684.2167554,
+    "ast_hash": "becc5c8d74f6bdf2aa222d900c4e022a",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/misc/AutoTool.java": {
+    "mtime": 1798755028.9050236,
+    "seen": 1798755684.2167635,
+    "ast_hash": "e6e03a7295e0179db6e4ab90aa8a8d32",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/misc/ChestStealer.java": {
+    "mtime": 1798744085.9928901,
+    "seen": 1798755684.2167692,
+    "ast_hash": "208456d082454c39b3cdc9d4f447d014",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/misc/InterfaceModule.java": {
+    "mtime": 1798750139.1321108,
+    "seen": 1798755684.2167754,
+    "ast_hash": "cd85dc0216e3b7eef175c329ce54ce10",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/misc/PacketLogger.java": {
+    "mtime": 1798744086.2178965,
+    "seen": 1798755684.2167838,
+    "ast_hash": "45a8e1cfd462f364dc33fb1bab04ceeb",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/misc/ShulkerTooltip.java": {
+    "mtime": 1798744086.2978988,
+    "seen": 1798755684.2167919,
+    "ast_hash": "1868889dc9862226513a82c0f62a66cb",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/AirJump.java": {
+    "mtime": 1798744032.5493784,
+    "seen": 1798755684.216798,
+    "ast_hash": "2802b29dd5c1099bd4b7b1b27917b379",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/AutoSprint.java": {
+    "mtime": 1798743450.9351237,
+    "seen": 1798755684.2168057,
+    "ast_hash": "416b8966864f12406e3c6d371454030a",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/Blink.java": {
+    "mtime": 1798744032.8143861,
+    "seen": 1798755684.2168143,
+    "ast_hash": "a1980f507ae19541d25a1169d3bad369",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/ElytraFly.java": {
+    "mtime": 1798744032.505377,
+    "seen": 1798755684.2168202,
+    "ast_hash": "402561ab0d1296ad0b506ab67af8ec30",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/EntitySpeed.java": {
+    "mtime": 1798744032.6913824,
+    "seen": 1798755684.216826,
+    "ast_hash": "092ca40af0d17a8f99cdedf7ed508bdd",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/Fly.java": {
+    "mtime": 1798743430.2327762,
+    "seen": 1798755684.2168374,
+    "ast_hash": "44e4e7f6d22dd12e5c836f8df0b38ad3",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/NoFall.java": {
+    "mtime": 1798755028.642985,
+    "seen": 1798755684.2169127,
+    "ast_hash": "a63e688e9c0504138d3593e30ce1f340",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/NoSlow.java": {
+    "mtime": 1798744024.7911556,
+    "seen": 1798755684.2169178,
+    "ast_hash": "da9a3b606f2164a1d6cc90e2e16f4524",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/Scaffold.java": {
+    "mtime": 1798755028.778005,
+    "seen": 1798755684.2169232,
+    "ast_hash": "27e395aa1bec2a07096cf1a973b65244",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/Speed.java": {
+    "mtime": 1798743430.2857797,
+    "seen": 1798755684.2169316,
+    "ast_hash": "ba81cf59b9bc8780b77417a9a2f56740",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/Spider.java": {
+    "mtime": 1798744032.640381,
+    "seen": 1798755684.216938,
+    "ast_hash": "cf526e99ab9b2206f0a1cda6714e3b31",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/Step.java": {
+    "mtime": 1798744024.741154,
+    "seen": 1798755684.2169445,
+    "ast_hash": "9240b309e4ae4de7bb353a331a643a75",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/Timer.java": {
+    "mtime": 1798744024.838157,
+    "seen": 1798755684.216951,
+    "ast_hash": "b6df8dd9e999ee18bd6f245d6c50a071",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/movement/VClip.java": {
+    "mtime": 1798744032.7513843,
+    "seen": 1798755684.2169948,
+    "ast_hash": "2df18c9b4ccc72c69c3d510b4c7a1cce",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/Esp.java": {
+    "mtime": 1798742639.1532292,
+    "seen": 1798755684.2170055,
+    "ast_hash": "b14ec4cba15a4c540fcecd7e62e95e7e",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/FreeCam.java": {
+    "mtime": 1798744071.6184874,
+    "seen": 1798755684.2170105,
+    "ast_hash": "d3b24980ff18a749787bb4b719340c84",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/FullBright.java": {
+    "mtime": 1798755029.2600756,
+    "seen": 1798755684.217017,
+    "ast_hash": "97c4682978db60cfd971a869c237a95c",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/Glow.java": {
+    "mtime": 1798744071.5364852,
+    "seen": 1798755684.2170253,
+    "ast_hash": "e65c5b508168e78b7e280edeeada6a58",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/ItemEsp.java": {
+    "mtime": 1798744071.7724917,
+    "seen": 1798755684.2170298,
+    "ast_hash": "bc47b499cca94bfc406ca8ec09b4fadd",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/NameTags.java": {
+    "mtime": 1798744085.8568864,
+    "seen": 1798755684.2170398,
+    "ast_hash": "7f35b2d66d4ec513bdf1c83d98c5b301",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/OreEsp.java": {
+    "mtime": 1798755028.983035,
+    "seen": 1798755684.2170496,
+    "ast_hash": "f1674ed159ee0ce47602a4a7aebb7bf8",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/Tracers.java": {
+    "mtime": 1798742639.238226,
+    "seen": 1798755684.2170556,
+    "ast_hash": "4e66fe3dced9c44ea4f764a2c29c5e4c",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/modules/render/XRay.java": {
+    "mtime": 1798755029.1040528,
+    "seen": 1798755684.2170649,
+    "ast_hash": "facd3c69a0be2eb081d88fd5b0dd5a53",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/music/Lyrics.java": {
+    "mtime": 1793700956.5608563,
+    "seen": 1798755684.2170725,
+    "ast_hash": "f296fa923d3f19280cf240a459786284",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/music/NowPlaying.java": {
+    "mtime": 1793700945.705741,
+    "seen": 1798755684.2170815,
+    "ast_hash": "383ede08bcbcdc912b7a4e5c5e8c7b4a",
+    "semantic_hash": ""
+  },
+  "src/26.2/java/com/example/neurocanvas/port/render/NeuroWorldRenderer.java": {
+    "mtime": 1793702155.3385606,
+    "seen": 1798755684.217088,
+    "ast_hash": "71f17261c51a4abfb3885128cd9736f0",
+    "semantic_hash": ""
+  },
+  "src/26.2/resources/assets/neurocanvas/lang/en_us.json": {
+    "mtime": 1798747078.2828548,
+    "seen": 1798755684.2170932,
+    "ast_hash": "a1e08c5d1a5ab6e49bb11e3d340b7c14",
+    "semantic_hash": ""
+  },
+  "src/26.2/resources/fabric.mod.json": {
+    "mtime": 1798744479.1032457,
+    "seen": 1798755684.2171001,
+    "ast_hash": "0abde8f5553d972f4e5456be9c435fe4",
+    "semantic_hash": ""
+  },
+  "src/26.2/resources/neurocanvas.mixins.json": {
+    "mtime": 1798744105.4304307,
+    "seen": 1798755684.217106,
+    "ast_hash": "3892caa156b2dea761668e722e09d607",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/ai/AiClient.java": {
+    "mtime": 1792921711.6041365,
+    "seen": 1798755684.2171166,
+    "ast_hash": "bab9f0974e348c1f9d717b7d97c92284",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/ai/AiConfig.java": {
+    "mtime": 1792921716.4454794,
+    "seen": 1798755684.2171247,
+    "ast_hash": "07ffb6175f3ee6a1b202a04e08300c3b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/ai/AiException.java": {
+    "mtime": 1791653892.8756006,
+    "seen": 1798755684.2171354,
+    "ast_hash": "2eb5732f1fc072484774dfce9fd7d720",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/ai/AiPlan.java": {
+    "mtime": 1791657850.8366072,
+    "seen": 1798755684.217143,
+    "ast_hash": "a5e71424b92f02dc1aa809d6305b5e6c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/ai/ImagePrep.java": {
+    "mtime": 1791905168.2535486,
+    "seen": 1798755684.2171488,
+    "ast_hash": "47fd54097227d294e50b72150e5b31cc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/ai/PlanParser.java": {
+    "mtime": 1791657850.8456073,
+    "seen": 1798755684.217154,
+    "ast_hash": "f06fd9083d92e2278f3f75ed26f327cc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/ai/PromptBuilder.java": {
+    "mtime": 1798744461.78066,
+    "seen": 1798755684.2171612,
+    "ast_hash": "7b9659c9b026711364a8af00928c0042",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/ai/VoiceRecorder.java": {
+    "mtime": 1791905168.2505486,
+    "seen": 1798755684.2171698,
+    "ast_hash": "55f48ae732de8a38df0a5b0d74d557e9",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/Attach.java": {
+    "mtime": 1791894954.2618008,
+    "seen": 1798755684.2171774,
+    "ast_hash": "7c6cca6ac9089a64b25e7eb199d71e58",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/BbInstance.java": {
+    "mtime": 1791903936.9727452,
+    "seen": 1798755684.2171843,
+    "ast_hash": "be34eea14f1f6c47a5113b049d291c1f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/BbModel.java": {
+    "mtime": 1791898494.0677412,
+    "seen": 1798755684.2171931,
+    "ast_hash": "2b3d0ddf353e82a9afc86f5c4ea80ba2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/CosmeticBuilder.java": {
+    "mtime": 1791903936.9661067,
+    "seen": 1798755684.2172008,
+    "ast_hash": "e7c8d0bd755100e2ae870374297e2c93",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/CosmeticPack.java": {
+    "mtime": 1791895427.326349,
+    "seen": 1798755684.2172053,
+    "ast_hash": "1ef1fb8047683506d1c4edb6e8430dfc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/EmotePose.java": {
+    "mtime": 1791903396.297478,
+    "seen": 1798755684.2172136,
+    "ast_hash": "00a0332506a9c49d8b588935fea5ee79",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/ExampleAvatar.java": {
+    "mtime": 1791903521.8729124,
+    "seen": 1798755684.2172225,
+    "ast_hash": "597a322ce4ea3f871cd4730cff35cfd0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/ExamplePack.java": {
+    "mtime": 1791903521.8711467,
+    "seen": 1798755684.2172291,
+    "ast_hash": "59ce844dc77ddb7ba54e886072d895c0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/Mannequin.java": {
+    "mtime": 1791903396.3037443,
+    "seen": 1798755684.2172358,
+    "ast_hash": "36ebccecd36fe6a8f98f4a7ea7574dc9",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/SprayDraw.java": {
+    "mtime": 1791896666.930324,
+    "seen": 1798755684.217241,
+    "ast_hash": "0407fc79d1c4288f55910d8f9ba787a5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/avatar/Worn.java": {
+    "mtime": 1791880518.929287,
+    "seen": 1798755684.2172472,
+    "ast_hash": "998aced5f95e14de8ca38374bfa648cf",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/AccountClient.java": {
+    "mtime": 1792921716.4510562,
+    "seen": 1798755684.2172563,
+    "ast_hash": "2580d6d6cb6886f7ca36eaedfa30bd0e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/AdminStore.java": {
+    "mtime": 1792921711.605673,
+    "seen": 1798755684.2172608,
+    "ast_hash": "80c864bf69729dd036f970a51cd7210b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/CloudConfigs.java": {
+    "mtime": 1791870061.773117,
+    "seen": 1798755684.2172647,
+    "ast_hash": "8fa0bf824b8260ff4f23481e77d7a640",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/CommunityClient.java": {
+    "mtime": 1792306766.0433462,
+    "seen": 1798755684.2172678,
+    "ast_hash": "744ed45099a24e8fdc9fbbae088ffb4e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/IconDecoder.java": {
+    "mtime": 1792862297.030718,
+    "seen": 1798755684.2172718,
+    "ast_hash": "878741adbd2c03b9b74a5c385297b1f1",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/LyricsClient.java": {
+    "mtime": 1793171865.7156527,
+    "seen": 1798755684.2172754,
+    "ast_hash": "1418692118128994f4fcc46964826ec8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/MarketClient.java": {
+    "mtime": 1792404884.2091079,
+    "seen": 1798755684.2172792,
+    "ast_hash": "bdf5927a3baee32f068610b0db8018b0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/ModrinthClient.java": {
+    "mtime": 1792261288.135614,
+    "seen": 1798755684.2172856,
+    "ast_hash": "04cbea8c8792c2e01f4a53d4ea182cc7",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/NeuroCanvasClient.java": {
+    "mtime": 1798750118.6330283,
+    "seen": 1798755684.2172928,
+    "ast_hash": "b39c7b397b9198da9f4a3c7aea9bf78c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/NowPlaying.java": {
+    "mtime": 1792921727.0241134,
+    "seen": 1798755684.2173023,
+    "ast_hash": "d42bea04d20ab1fed4ee7e7a5d3c9d99",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/PlayerBackends.java": {
+    "mtime": 1792863818.3584356,
+    "seen": 1798755684.21731,
+    "ast_hash": "6a8b485c20e50e76b0d55206585bec28",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/SecretFiles.java": {
+    "mtime": 1792921711.465029,
+    "seen": 1798755684.2173169,
+    "ast_hash": "102b377e940032eca800545a090edfb0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/SharedStore.java": {
+    "mtime": 1791894860.4846094,
+    "seen": 1798755684.2173233,
+    "ast_hash": "0f08b86d5df68a1aca5dc34950e6bded",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/Updater.java": {
+    "mtime": 1791716068.8787706,
+    "seen": 1798755684.2173305,
+    "ast_hash": "af5e0d6581e12e710908cb63d75e01ec",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/client/WorldTunnel.java": {
+    "mtime": 1792921735.6841211,
+    "seen": 1798755684.217335,
+    "ast_hash": "b27648c0a79a58b75db17f8380931d83",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/cosmetics/Decimator.java": {
+    "mtime": 1791718563.311871,
+    "seen": 1798755684.2173405,
+    "ast_hash": "fa67deb3048911e479d5f2ee61674dbb",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/cosmetics/Mesh.java": {
+    "mtime": 1791718563.3078709,
+    "seen": 1798755684.217348,
+    "ast_hash": "007b33e37bc26186c005e31d233d95e8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/cosmetics/ObjLoader.java": {
+    "mtime": 1791718563.309871,
+    "seen": 1798755684.2173567,
+    "ast_hash": "f1bcc8dce5583d612fedd5be865a774f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/cosmetics/Phantom.java": {
+    "mtime": 1791718563.313871,
+    "seen": 1798755684.217363,
+    "ast_hash": "775905b7edb4dd3255b1608e7d5d10bc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/Billboard.java": {
+    "mtime": 1791715909.0436869,
+    "seen": 1798755684.21737,
+    "ast_hash": "478402701a07256c3973afe7b151f43d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/BoxBatch.java": {
+    "mtime": 1792349590.9812016,
+    "seen": 1798755684.2173753,
+    "ast_hash": "3bb84a9993ba0c4176888b42ad87d642",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/Depth.java": {
+    "mtime": 1792349590.9730556,
+    "seen": 1798755684.2173808,
+    "ast_hash": "f8dc3ee05f2c55ce2601967d3f89ee1a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/EffectDraw.java": {
+    "mtime": 1792919140.4542139,
+    "seen": 1798755684.2173889,
+    "ast_hash": "11f16d5355c74e3a5eb263064b676e38",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/EffectSpec.java": {
+    "mtime": 1792919047.3976555,
+    "seen": 1798755684.2173939,
+    "ast_hash": "64a4d1fe25374162161d9e65b83fa46e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/Fills.java": {
+    "mtime": 1791793746.7532494,
+    "seen": 1798755684.2173996,
+    "ast_hash": "0c8a134032b9fdccc48e7725f89a4b7e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/FxBatch.java": {
+    "mtime": 1791904880.9625192,
+    "seen": 1798755684.2174091,
+    "ast_hash": "68440ba3bd20f39f93f17c33df40e26d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/FxParticles.java": {
+    "mtime": 1792919047.3846555,
+    "seen": 1798755684.2174144,
+    "ast_hash": "ebe055a73f98cf65522853f03c0f93e5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/GhostLayer.java": {
+    "mtime": 1792853325.2151864,
+    "seen": 1798755684.2174206,
+    "ast_hash": "c63ef5c9e88adbfb8f6b86381c7c2809",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/KillModels.java": {
+    "mtime": 1793382502.6784182,
+    "seen": 1798755684.217426,
+    "ast_hash": "3303a6ae23b29bc66b11fc24a4562f8b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/Lines.java": {
+    "mtime": 1792853274.3336027,
+    "seen": 1798755684.2174323,
+    "ast_hash": "c2cd676ee0b50606dd5e29f8308099fd",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/ModelFx.java": {
+    "mtime": 1793382463.0528378,
+    "seen": 1798755684.2174425,
+    "ast_hash": "3afcf8c387089e4268fab5513ad594a3",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/ModelLook.java": {
+    "mtime": 1793382472.9159813,
+    "seen": 1798755684.2174492,
+    "ast_hash": "b75afd3e71b1fa4af362ccaee47b1dd4",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/OpaqueDepth.java": {
+    "mtime": 1792349590.7807708,
+    "seen": 1798755684.217456,
+    "ast_hash": "34fee64b7339742af8de0337f96a41cf",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/PremiumTargets.java": {
+    "mtime": 1792919047.392068,
+    "seen": 1798755684.217465,
+    "ast_hash": "83a8d4a29cdd5e07cf4b5cc8c93ae3f8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/Shaders.java": {
+    "mtime": 1798754229.5549705,
+    "seen": 1798755684.2174716,
+    "ast_hash": "b0046121fc759d844bf4369dbaf8d081",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/fx/TargetStyles.java": {
+    "mtime": 1792919047.3884044,
+    "seen": 1798755684.2174792,
+    "ast_hash": "a6db76f41b126e1ea3ae427d114eda36",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/AiPanel.java": {
+    "mtime": 1793176892.9681382,
+    "seen": 1798755684.2174878,
+    "ast_hash": "d2fbde826c723909ff4d8f2df3714f6d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/ClickGui.java": {
+    "mtime": 1798755573.2168243,
+    "seen": 1798755684.2174954,
+    "ast_hash": "b6085b60282c961a33893cfe6fa23209",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/CosmeticEditor.java": {
+    "mtime": 1791904090.285698,
+    "seen": 1798755684.217503,
+    "ast_hash": "a5d4b1bc8b8f60dde82a1d63edc30bbc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/GuiFx.java": {
+    "mtime": 1798754229.5564406,
+    "seen": 1798755684.21751,
+    "ast_hash": "c975ece938f3d916df664a73ef2eb18e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/GuiSkin.java": {
+    "mtime": 1792853274.343534,
+    "seen": 1798755684.2175183,
+    "ast_hash": "cd9e7c01b6ccc0587c4b0460d1542954",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/HudEditor.java": {
+    "mtime": 1798748583.3471951,
+    "seen": 1798755684.2175245,
+    "ast_hash": "6e91442ef3137accf83424cf693307ec",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/Icons.java": {
+    "mtime": 1798755057.5201626,
+    "seen": 1798755684.217531,
+    "ast_hash": "7574bf87e4d269dcabc6a0bdf69d6cae",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/ImagePalette.java": {
+    "mtime": 1791728517.6607156,
+    "seen": 1798755684.217537,
+    "ast_hash": "708debee2940bf82f6e3fcbcd752db58",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/ItemPickerScreen.java": {
+    "mtime": 1792405020.9605143,
+    "seen": 1798755684.2175431,
+    "ast_hash": "88be57a5e7cd19448571b7c18a1a5295",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/PanelGui.java": {
+    "mtime": 1798756419.5994334,
+    "seen": 1798756489.0826602,
+    "ast_hash": "62ffd96c9b5e911e48061c32c5c8a61b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/PingIcons.java": {
+    "mtime": 1791882466.3580394,
+    "seen": 1798755684.2176325,
+    "ast_hash": "77e8c11f34c6a6985af6551edd6aa54f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/PingWheelScreen.java": {
+    "mtime": 1791904338.1697037,
+    "seen": 1798755684.2176392,
+    "ast_hash": "fe9987b8d884aa0e31510c489c3899c6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/TextBox.java": {
+    "mtime": 1792261288.1362717,
+    "seen": 1798755684.2176461,
+    "ast_hash": "446b91adad48afa9ccaa2ec4b2677764",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/Theme.java": {
+    "mtime": 1791728434.1672995,
+    "seen": 1798755684.2176533,
+    "ast_hash": "d4ecba001fadd7191350d1e010d09d23",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/ThemeDef.java": {
+    "mtime": 1791728468.6454933,
+    "seen": 1798755684.2176912,
+    "ast_hash": "7f9d572c6138cd5d2755930e75c4c013",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/ThemePack.java": {
+    "mtime": 1791728517.6527154,
+    "seen": 1798755684.217696,
+    "ast_hash": "8c60727f0f91e8e333adb1a035022b78",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/ThemeStyle.java": {
+    "mtime": 1791906573.381688,
+    "seen": 1798755684.2177007,
+    "ast_hash": "c56c71f21199d8162cd21e3c63bf14b0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/Themes.java": {
+    "mtime": 1791906594.4329922,
+    "seen": 1798755684.2177048,
+    "ast_hash": "3c9f6c7dbc568cf236601013eb7c1e19",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/gui/Ui.java": {
+    "mtime": 1793700216.214675,
+    "seen": 1798755684.2177095,
+    "ast_hash": "659a2c89eee7e541ccc184cf57bebfb1",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/AbstractClientPlayerEntityMixin.java": {
+    "mtime": 1791712428.9767241,
+    "seen": 1798755684.2177145,
+    "ast_hash": "7a3cb1fec425336d1357a8d6a24218de",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ArmorFeatureRendererMixin.java": {
+    "mtime": 1793384840.1046748,
+    "seen": 1798755684.2177196,
+    "ast_hash": "94576e9ffd3c63073c291ee2a737fa65",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/BackgroundRendererMixin.java": {
+    "mtime": 1792860671.9733727,
+    "seen": 1798755684.2177234,
+    "ast_hash": "f8a05f7eaf84a07dfc1f4b0bb2b8f1a2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/BossBarHudMixin.java": {
+    "mtime": 1792397586.993796,
+    "seen": 1798755684.2179205,
+    "ast_hash": "493bd1e9a03d7bc56bec3b4200c02bda",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CameraMixin.java": {
+    "mtime": 1791711619.1381447,
+    "seen": 1798755684.2179406,
+    "ast_hash": "4b12f77489a7ec23a64c9a2884223334",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CapeFeatureRendererMixin.java": {
+    "mtime": 1793382560.7262888,
+    "seen": 1798755684.217948,
+    "ast_hash": "1c846f84254909cd7d460b47aa6ad442",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ChatBackgroundMixin.java": {
+    "mtime": 1792397587.0117974,
+    "seen": 1798755684.2179546,
+    "ast_hash": "51bf0d9dd2c0b0f747df6e1c59ba49d4",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ChatScreenMixin.java": {
+    "mtime": 1792397587.0257986,
+    "seen": 1798755684.2179604,
+    "ast_hash": "9e1d203a90d6bfa7ac8213c33cb84d7a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheatBlockMixin.java": {
+    "mtime": 1798746866.8986976,
+    "seen": 1798755684.2179706,
+    "ast_hash": "e12f0b8d3e978ba64cfca10b49495935",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheatClientPlayerMixin.java": {
+    "mtime": 1798746866.8985708,
+    "seen": 1798755684.2179794,
+    "ast_hash": "12bcc98bd30a9b379420d49fedda4799",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheatConnectionMixin.java": {
+    "mtime": 1798746866.899003,
+    "seen": 1798755684.2179866,
+    "ast_hash": "1a0aa3e2d9f6c124cb429c101d31731d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheatEntityMixin.java": {
+    "mtime": 1798746866.8984253,
+    "seen": 1798755684.217995,
+    "ast_hash": "c865a81f6f3894c7f89939a02fdcf089",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheatInteractionMixin.java": {
+    "mtime": 1798746866.8970706,
+    "seen": 1798755684.2180028,
+    "ast_hash": "af382029379bfc37a6eafc43f2d42b54",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheatNetworkMixin.java": {
+    "mtime": 1798746866.8982701,
+    "seen": 1798755684.2180097,
+    "ast_hash": "75234770cf28ec3a85f6e03fea41bfbd",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheatRenderTickMixin.java": {
+    "mtime": 1798746866.8988829,
+    "seen": 1798755684.2180154,
+    "ast_hash": "b891e2961b918be4f0f89b2642a75184",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheatVelocityMixin.java": {
+    "mtime": 1798746866.8980603,
+    "seen": 1798755684.2180238,
+    "ast_hash": "c46f1f62ff9f0b1050d09678863e56c8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/CheckboxWidgetMixin.java": {
+    "mtime": 1792394725.3770242,
+    "seen": 1798755684.2180312,
+    "ast_hash": "60dcca826e1726021395d7ac6be98fe4",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ClientPlayNetworkHandlerMixin.java": {
+    "mtime": 1792408126.2264483,
+    "seen": 1798755684.2180414,
+    "ast_hash": "faff0b3e245fa4a9f87eaf015cdc3adc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ClientWorldMixin.java": {
+    "mtime": 1792409219.2707639,
+    "seen": 1798755684.218046,
+    "ast_hash": "47284703dcb749e5cce4070c901f0558",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ClientWorldPropertiesMixin.java": {
+    "mtime": 1791645625.446189,
+    "seen": 1798755684.218053,
+    "ast_hash": "735ba3099b5577bf4ffae71f94a7b5e9",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/DimensionEffectsMixin.java": {
+    "mtime": 1791821989.0437357,
+    "seen": 1798755684.2180624,
+    "ast_hash": "753a047422250272f96cc3e5743271f6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/DrawContextMixin.java": {
+    "mtime": 1792861886.6738696,
+    "seen": 1798755684.218069,
+    "ast_hash": "aa3ad918d20c116262b978af811be88d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/EntityMixin.java": {
+    "mtime": 1791730213.9045508,
+    "seen": 1798755684.2180834,
+    "ast_hash": "c3273261374d65afbb3807907df546d5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/EntityRenderDispatcherMixin.java": {
+    "mtime": 1791711619.1621451,
+    "seen": 1798755684.2180984,
+    "ast_hash": "a56dc6f318a4a78a0ccf4b6047b23b91",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/EntryListWidgetMixin.java": {
+    "mtime": 1792394725.3740242,
+    "seen": 1798755684.218108,
+    "ast_hash": "9ed607903dcfc04ae6b79c3c8211ea85",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/GameRendererMixin.java": {
+    "mtime": 1791712429.009235,
+    "seen": 1798755684.2181182,
+    "ast_hash": "f3d24e33d0599972c513d6e995372da1",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/GlintProgramMixin.java": {
+    "mtime": 1792856711.2718716,
+    "seen": 1798755684.2181265,
+    "ast_hash": "937e169c357945abfdb1059367b259f2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/HeldItemFeatureRendererMixin.java": {
+    "mtime": 1793383228.5486796,
+    "seen": 1798755684.218135,
+    "ast_hash": "2f117c4988c3a793c60a078d9d1f6534",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/HeldItemRendererMixin.java": {
+    "mtime": 1792856865.324224,
+    "seen": 1798755684.2181437,
+    "ast_hash": "107ce53fb25b09847b64d384a03ce489",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/HotbarMixin.java": {
+    "mtime": 1792397586.9837956,
+    "seen": 1798755684.2184594,
+    "ast_hash": "642d96bb12d90d67f16bb0cbdb2818c4",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/HudPanelsMixin.java": {
+    "mtime": 1792410293.2605438,
+    "seen": 1798755684.2184818,
+    "ast_hash": "c6add8b6650b1169d84e4c6b74855d6b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/InGameHudMixin.java": {
+    "mtime": 1791716068.9407709,
+    "seen": 1798755684.218519,
+    "ast_hash": "51a15784d2233446596cc700fdbc1fa8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/InGameOverlayRendererMixin.java": {
+    "mtime": 1791712429.0106456,
+    "seen": 1798755684.2185278,
+    "ast_hash": "9e8a769a6d97b42e110fd8dba5bb07ca",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ItemEntityMixin.java": {
+    "mtime": 1791652572.5122726,
+    "seen": 1798755684.2185366,
+    "ast_hash": "8f370576a1a146bb27663142674b2435",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ItemEntityRendererMixin.java": {
+    "mtime": 1791652572.5123727,
+    "seen": 1798755684.2185433,
+    "ast_hash": "8e2e12962986b4a140c47f7f6725f19e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ItemRendererMixin.java": {
+    "mtime": 1791824905.0262792,
+    "seen": 1798755684.2186081,
+    "ast_hash": "e4bc0b2d8167c3dd6cb6a79850225508",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/KeyBindingMixin.java": {
+    "mtime": 1791713019.5521407,
+    "seen": 1798755684.218631,
+    "ast_hash": "6212343460b0117f51679a03b3227dd7",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/KeyboardInputMixin.java": {
+    "mtime": 1791711619.1441448,
+    "seen": 1798755684.2186394,
+    "ast_hash": "db7296dbe70c263c3728113abe530f6c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/LivingEntityMixin.java": {
+    "mtime": 1791639247.4844368,
+    "seen": 1798755684.2186475,
+    "ast_hash": "31e646eefd63a9e1a2c77f637f4faf42",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/LivingEntityRendererMixin.java": {
+    "mtime": 1792917416.5189266,
+    "seen": 1798755684.2186592,
+    "ast_hash": "8a70eefa25ffcb4339dc39810f71b537",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/MinecraftClientMixin.java": {
+    "mtime": 1798754229.5724986,
+    "seen": 1798755684.218668,
+    "ast_hash": "9d95a3cd2ab0e4517003e19a6a8d96f3",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/MouseMixin.java": {
+    "mtime": 1791729531.256296,
+    "seen": 1798755684.2186773,
+    "ast_hash": "fddf6568a7e5c7e20dee8b53042e5fc1",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ParticleManagerMixin.java": {
+    "mtime": 1791711619.154145,
+    "seen": 1798755684.2186856,
+    "ast_hash": "8e73e3c102c3dc0b54ceb7b1fd92b8ba",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/PlayerEntityModelMixin.java": {
+    "mtime": 1791903448.4287317,
+    "seen": 1798755684.218694,
+    "ast_hash": "e0b6781d02f8a2e414ba280fb67f01ac",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/PlayerEntityRendererMixin.java": {
+    "mtime": 1791903448.4274194,
+    "seen": 1798755684.2187028,
+    "ast_hash": "d88ca141560371a383b2d342bc193440",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/PlayerListHudMixin.java": {
+    "mtime": 1792410293.306544,
+    "seen": 1798755684.218709,
+    "ast_hash": "559eea803404e8791002b1d32c764619",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/PlayerListNameMixin.java": {
+    "mtime": 1793177238.2878335,
+    "seen": 1798755684.2187166,
+    "ast_hash": "c6a27cab961ceae75e84b9fa9130afe5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/PlayerManagerAccessor.java": {
+    "mtime": 1792920342.2335534,
+    "seen": 1798755684.2187238,
+    "ast_hash": "ffb26b36fcee34dcf0ef364526fcf9de",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/PressableWidgetMixin.java": {
+    "mtime": 1792370430.3418238,
+    "seen": 1798755684.2187304,
+    "ast_hash": "229d82e0ea6108f4071c8833dca14470",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ScreenMixin.java": {
+    "mtime": 1792410293.2108848,
+    "seen": 1798755684.218738,
+    "ast_hash": "ef31df16ce5be8007691ff6afbdd448a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/SimpleOptionMixin.java": {
+    "mtime": 1791647529.3435075,
+    "seen": 1798755684.2187457,
+    "ast_hash": "4d63928abb009bb89eaa5b2bc927ee76",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/SliderWidgetMixin.java": {
+    "mtime": 1792370430.346824,
+    "seen": 1798755684.2187545,
+    "ast_hash": "7e3dddd65d720566eb2c9940efd14861",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/SplashOverlayMixin.java": {
+    "mtime": 1792396869.9437017,
+    "seen": 1798755684.2187624,
+    "ast_hash": "1f0a70c9475a7fe0ae6ef24f07326011",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/SubtitlesHudMixin.java": {
+    "mtime": 1792410293.282544,
+    "seen": 1798755684.2187717,
+    "ast_hash": "066a194bc33d659329158b8fb8414edc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/TabButtonWidgetMixin.java": {
+    "mtime": 1792394725.3840244,
+    "seen": 1798755684.2187839,
+    "ast_hash": "a9b680c39e760c5a7fa500500a4a0069",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/TextFieldWidgetMixin.java": {
+    "mtime": 1792370430.353824,
+    "seen": 1798755684.218792,
+    "ast_hash": "69458cacfdff5e10a0d47ab50af73dbc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/TexturedButtonWidgetMixin.java": {
+    "mtime": 1792398661.3355935,
+    "seen": 1798755684.218807,
+    "ast_hash": "7ae835181c2003d748ff69d14365c4e1",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/TitleScreenMixin.java": {
+    "mtime": 1792853274.3522782,
+    "seen": 1798755684.2188199,
+    "ast_hash": "a5c9f1175bd61d8ae25f3597e4d5ae8f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/ToastEntryMixin.java": {
+    "mtime": 1792394725.3880243,
+    "seen": 1798755684.2188265,
+    "ast_hash": "ada2f3c21eeec85081cdc7666816cbda",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/TooltipBackgroundRendererMixin.java": {
+    "mtime": 1792394135.7535355,
+    "seen": 1798755684.2188325,
+    "ast_hash": "d5ce7ef53b304d75c1710d6b015c4344",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/WorldMixin.java": {
+    "mtime": 1791867393.5790958,
+    "seen": 1798755684.2188396,
+    "ast_hash": "77d3cd1e447dd993c5211b6344ae55b0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/mixin/WorldRendererMixin.java": {
+    "mtime": 1792919872.1967762,
+    "seen": 1798755684.218905,
+    "ast_hash": "621465a81e499218dd670e64369b5c9b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/AccountModule.java": {
+    "mtime": 1792302906.9879143,
+    "seen": 1798755684.218915,
+    "ast_hash": "174b38a7457c4d3abf805b2d5b7f2f97",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Ambience.java": {
+    "mtime": 1792866226.085435,
+    "seen": 1798755684.2189243,
+    "ast_hash": "2e180a928636896c2a678f3565a1b378",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Arrow.java": {
+    "mtime": 1798755034.5460653,
+    "seen": 1798755684.218933,
+    "ast_hash": "a10fbbd3c50f185b83cac48ea7d4e65f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/AspectRatio.java": {
+    "mtime": 1792918999.945542,
+    "seen": 1798755684.2189395,
+    "ast_hash": "6c7984c68e8e88a61cf817fe8381e3dc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/AttackIndicator.java": {
+    "mtime": 1791649760.72274,
+    "seen": 1798755684.2189462,
+    "ast_hash": "8fa88ebc642d2e41e600d42ed194d073",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/AutoRespawn.java": {
+    "mtime": 1798755034.5331652,
+    "seen": 1798755684.2189527,
+    "ast_hash": "8bb26667946485d862eb1a84088a12c5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Avatars.java": {
+    "mtime": 1791894568.4558213,
+    "seen": 1798755684.2189627,
+    "ast_hash": "90bd0d71d26a85427c5b87b86322e256",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/BlockOverlay.java": {
+    "mtime": 1791831413.7784228,
+    "seen": 1798755684.2189708,
+    "ast_hash": "892a80dc4405720410cd89d3c4b1a6c0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Capes.java": {
+    "mtime": 1791894954.325053,
+    "seen": 1798755684.2189782,
+    "ast_hash": "7ded235c5d986d655d24c2706d775537",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Category.java": {
+    "mtime": 1798755042.4059904,
+    "seen": 1798755684.218987,
+    "ast_hash": "9d3eedb3d1ad0006bfcfb8040a0999b6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/ColorGrading.java": {
+    "mtime": 1792918999.9375877,
+    "seen": 1798755684.2189977,
+    "ast_hash": "efef3bb0e6721db20d6fd12cbd1fef49",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/CombatNotifier.java": {
+    "mtime": 1792861850.3748055,
+    "seen": 1798755684.2190092,
+    "ast_hash": "83b6f26daa90c89f519faf4a9dc1f0c6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/CombatStats.java": {
+    "mtime": 1792861850.3773985,
+    "seen": 1798755684.2190173,
+    "ast_hash": "c5ee465931815247710340328e9c96d2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Comfort.java": {
+    "mtime": 1798755034.5867589,
+    "seen": 1798755684.2190237,
+    "ast_hash": "4ee64993833459ee8fb8c7cfc6a95670",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/CooldownReader.java": {
+    "mtime": 1791715981.2471921,
+    "seen": 1798755684.2190287,
+    "ast_hash": "b18c1a4770b6f135cb61aedee5cc570e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Cooldowns.java": {
+    "mtime": 1792861850.376422,
+    "seen": 1798755684.2190373,
+    "ast_hash": "d3c639f8aa69a9fafc9ccc01b2b89a9a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/CosmeticModule.java": {
+    "mtime": 1792405083.1321433,
+    "seen": 1798755684.2190459,
+    "ast_hash": "101c78bcdfbeb45d976ddc21fcecfd09",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Cosmetics.java": {
+    "mtime": 1791813863.046946,
+    "seen": 1798755684.2190528,
+    "ast_hash": "0c22e748dddd74170a6c93fc1d08f77e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/CropInfo.java": {
+    "mtime": 1791797865.5549061,
+    "seen": 1798755684.2190588,
+    "ast_hash": "fa350a0d1b07e2ecba7bb9cae73fbd7a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Crosshair.java": {
+    "mtime": 1791638793.9186513,
+    "seen": 1798755684.2190661,
+    "ast_hash": "d125f69f0cd6f2ac4e73a6ab3edb2afb",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/CustomFog.java": {
+    "mtime": 1791821989.0248666,
+    "seen": 1798755684.219074,
+    "ast_hash": "701f239ecd64b8095e60fe5bdcba21c5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/CustomHitbox.java": {
+    "mtime": 1798755034.5390851,
+    "seen": 1798755684.2190845,
+    "ast_hash": "e5e1fe6d81480807f3fe59f3faa3d96e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/CustomSky.java": {
+    "mtime": 1792860608.0036452,
+    "seen": 1798755684.2190902,
+    "ast_hash": "1a7df56b80820e7c8577b7d983977dc9",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/DamageFeed.java": {
+    "mtime": 1792861850.3787315,
+    "seen": 1798755684.2190971,
+    "ast_hash": "88b236be27b4b616288cc023365dc1ed",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/EffectModule.java": {
+    "mtime": 1792846974.544527,
+    "seen": 1798755684.219102,
+    "ast_hash": "07116297cc17b91eb1b58c0ec1b5fa0c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/EffectsHud.java": {
+    "mtime": 1792861850.3795125,
+    "seen": 1798755684.2191083,
+    "ast_hash": "eb3ef4da597b02d17f8aee028dfee242",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Emotes.java": {
+    "mtime": 1791903396.3086345,
+    "seen": 1798755684.2191174,
+    "ast_hash": "54b863d688907527d40fb2d4689734a0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/EnchantGlint.java": {
+    "mtime": 1792918999.926289,
+    "seen": 1798755684.2191243,
+    "ast_hash": "671f33dd3b542484e7b17fd3464fad84",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Esp.java": {
+    "mtime": 1798755034.5411315,
+    "seen": 1798755684.2191305,
+    "ast_hash": "219aeaf3684e3b2f4021e863f8215fd0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/FakePlayer.java": {
+    "mtime": 1798755034.55385,
+    "seen": 1798755684.2191372,
+    "ast_hash": "56c13bbcec484c0a67afe7b55dd5a9d0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/FreeCam.java": {
+    "mtime": 1798755034.5824156,
+    "seen": 1798755684.2191427,
+    "ast_hash": "61cdd0463f9b37e0205eb84242170298",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/FreeLook.java": {
+    "mtime": 1798755034.5775285,
+    "seen": 1798755684.2191777,
+    "ast_hash": "926fb76515788e371eb6b205f7ed5e13",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Friends.java": {
+    "mtime": 1792304055.638715,
+    "seen": 1798755684.2191849,
+    "ast_hash": "8e555fdf3acf234c34cd92ee42a5d63f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Fullbright.java": {
+    "mtime": 1798755034.5751853,
+    "seen": 1798755684.2191908,
+    "ast_hash": "24b6214f6e9059a4ff434175716fd4fd",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Graffiti.java": {
+    "mtime": 1791904338.1675525,
+    "seen": 1798755684.2192,
+    "ast_hash": "88a93b6881e9eaaef778bb210cb31f92",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Hats.java": {
+    "mtime": 1791894954.325875,
+    "seen": 1798755684.219206,
+    "ast_hash": "55677da1cce29f9ad216e62fb8720091",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/HitBubbles.java": {
+    "mtime": 1791637694.9192286,
+    "seen": 1798755684.219212,
+    "ast_hash": "6b9a9d111a453ac7afc40504a367e11b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/HitColor.java": {
+    "mtime": 1792918999.910765,
+    "seen": 1798755684.2192192,
+    "ast_hash": "bc0a298a6b42bfdea066e86db3f981c7",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/HitParticles.java": {
+    "mtime": 1791637694.9152286,
+    "seen": 1798755684.219226,
+    "ast_hash": "37097f3e46f3a631c3f4ad618949259d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Hud.java": {
+    "mtime": 1792861850.380426,
+    "seen": 1798755684.219237,
+    "ast_hash": "80de258316dcbdf4fc393f8624fbf2ee",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/HudLayout.java": {
+    "mtime": 1792861850.430033,
+    "seen": 1798755684.219242,
+    "ast_hash": "453844eb9686334da0dcdeb9adea1d5f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/InfoHud.java": {
+    "mtime": 1792861850.3836875,
+    "seen": 1798755684.2192495,
+    "ast_hash": "f47de0678dae01a21b46c48f941df3b5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Interface.java": {
+    "mtime": 1798754229.568412,
+    "seen": 1798755684.2192574,
+    "ast_hash": "9dcd3370fc8dcc0553b704610e9f8131",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/ItemPhysics.java": {
+    "mtime": 1791652572.5108738,
+    "seen": 1798755684.2192645,
+    "ast_hash": "a824326dcb3ac5beffc294f2daecd483",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/JumpCircles.java": {
+    "mtime": 1792232375.226961,
+    "seen": 1798755684.2192743,
+    "ast_hash": "e5aa9f77965f27c4d05e7d2daf0e07fc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/KillEffects.java": {
+    "mtime": 1793383157.2091973,
+    "seen": 1798755684.219283,
+    "ast_hash": "d5c237f4f7ecbd93db342cf70209c589",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Market.java": {
+    "mtime": 1792404916.5012465,
+    "seen": 1798755684.2192912,
+    "ast_hash": "fb95657d0c104b3eb147ad085aeeaad8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Module.java": {
+    "mtime": 1798744461.799346,
+    "seen": 1798755684.219297,
+    "ast_hash": "662df9c779e70ba9c896299e82303e2f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/ModuleManager.java": {
+    "mtime": 1793176893.0591383,
+    "seen": 1798755684.219303,
+    "ast_hash": "059143857b6ed5b210f999a8103d8bdc",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/NameTags.java": {
+    "mtime": 1793177238.268387,
+    "seen": 1798755684.2193127,
+    "ast_hash": "92fee4f400e0640408e883f1bd1c4530",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/NeuroConfig.java": {
+    "mtime": 1793176892.9465933,
+    "seen": 1798755684.219319,
+    "ast_hash": "0731dd4b62075c3810acffd935034c4b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/NoLimited.java": {
+    "mtime": 1793700216.2276752,
+    "seen": 1798755684.2193248,
+    "ast_hash": "38653ac37f1c72161cee5f9acd0b112a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/NoRender.java": {
+    "mtime": 1798744461.796064,
+    "seen": 1798755684.2193313,
+    "ast_hash": "3fc99f48c3be69a8ba58a1e1d5a39e0b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/NorthernLights.java": {
+    "mtime": 1792919872.1965153,
+    "seen": 1798755684.2193375,
+    "ast_hash": "9158d3c9b57812fcd7c356360d07d392",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Outfits.java": {
+    "mtime": 1791894954.325609,
+    "seen": 1798755684.2193453,
+    "ast_hash": "5a9ab747e38370d73a4d1ed6dc7eb531",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Particles.java": {
+    "mtime": 1791904880.9670784,
+    "seen": 1798755684.219356,
+    "ast_hash": "4da77a598c2a5d9c766ff27c9e383265",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/PerformanceHud.java": {
+    "mtime": 1792861850.3823447,
+    "seen": 1798755684.2193632,
+    "ast_hash": "1d531dab4ad733863684d062fff6b8df",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/PingWheel.java": {
+    "mtime": 1791904338.1688967,
+    "seen": 1798755684.2193735,
+    "ast_hash": "a72322ffc62ef7e9ec06538c67ce82e3",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Predictions.java": {
+    "mtime": 1798744461.814372,
+    "seen": 1798755684.219381,
+    "ast_hash": "4ccfbc8f071da551fcbbea10b6d4abdd",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/RenderEnv.java": {
+    "mtime": 1793700216.2296753,
+    "seen": 1798755684.2193902,
+    "ast_hash": "2d33da7d544a7b6b15f110163ad65d6a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/ScreenPulse.java": {
+    "mtime": 1791652572.5038738,
+    "seen": 1798755684.2193973,
+    "ast_hash": "ca0f62935be1c62ac9d846d058ead30f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Setting.java": {
+    "mtime": 1792918999.956083,
+    "seen": 1798755684.2194033,
+    "ast_hash": "6c8e7e687f85ffd3c10baf6a79b3f27c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Shimmer.java": {
+    "mtime": 1792918999.9215808,
+    "seen": 1798755684.2194092,
+    "ast_hash": "910890925e920b17e5c58cc4decec5c6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Showcase.java": {
+    "mtime": 1798755034.5498493,
+    "seen": 1798755684.2194192,
+    "ast_hash": "1972b3046bf75b96169274e81895a0d2",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/SwingAnimation.java": {
+    "mtime": 1792856865.322935,
+    "seen": 1798755684.219429,
+    "ast_hash": "fb64a969ecaceb680a746324c21b92de",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/TargetEsp.java": {
+    "mtime": 1792918999.9140315,
+    "seen": 1798755684.2194374,
+    "ast_hash": "e0c7366bda9c5f126c8bd147e17f3976",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/TargetHud.java": {
+    "mtime": 1792861850.4273727,
+    "seen": 1798755684.2194455,
+    "ast_hash": "bbf8685a7b51ecd298312d8b027d3c76",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Teams.java": {
+    "mtime": 1798755034.547849,
+    "seen": 1798755684.2194514,
+    "ast_hash": "a7b483120fa166e379dda06426dd5e8d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/TimeChanger.java": {
+    "mtime": 1793700216.2386756,
+    "seen": 1798755684.219456,
+    "ast_hash": "48ac5558629b46d9ae5a5ab007561d44",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/ToggleSprint.java": {
+    "mtime": 1798755034.485443,
+    "seen": 1798755684.2194674,
+    "ast_hash": "d29f68a017f55858beb313da1339fda5",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/TotemCounter.java": {
+    "mtime": 1792861850.428996,
+    "seen": 1798755684.219475,
+    "ast_hash": "1a4d26161a76e582e89acd8af449875a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Trails.java": {
+    "mtime": 1791632992.4349077,
+    "seen": 1798755684.219482,
+    "ast_hash": "1bac48a62ee552c9b55de31024db4eb6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/ViewModel.java": {
+    "mtime": 1792860848.4523652,
+    "seen": 1798755684.219488,
+    "ast_hash": "4b6facede01fe6ab05bb2a6d50028371",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/VolumetricFog.java": {
+    "mtime": 1792349590.9635375,
+    "seen": 1798755684.2194936,
+    "ast_hash": "0dfc601ac03f9364248da7a0c24c1273",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/WeatherChanger.java": {
+    "mtime": 1791867393.575096,
+    "seen": 1798755684.219503,
+    "ast_hash": "027eb4e6f93ef9ce762745ef3d54ffb3",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Wings.java": {
+    "mtime": 1791894954.3253665,
+    "seen": 1798755684.2195098,
+    "ast_hash": "84f1b98cb4540f8cb5fc239edb1afac8",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/WorldBridge.java": {
+    "mtime": 1798744461.845807,
+    "seen": 1798755684.2195184,
+    "ast_hash": "85658cec5adaee93d0f8672165c253df",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/WorldLyrics.java": {
+    "mtime": 1793476888.418441,
+    "seen": 1798755684.2195253,
+    "ast_hash": "806f421ba922cd01e2982851cad2d610",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/WorldState.java": {
+    "mtime": 1793700216.256676,
+    "seen": 1798755684.2195308,
+    "ast_hash": "ce451fefb60d9781b65bd8390883b8be",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/Zoom.java": {
+    "mtime": 1798744461.8036957,
+    "seen": 1798755684.2195425,
+    "ast_hash": "31f6fee14e94f25488f9a1050fe73696",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AimAssist.java": {
+    "mtime": 1798748583.2866285,
+    "seen": 1798755684.2196212,
+    "ast_hash": "84b61e04537794fd5d96738e394faa84",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AirJump.java": {
+    "mtime": 1798755034.5123165,
+    "seen": 1798755684.2196603,
+    "ast_hash": "0e6769974e7e0e1fec6ae29cbbfe0d7b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AnchorAura.java": {
+    "mtime": 1798748583.3137019,
+    "seen": 1798755684.219675,
+    "ast_hash": "d85c27767e4ae7cbeac55d6dc253f99e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AntiAFK.java": {
+    "mtime": 1798748583.3046658,
+    "seen": 1798755684.2196808,
+    "ast_hash": "2376788b6ab7cf9de9d0761a10bb356c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AntiBot.java": {
+    "mtime": 1798748583.2791448,
+    "seen": 1798755684.2196887,
+    "ast_hash": "b29e058f4c31d10fe50b1e8273282999",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AntiHunger.java": {
+    "mtime": 1798755034.561851,
+    "seen": 1798755684.219697,
+    "ast_hash": "cf15143e7e99dbe52e9facfb624fb834",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AntiKnockback.java": {
+    "mtime": 1798748583.2826188,
+    "seen": 1798755684.2197034,
+    "ast_hash": "cc2e78b6faf1b02a76c70cd0b4f2a33f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AntiTotem.java": {
+    "mtime": 1798748583.2893643,
+    "seen": 1798755684.2197108,
+    "ast_hash": "5338553a4a9f6184e7dc33901bb3ff94",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AutoArmor.java": {
+    "mtime": 1798755034.5658517,
+    "seen": 1798755684.219719,
+    "ast_hash": "ceefe66fc14a27933e4387ab2ce1f810",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AutoClicker.java": {
+    "mtime": 1798748583.287345,
+    "seen": 1798755684.219725,
+    "ast_hash": "69228e11fb4b31c9273621d4ccdbe7c7",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AutoEat.java": {
+    "mtime": 1798755034.5286877,
+    "seen": 1798755684.2197301,
+    "ast_hash": "63c19f5fc0a03b89a4e60c8df7c9da8b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AutoSword.java": {
+    "mtime": 1798748583.2880597,
+    "seen": 1798755684.2197359,
+    "ast_hash": "d2d19aa9095f00fb91f24354735700d0",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/AutoTool.java": {
+    "mtime": 1798755034.5338469,
+    "seen": 1798755684.2197413,
+    "ast_hash": "5159d7755ba23953f167bc6a54fa6148",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Blink.java": {
+    "mtime": 1798755034.5230742,
+    "seen": 1798755684.2197468,
+    "ast_hash": "5088ff192dc58a31275b20855a52f4fd",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/CheatUtil.java": {
+    "mtime": 1798749176.2367373,
+    "seen": 1798755684.219752,
+    "ast_hash": "52cefb2bb08d3287f515dccfcb7df164",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/ChestStealer.java": {
+    "mtime": 1798755034.5309308,
+    "seen": 1798755684.2197597,
+    "ast_hash": "91e36bcaa264ef2ee0da31f005b560e6",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Criticals.java": {
+    "mtime": 1798748583.2812784,
+    "seen": 1798755684.2197702,
+    "ast_hash": "82d331f96a8e8061256ba3c447710415",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/CrystalAura.java": {
+    "mtime": 1798748583.2902682,
+    "seen": 1798755684.2197793,
+    "ast_hash": "a499b93f514c7a39b606b5c841a71c38",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/ElytraFly.java": {
+    "mtime": 1798755034.5088434,
+    "seen": 1798755684.2197857,
+    "ast_hash": "4da54f5693ce1b9451713e35c5a7031e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/EntitySpeed.java": {
+    "mtime": 1798755034.5200014,
+    "seen": 1798755684.2197921,
+    "ast_hash": "6bebabadc0ac444ab6817d63f92762df",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Fly.java": {
+    "mtime": 1798755034.4954515,
+    "seen": 1798755684.219798,
+    "ast_hash": "a6adbea04cfdd3325fa60a8028a4e04e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/KillAura.java": {
+    "mtime": 1798749176.2394886,
+    "seen": 1798755684.2198038,
+    "ast_hash": "7bd69f999de0618f9061fd0b77bf4293",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/NeuroAura.java": {
+    "mtime": 1798748583.2804267,
+    "seen": 1798755684.2198107,
+    "ast_hash": "4332bcced8598a93164fda189cfcd6a7",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/NoFall.java": {
+    "mtime": 1798755034.527822,
+    "seen": 1798755684.2198162,
+    "ast_hash": "c26e0e49d3aed8caae1f13cd52cae27f",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/NoSlow.java": {
+    "mtime": 1798755034.505475,
+    "seen": 1798755684.2198708,
+    "ast_hash": "1c1c0a06f437011ca4fcc2e1b83e6f9a",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/OreESP.java": {
+    "mtime": 1798755034.5741289,
+    "seen": 1798755684.2198787,
+    "ast_hash": "24e29ddcf0afcbc878268296895a7495",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Pace.java": {
+    "mtime": 1798748583.2796388,
+    "seen": 1798755684.2198865,
+    "ast_hash": "8df308934be01bcddfb3ccdcdf318417",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/PacketLogger.java": {
+    "mtime": 1798748583.3074067,
+    "seen": 1798755684.219893,
+    "ast_hash": "6185d5fbec348dfda4557e987d47801d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Reach.java": {
+    "mtime": 1798748583.2836301,
+    "seen": 1798755684.219899,
+    "ast_hash": "61effc1193fba26f761d83004b5c3d48",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Scaffold.java": {
+    "mtime": 1798755034.536339,
+    "seen": 1798755684.219904,
+    "ast_hash": "5a05bbc9bfa044a6b02abff11dc9f54b",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/ShulkerTooltip.java": {
+    "mtime": 1798748583.3099358,
+    "seen": 1798755684.2199094,
+    "ast_hash": "11bff8b7a6dec974617cdc79b70fa68c",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Speed.java": {
+    "mtime": 1798755034.4967787,
+    "seen": 1798755684.219914,
+    "ast_hash": "d2e74f93ce8164ee2c76ddefc6f985be",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Spider.java": {
+    "mtime": 1798755034.515301,
+    "seen": 1798755684.2199206,
+    "ast_hash": "4f1084d42286bb0663bd8a0cb707ac5d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Step.java": {
+    "mtime": 1798755034.499842,
+    "seen": 1798755684.2199273,
+    "ast_hash": "aa327ec70f72a9c0404a075d24615aca",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Surround.java": {
+    "mtime": 1798748583.2915926,
+    "seen": 1798755684.2199345,
+    "ast_hash": "abfd8b6badb56e404479e4e3a962eb8d",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Timer.java": {
+    "mtime": 1798755034.5269294,
+    "seen": 1798755684.219941,
+    "ast_hash": "aadabae33d542da68867079f9c13c968",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/VClip.java": {
+    "mtime": 1798755034.5219445,
+    "seen": 1798755684.2199457,
+    "ast_hash": "853d5eb537553131a31c9e94fc32f580",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/Velocity.java": {
+    "mtime": 1798748583.2818394,
+    "seen": 1798755684.2199512,
+    "ast_hash": "e5fcf62515d246361a7f9169f2b7c24e",
+    "semantic_hash": ""
+  },
+  "src/main/java/com/example/neurocanvas/module/cheat/XRay.java": {
+    "mtime": 1798755034.5713756,
+    "seen": 1798755684.219956,
+    "ast_hash": "d07ffd96ba277f4fcefd234015fa53ff",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_aurora.json": {
+    "mtime": 1791904880.8874874,
+    "seen": 1798755684.2199624,
+    "ast_hash": "b2494df0a21619bc9ffeac5bef713411",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_bg.json": {
+    "mtime": 1792399330.743752,
+    "seen": 1798755684.2199683,
+    "ast_hash": "dd511d50a06cb0a3739218d7b207c10d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_blur.json": {
+    "mtime": 1791794191.7050235,
+    "seen": 1798755684.2199738,
+    "ast_hash": "79368bb27a7692f8dc1d8da98e5ab290",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_crystal.json": {
+    "mtime": 1792846908.9344764,
+    "seen": 1798755684.2199795,
+    "ast_hash": "7a868ed880c957691ca1b0e0567c55b4",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_fog.json": {
+    "mtime": 1791798223.3029308,
+    "seen": 1798755684.2199857,
+    "ast_hash": "15e0d6c93c7b5a6b0c70ead4ef1394fb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_fx.json": {
+    "mtime": 1791904880.8854873,
+    "seen": 1798755684.219991,
+    "ast_hash": "1c59bf1b885a7d9e95983d2af6cd2c96",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_ghost.json": {
+    "mtime": 1792846908.9351263,
+    "seen": 1798755684.2199965,
+    "ast_hash": "d9de9f9e848cc7bcd7cfd753dd41db6e",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_glass.json": {
+    "mtime": 1791906573.3596601,
+    "seen": 1798755684.2200038,
+    "ast_hash": "acd62103d8d1493de36b7fb5cb06e9f2",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_glint.json": {
+    "mtime": 1792856711.1847842,
+    "seen": 1798755684.2200112,
+    "ast_hash": "c4da0d520218b66f56e438589cf1aa03",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_glow.json": {
+    "mtime": 1792847321.2050729,
+    "seen": 1798755684.2200177,
+    "ast_hash": "4b1f6a88c4f128ed8af56054d3ec3110",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_lightning.json": {
+    "mtime": 1792853274.4047642,
+    "seen": 1798755684.2200234,
+    "ast_hash": "a1effa0667134fcf4f8a3df821baf2da",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_model.json": {
+    "mtime": 1792917339.9507706,
+    "seen": 1798755684.2200286,
+    "ast_hash": "2238171e217ae8e4faf5f2c750555e0a",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_motion.json": {
+    "mtime": 1798754229.2778106,
+    "seen": 1798755684.2200372,
+    "ast_hash": "eac224445ac4a2beb1e14b4752564aba",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_particle.json": {
+    "mtime": 1791904880.8834872,
+    "seen": 1798755684.220043,
+    "ast_hash": "e5246c42cf4529d52cb52f394638a9e8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_particle_add.json": {
+    "mtime": 1791904880.8844872,
+    "seen": 1798755684.220049,
+    "ast_hash": "75387727dc5d05593ff5ed3c4f711ced",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_ring.json": {
+    "mtime": 1792846908.933303,
+    "seen": 1798755684.2200549,
+    "ast_hash": "73411c348bf41da1b14dd22660b78aba",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_sky.json": {
+    "mtime": 1792860607.9951596,
+    "seen": 1798755684.2200594,
+    "ast_hash": "da72f48d1fa7fe5a5f58b68a9523ac57",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_skyadd.json": {
+    "mtime": 1792919872.1958954,
+    "seen": 1798755684.220066,
+    "ast_hash": "e8714e95111fc9f4fa614c02c72405a1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/minecraft/shaders/core/neuro_ui.json": {
+    "mtime": 1791794191.7066686,
+    "seen": 1798755684.2200732,
+    "ast_hash": "be857ee5e6ae78cf1756dc13e7a24a8f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/font/inter.json": {
+    "mtime": 1791632992.3387198,
+    "seen": 1798755684.2200816,
+    "ast_hash": "dee3c5ca3f3216f8a1523be991f24401",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/font/jetbrainsmono.json": {
+    "mtime": 1791728386.2603178,
+    "seen": 1798755684.2200878,
+    "ast_hash": "8a61390eec6093f2bf855c2fcb576628",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/font/logo.json": {
+    "mtime": 1793177208.7647784,
+    "seen": 1798755684.220094,
+    "ast_hash": "0af73b69523a14adc4c362f505d18b59",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/font/montserrat.json": {
+    "mtime": 1791632992.3395875,
+    "seen": 1798755684.220104,
+    "ast_hash": "81d592e815756830a094e708d988f851",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/font/nunito.json": {
+    "mtime": 1791632992.3405678,
+    "seen": 1798755684.2201107,
+    "ast_hash": "4be65b45a3ae9730983de143c2350265",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/lang/en_us.json": {
+    "mtime": 1791829486.5299442,
+    "seen": 1798755684.220119,
+    "ast_hash": "43a0d1896de5ee0b4fab2ab1d5b3a36d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/lang/ru_ru.json": {
+    "mtime": 1791829486.5303614,
+    "seen": 1798755684.2201257,
+    "ast_hash": "1ae8697aacfa1b548c68413ed168084f",
+    "semantic_hash": ""
+  },
+  "src/main/resources/fabric.mod.json": {
+    "mtime": 1798745203.609531,
+    "seen": 1798755684.2201314,
+    "ast_hash": "94277f8efbeb5d6956ed6a0215352fdb",
+    "semantic_hash": ""
+  },
+  "src/main/resources/neurocanvas-nowplaying.user.js": {
+    "mtime": 1792921727.0281134,
+    "seen": 1798755684.220138,
+    "ast_hash": "1854f8bffd22dba18e95b42fb977fe7c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/neurocanvas.mixins.json": {
+    "mtime": 1798746866.9064336,
+    "seen": 1798755684.2201443,
+    "ast_hash": "e8b4b6abca9fb492f21ebeb782a76120",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/example/neurocanvas/port/core/EventBusTest.java": {
+    "mtime": 1798741507.512339,
+    "seen": 1798755684.2201505,
+    "ast_hash": "2725c93c0b1a5f90cb88b30442ece8ab",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/example/neurocanvas/port/core/ModuleCategoryTest.java": {
+    "mtime": 1798755140.3464801,
+    "seen": 1798755684.2201586,
+    "ast_hash": "1c2e3895751817e08b4c364c35ea5e52",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/example/neurocanvas/port/core/ModuleManagerTest.java": {
+    "mtime": 1798742659.2414587,
+    "seen": 1798755684.220167,
+    "ast_hash": "8826b029a4aba7c88c68d44f8bc69433",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/example/neurocanvas/port/core/RotationControllerTest.java": {
+    "mtime": 1798742659.1254632,
+    "seen": 1798755684.2201731,
+    "ast_hash": "1e94beccdd14449622b7a7a1a38f24b8",
+    "semantic_hash": ""
+  },
+  "src/test/java/com/example/neurocanvas/port/gui/PanelLayoutTest.java": {
+    "mtime": 1798755428.695464,
+    "seen": 1798755684.2201788,
+    "ast_hash": "a5f6fae2c874543b0d0f4b7cb5343b45",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798747197.888463,
+    "seen": 1798755684.2201858,
+    "ast_hash": "9938759f345af939e7feb14d59323e89",
+    "semantic_hash": ""
+  },
+  "README.ru.md": {
+    "mtime": 1798747197.895511,
+    "seen": 1798755684.2201936,
+    "ast_hash": "6cd6ef37787b37148a278cf07c420f72",
+    "semantic_hash": ""
+  },
+  "SECURITY.md": {
+    "mtime": 1792921817.8295772,
+    "seen": 1798755684.2201993,
+    "ast_hash": "96e49f3cdaa179d37e3e6d1e4e421366",
+    "semantic_hash": ""
+  },
+  "docs/PLAN-client-features.md": {
+    "mtime": 1798744209.25625,
+    "seen": 1798755684.2202039,
+    "ast_hash": "10a756c98295dab9fb3f9d54d90ace90",
+    "semantic_hash": ""
+  },
+  "licenses/OFL-inter.txt": {
+    "mtime": 1791661429.9699645,
+    "seen": 1798755684.220209,
+    "ast_hash": "5e95cb23ed621124015c5d23224ba2d3",
+    "semantic_hash": ""
+  },
+  "licenses/OFL-jetbrainsmono.txt": {
+    "mtime": 1791728386.226367,
+    "seen": 1798755684.2202141,
+    "ast_hash": "a3c0bd543d9c4224a1af07527a88e497",
+    "semantic_hash": ""
+  },
+  "licenses/OFL-montserrat.txt": {
+    "mtime": 1791661431.0737386,
+    "seen": 1798755684.2202187,
+    "ast_hash": "2fdec60339ef243dcaca42a0c7bce717",
+    "semantic_hash": ""
+  },
+  "licenses/OFL-nunito.txt": {
+    "mtime": 1791661430.5749516,
+    "seen": 1798755684.2202225,
+    "ast_hash": "1be2e7edc99bc4a3d9d56d68c48b5f39",
+    "semantic_hash": ""
+  },
+  "licenses/README.md": {
+    "mtime": 1792261308.3423665,
+    "seen": 1798755684.2202268,
+    "ast_hash": "7f39092f26235a3419c74d71ea29dc6c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/icon.png": {
+    "mtime": 1792307656.2967062,
+    "seen": 1798755684.2202308,
+    "ast_hash": "1c8134e6db8a75320031be62db7a2e65",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/textures/font/logo.png": {
+    "mtime": 1793177208.7020442,
+    "seen": 1798755684.2202353,
+    "ast_hash": "916855a90f18e53f8d6abe21c1579cb1",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/textures/logo.png": {
+    "mtime": 1792307656.3587155,
+    "seen": 1798755684.2202394,
+    "ast_hash": "a89a0c706d2d930d5869f29bf6e716c3",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/textures/logo_big.png": {
+    "mtime": 1792396869.8366916,
+    "seen": 1798755684.2202435,
+    "ast_hash": "c7a89726811fd497c5312a46281b2ad8",
+    "semantic_hash": ""
+  },
+  "src/main/resources/assets/neurocanvas/textures/steve.png": {
+    "mtime": 1791898470.8439894,
+    "seen": 1798755684.220248,
+    "ast_hash": "7b50e1339d2bfb9cd2f69ae2e78598a4",
+    "semantic_hash": ""
+  }
+}

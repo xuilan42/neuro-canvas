@@ -33,7 +33,7 @@ public final class CustomHitbox extends Module {
     private final Setting distance = add(Setting.number("Max distance", 8, 128, 48));
 
     public CustomHitbox() {
-        super("CustomHitbox", Category.COMBAT, "Entity hitboxes in your own colours", false);
+        super("CustomHitbox", Category.VISUALS, "Entity hitboxes in your own colours", false);
         playerColor.setArgb(0xFFFFFFFF);
         hostileColor.setArgb(0xFFFF4D4D);
         otherColor.setArgb(0xFF4DFF88);

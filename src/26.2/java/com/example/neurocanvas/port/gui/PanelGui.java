@@ -3,6 +3,7 @@ package com.example.neurocanvas.port.gui;
 import com.example.neurocanvas.port.core.Category;
 import com.example.neurocanvas.port.core.Module;
 import com.example.neurocanvas.port.core.Setting;
+import java.awt.Rectangle;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -25,8 +26,8 @@ import org.lwjgl.glfw.GLFW;
 
 /** Meteor-style click GUI: draggable category columns with compact module rows and inline settings. */
 public final class PanelGui extends Screen {
-    private static final int W = 152;
-    private static final int HEAD = 16;
+    private static final int W = PanelLayout.WIDTH;
+    private static final int HEAD = PanelLayout.HEADER;
     private static final int ROW = 13;
     private static final int SET_H = 12;
     private static final int NUM_H = 17;
@@ -84,18 +85,21 @@ public final class PanelGui extends Screen {
     @Override
     protected void init() {
         loadPositions();
-        int x = 8;
-        int y = 10;
-        int rowHeight = Math.max(120, height / 2 - 8);
-        for (Category category : categories()) {
-            if (!POSITIONS.containsKey(category)) {
-                if (x + W > width - 4 && x > 8) {
-                    x = 8;
-                    y += rowHeight;
-                }
-                POSITIONS.put(category, new int[] {x, y});
-                x += W + 6;
+        List<Category> categories = categories();
+        List<Rectangle> occupied = new ArrayList<>();
+        List<Category> missing = new ArrayList<>();
+        for (Category category : categories) {
+            int[] pos = POSITIONS.get(category);
+            if (pos != null) {
+                occupied.add(PanelLayout.bounds(pos[0], pos[1], panelHeight(category), width, height));
+            } else {
+                missing.add(category);
             }
+        }
+        List<Rectangle> placed = PanelLayout.placeMissing(missing.stream().map(this::panelHeight).toList(), width, height, occupied);
+        for (int i = 0; i < missing.size(); i++) {
+            Rectangle free = placed.get(i);
+            POSITIONS.put(missing.get(i), new int[] {free.x, free.y});
         }
     }
 
@@ -297,7 +301,8 @@ public final class PanelGui extends Screen {
         double mx = event.x();
         double my = event.y();
         int button = event.button();
-        for (Category category : categories()) {
+        // Hit-test in reverse draw order when the panels overlap.
+        for (Category category : categories().reversed()) {
             int[] pos = POSITIONS.get(category);
             if (pos == null) {
                 continue;

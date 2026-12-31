@@ -17,7 +17,7 @@ public final class FullBright extends Module {
     private double cachedLevel = Double.NaN;
 
     public FullBright() {
-        super("fullbright", "FullBright", "Raises lightmap gamma so caves and night stay fully lit.", Category.VISUALS);
+        super("fullbright", "FullBright", "Raises lightmap gamma so caves and night stay fully lit.", Category.WORLD);
         level = add(Setting.number("Level", 10.0, 1.0, 15.0));
     }
 

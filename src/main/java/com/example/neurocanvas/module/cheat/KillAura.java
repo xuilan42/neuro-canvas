@@ -26,6 +26,7 @@ public final class KillAura extends Module {
     private final Setting waitCooldown = add(Setting.bool("Ждать кулдаун", true));
     private final Setting rotation = add(Setting.choice("Ротация", 0, "Тихая", "Выкл"));
     private final Setting rotSpeed = add(Setting.number("Скорость поворота", 5, 90, 25));
+    private final Setting rotSpeedSpread = add(Setting.number("Разброс скорости", 0, 100, 25));
     private final Setting smoothness = add(Setting.number("Плавность", 0, 95, 75));
     private final Setting jitter = add(Setting.number("Дрожание", 0, 1, 0.15));
     private final Setting reaction = add(Setting.number("Задержка реакции", 0, 500, 120));
@@ -100,6 +101,7 @@ public final class KillAura extends Module {
         float targetPitch = CheatUtil.pitchTo(eye, point);
         String rot = rotation.option();
         boolean silent = "Тихая".equals(rot);
+        boolean sentRotation = false;
         double angle = CheatUtil.angle(p.getYaw(), p.getPitch(), targetYaw, targetPitch);
         if (fov.value > 0.0 && !engaged && angle > fov.value) {
             return;
@@ -118,7 +120,9 @@ public final class KillAura extends Module {
             float dYaw = MathHelper.wrapDegrees(targetYaw - baseYaw);
             float dPitch = targetPitch - basePitch;
             float alpha = (float) (1.0 - smoothness.value / 100.0);
-            float maxStep = rotSpeed.f();
+            double spread = rotSpeedSpread.value / 100.0;
+            double factor = 1.0 + (ThreadLocalRandom.current().nextDouble() * 2.0 - 1.0) * spread;
+            float maxStep = (float) Math.max(1.0, rotSpeed.f() * factor);
             stepYaw = MathHelper.clamp(dYaw * alpha, -maxStep, maxStep);
             stepPitch = MathHelper.clamp(dPitch * alpha * 0.75f, -maxStep * 0.75f, maxStep * 0.75f);
             if (Math.abs(dYaw) > 0.01f) {
@@ -129,8 +133,15 @@ public final class KillAura extends Module {
             }
         }
         if (silent) {
-            silentYaw = baseYaw + stepYaw;
-            silentPitch = MathHelper.clamp(basePitch + stepPitch, -89f, 89f);
+            float nextYaw = baseYaw + stepYaw;
+            float nextPitch = MathHelper.clamp(basePitch + stepPitch, -89f, 89f);
+            boolean moved = Math.abs(nextYaw - silentYaw) > 0.001f || Math.abs(nextPitch - silentPitch) > 0.001f;
+            silentYaw = nextYaw;
+            silentPitch = nextPitch;
+            if (moved) {
+                p.networkHandler.sendPacket(new PlayerMoveC2SPacket.LookAndOnGround(silentYaw, silentPitch, p.isOnGround()));
+                sentRotation = true;
+            }
         }
 
         if (now < nextAttackMs || now - targetSince < (long) reaction.value) {
@@ -143,7 +154,7 @@ public final class KillAura extends Module {
             nextAttackMs = now + 80L;
             return;
         }
-        if (silent) {
+        if (silent && !sentRotation) {
             p.networkHandler.sendPacket(new PlayerMoveC2SPacket.LookAndOnGround(silentYaw, silentPitch, p.isOnGround()));
         }
         Criticals.beforeAttack(mc, p);

@@ -18,7 +18,7 @@ public final class AutoArmor extends Module {
     private long nextActionMs;
 
     public AutoArmor() {
-        super("AutoArmor", Category.COMBAT, "Надевает броню из хотбара в пустые слоты", false);
+        super("AutoArmor", Category.PLAYER, "Надевает броню из хотбара в пустые слоты", false);
         aiControllable = false;
     }
 

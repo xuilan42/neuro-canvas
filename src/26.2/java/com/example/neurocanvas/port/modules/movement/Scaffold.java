@@ -26,7 +26,7 @@ public final class Scaffold extends Module {
     private long nextPlaceMs;
 
     public Scaffold() {
-        super("scaffold", "Scaffold", "Places blocks below the player while moving; Tower mode builds up while jumping.", Category.MOVEMENT);
+        super("scaffold", "Scaffold", "Places blocks below the player while moving; Tower mode builds up while jumping.", Category.WORLD);
         delayMs = add(Setting.number("Delay", 80.0, 50.0, 250.0));
         rotate = add(Setting.bool("Rotate", true));
         tower = add(Setting.bool("Tower", false));

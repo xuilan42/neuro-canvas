@@ -22,7 +22,7 @@ public final class FreeCam extends Module {
     private long last;
 
     public FreeCam() {
-        super("FreeCam", Category.WORLD, "Fly the camera around while your character stays in place (WASD, Space up, Shift down)", false);
+        super("FreeCam", Category.VISUALS, "Fly the camera around while your character stays in place (WASD, Space up, Shift down)", false);
         aiControllable = false;
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             enabled = false;

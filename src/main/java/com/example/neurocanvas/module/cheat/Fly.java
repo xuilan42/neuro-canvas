@@ -16,7 +16,7 @@ public final class Fly extends Module {
     private boolean wasEnabled;
 
     public Fly() {
-        super("Fly", Category.MISC, "Полёт на клиенте с управлением обычными клавишами", false);
+        super("Fly", Category.MOVEMENT, "Полёт на клиенте с управлением обычными клавишами", false);
         aiControllable = false;
     }
 

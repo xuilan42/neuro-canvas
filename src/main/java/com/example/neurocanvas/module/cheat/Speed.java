@@ -17,7 +17,7 @@ public final class Speed extends Module {
     private boolean wasEnabled;
 
     public Speed() {
-        super("Скорость", Category.MISC, "Умножает скорость передвижения клиента", false);
+        super("Скорость", Category.MOVEMENT, "Умножает скорость передвижения клиента", false);
         aiControllable = false;
     }
 

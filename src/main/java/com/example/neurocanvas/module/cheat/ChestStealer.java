@@ -17,7 +17,7 @@ public final class ChestStealer extends Module {
     private long nextActionMs;
 
     public ChestStealer() {
-        super("ChestStealer", Category.MISC, "Забирает предметы из открытого сундука шифт-кликом по слотам", false);
+        super("ChestStealer", Category.PLAYER, "Забирает предметы из открытого сундука шифт-кликом по слотам", false);
         aiControllable = false;
     }
 

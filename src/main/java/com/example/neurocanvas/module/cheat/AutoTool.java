@@ -14,7 +14,7 @@ public final class AutoTool extends Module {
     private final Setting minDurability = add(Setting.number("Мин. прочность", 0, 50, 5));
 
     public AutoTool() {
-        super("AutoTool", Category.MISC, "Выбирает самый быстрый инструмент в хотбаре для добываемого блока", false);
+        super("AutoTool", Category.WORLD, "Выбирает самый быстрый инструмент в хотбаре для добываемого блока", false);
         aiControllable = false;
     }
 

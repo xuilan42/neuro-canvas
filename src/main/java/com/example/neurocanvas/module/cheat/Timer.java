@@ -12,7 +12,7 @@ public final class Timer extends Module {
     private final Setting multiplier = add(Setting.number("Множитель", 0.5, 5.0, 1.2));
 
     public Timer() {
-        super("Timer", Category.MISC, "Масштабирует время клиента: тики быстрее или медленнее", false);
+        super("Timer", Category.MOVEMENT, "Масштабирует время клиента: тики быстрее или медленнее", false);
         aiControllable = false;
     }
 

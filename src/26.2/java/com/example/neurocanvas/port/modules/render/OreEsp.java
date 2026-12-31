@@ -35,7 +35,7 @@ public final class OreEsp extends Module {
     private long lastScanTick = Long.MIN_VALUE;
 
     public OreEsp() {
-        super("oreesp", "OreESP", "Highlights nearby ore blocks with boxes and optional tracers.", Category.VISUALS);
+        super("oreesp", "OreESP", "Highlights nearby ore blocks with boxes and optional tracers.", Category.WORLD);
         range = add(Setting.number("Range", 16.0, 8.0, 32.0));
         refresh = add(Setting.number("Refresh", 40.0, 10.0, 120.0));
         diamond = add(Setting.bool("Diamond", true));

@@ -10,7 +10,7 @@ public final class AntiHunger extends Module {
     private static volatile AntiHunger active;
 
     public AntiHunger() {
-        super("antihunger", "AntiHunger", "Hides the sprint input flag from the server to reduce food exhaustion.", Category.COMBAT);
+        super("antihunger", "AntiHunger", "Hides the sprint input flag from the server to reduce food exhaustion.", Category.PLAYER);
     }
 
     @Override

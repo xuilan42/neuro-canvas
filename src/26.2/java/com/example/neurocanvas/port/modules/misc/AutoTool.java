@@ -16,7 +16,7 @@ public final class AutoTool extends Module {
     private final Setting minDurability;
 
     public AutoTool() {
-        super("autotool", "AutoTool", "Selects the fastest hotbar tool for the block currently being mined.", Category.PLAYER);
+        super("autotool", "AutoTool", "Selects the fastest hotbar tool for the block currently being mined.", Category.WORLD);
         minDurability = add(Setting.number("MinDurability", 5.0, 0.0, 50.0));
     }
 
