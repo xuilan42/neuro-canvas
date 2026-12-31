@@ -12,15 +12,15 @@ import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 public final class Blink extends Module {
     private static volatile Blink active;
 
-    private final Setting timeoutSeconds = add(Setting.number("Timeout", 1.0, 15.0, 4.0));
-    private final Setting cancelOnDamage = add(Setting.bool("Cancel on damage", true));
+    private final Setting timeoutSeconds = add(Setting.number("Таймаут", 1.0, 15.0, 4.0));
+    private final Setting cancelOnDamage = add(Setting.bool("Отмена при уроне", true));
 
     private boolean wasEnabled;
     private long enabledAtMs;
     private float lastHealth;
 
     public Blink() {
-        super("Blink", Category.MISC, "Withholds movement packets while enabled and syncs the final position on disable", false);
+        super("Blink", Category.MISC, "Задерживает пакеты движения, синхронизируя позицию при выключении", false);
         aiControllable = false;
     }
 

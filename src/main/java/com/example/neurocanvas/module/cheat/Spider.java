@@ -9,10 +9,10 @@ import net.minecraft.util.math.Vec3d;
 
 /** Climbs walls while pushing forward against a block. */
 public final class Spider extends Module {
-    private final Setting climbSpeed = add(Setting.number("Climb speed", 0.1, 0.5, 0.25));
+    private final Setting climbSpeed = add(Setting.number("Скорость лазания", 0.1, 0.5, 0.25));
 
     public Spider() {
-        super("Spider", Category.MISC, "Climbs walls while pushing forward against a block", false);
+        super("Spider", Category.MISC, "Лазает по стенам при движении вперёд в блок", false);
         aiControllable = false;
     }
 

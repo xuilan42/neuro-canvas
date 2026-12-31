@@ -17,7 +17,7 @@ public final class HudEditor extends Screen {
     private int grabY;
 
     public HudEditor(Screen parent) {
-        super(Component.literal("HUD editor"));
+        super(Component.literal("Редактор HUD"));
         this.parent = parent;
     }
 
@@ -54,7 +54,7 @@ public final class HudEditor extends Screen {
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Theme th = Theme.current();
         g.fill(0, 0, width, height, Ui.alpha(0x000000, 0.55f));
-        Ui.textCentered(g, font, "Drag the elements. They stick to the left, centre or right and the top, middle or bottom. Wheel over an element changes its size. Esc to finish.", width / 2, 14, th.text());
+        Ui.textCentered(g, font, "Перетаскивайте элементы: они прилипают к краям и центру. Колесо мыши над элементом меняет размер. Esc — выход.", width / 2, 14, th.text());
 
         int guide = Ui.alpha(0xFFFFFF, 0.18f);
         g.fill(width / 2, 0, width / 2 + 1, height, guide);
@@ -71,11 +71,11 @@ public final class HudEditor extends Screen {
             Ui.roundRect(g, x - 1, y - 1, ew + 2, eh + 2, 4, 0xFF000000 | (th.panel() & 0xFFFFFF));
             Ui.textCentered(g, font, Ui.fit(font, e.id(), ew), x + ew / 2, y + Math.max(0, (Math.min(eh, 14) - 8) / 2 + 1), th.text());
             if (hover) {
-                Ui.textCentered(g, font, "size x" + String.format(java.util.Locale.ROOT, "%.2f", e.scale()) + "  (wheel)", x + ew / 2, y + eh + 6, th.dim());
+                Ui.textCentered(g, font, "размер x" + String.format(java.util.Locale.ROOT, "%.2f", e.scale()) + "  (wheel)", x + ew / 2, y + eh + 6, th.dim());
             }
             if (e == dragging) {
-                String[] h = {"left", "centre", "right"};
-                String[] v = {"top", "middle", "bottom"};
+                String[] h = {"слева", "по центру", "справа"};
+                String[] v = {"сверху", "посередине", "снизу"};
                 int i = e.anchor().ordinal();
                 Ui.textCentered(g, font, v[i / 3] + " " + h[i % 3], width / 2, 30, th.accent());
             }
@@ -83,7 +83,7 @@ public final class HudEditor extends Screen {
 
         boolean hoverReset = Ui.inside(mouseX, mouseY, resetX(), resetY(), 120, 22);
         Ui.roundRect(g, resetX(), resetY(), 120, 22, 6, hoverReset ? th.hover() : th.panel2());
-        Ui.textCentered(g, font, "Reset positions", resetX() + 60, resetY() + 7, th.text());
+        Ui.textCentered(g, font, "Сбросить позиции", resetX() + 60, resetY() + 7, th.text());
     }
 
     @Override

@@ -10,14 +10,14 @@ import net.minecraft.entity.attribute.EntityAttributes;
 
 /** Scales the client movement speed attribute while enabled. */
 public final class Speed extends Module {
-    private final Setting multiplier = add(Setting.number("Multiplier", 1.0, 3.0, 1.4));
+    private final Setting multiplier = add(Setting.number("Множитель", 1.0, 3.0, 1.4));
 
     private ClientPlayerEntity appliedTo;
     private double originalBase = Double.NaN;
     private boolean wasEnabled;
 
     public Speed() {
-        super("Speed", Category.MISC, "Scales the client movement speed attribute while enabled", false);
+        super("Скорость", Category.MISC, "Умножает скорость передвижения клиента", false);
         aiControllable = false;
     }
 

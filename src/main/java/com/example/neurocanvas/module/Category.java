@@ -1,7 +1,7 @@
 package com.example.neurocanvas.module;
 
 public enum Category {
-    VISUALS("Visuals"), COSMETICS("Cosmetics"), COMBAT("Combat"), WORLD("World"), HUD("HUD"), FRIENDS("Friends"), MISC("Misc"), AI("NeuroConfig"), CONFIG("Configs");
+    VISUALS("Визуалы"), COSMETICS("Косметика"), COMBAT("Бой"), WORLD("Мир"), HUD("HUD"), FRIENDS("Друзья"), MISC("Разное"), AI("NeuroConfig"), CONFIG("Конфиги");
 
     public final String label;
 

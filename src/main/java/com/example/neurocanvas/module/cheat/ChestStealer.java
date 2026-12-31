@@ -11,13 +11,13 @@ import net.minecraft.screen.slot.SlotActionType;
 
 /** Shift-clicks items out of an open chest one slot at a time, then optionally closes it. */
 public final class ChestStealer extends Module {
-    private final Setting delay = add(Setting.number("Delay", 50, 400, 120));
-    private final Setting autoClose = add(Setting.bool("Auto close", true));
+    private final Setting delay = add(Setting.number("Задержка", 50, 400, 120));
+    private final Setting autoClose = add(Setting.bool("Автозакрытие", true));
 
     private long nextActionMs;
 
     public ChestStealer() {
-        super("ChestStealer", Category.MISC, "Shift-clicks items out of an open chest one slot at a time", false);
+        super("ChestStealer", Category.MISC, "Забирает предметы из открытого сундука шифт-кликом по слотам", false);
         aiControllable = false;
     }
 

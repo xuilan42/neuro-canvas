@@ -13,17 +13,17 @@ import net.minecraft.util.math.Vec3d;
 public final class AntiBot extends Module {
     private static volatile AntiBot active;
 
-    private final Setting threshold = add(Setting.number("Threshold", 1, 100, 45));
-    private final Setting checkInvisible = add(Setting.bool("Check invisible", true));
-    private final Setting checkName = add(Setting.bool("Check name", true));
-    private final Setting checkStill = add(Setting.bool("Check still", true));
-    private final Setting stillTicks = add(Setting.number("Still ticks", 5, 200, 40));
+    private final Setting threshold = add(Setting.number("Порог", 1, 100, 45));
+    private final Setting checkInvisible = add(Setting.bool("Проверять невидимых", true));
+    private final Setting checkName = add(Setting.bool("Проверять имя", true));
+    private final Setting checkStill = add(Setting.bool("Проверять неподвижность", true));
+    private final Setting stillTicks = add(Setting.number("Тиков неподвижности", 5, 200, 40));
     private final Map<Integer, Track> tracks = new HashMap<>();
 
     private boolean wasEnabled;
 
     public AntiBot() {
-        super("AntiBot", Category.COMBAT, "Filters suspicious trap entities out of combat targeting", false);
+        super("AntiBot", Category.COMBAT, "Отсеивает подозрительные сущности-ловушки из выбора целей", false);
         aiControllable = false;
     }
 

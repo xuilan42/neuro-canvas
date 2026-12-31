@@ -18,7 +18,7 @@ public final class HudEditor extends Screen {
     private int grabY;
 
     public HudEditor(Screen parent) {
-        super(Text.literal("HUD editor"));
+        super(Text.literal("Редактор HUD"));
         this.parent = parent;
     }
 
@@ -46,7 +46,7 @@ public final class HudEditor extends Screen {
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         Theme th = Interface.theme();
         ctx.fill(0, 0, width, height, Ui.alpha(0x000000, 0.55f));
-        Ui.textCentered(ctx, textRenderer, "Drag the elements. They stick to the left, centre or right and the top, middle or bottom. Wheel over an element changes its size. Esc to finish.", width / 2, 14, th.text());
+        Ui.textCentered(ctx, textRenderer, "Перетаскивайте элементы: они прилипают к краям и центру. Колесо мыши над элементом меняет размер. Esc — выход.", width / 2, 14, th.text());
 
         int guide = Ui.alpha(0xFFFFFF, 0.18f);
         ctx.fill(width / 2, 0, width / 2 + 1, height, guide);
@@ -74,7 +74,7 @@ public final class HudEditor extends Screen {
 
         boolean hoverReset = inside(mouseX, mouseY, resetX(), resetY(), 120, 22);
         Ui.roundRect(ctx, resetX(), resetY(), 120, 22, 6, hoverReset ? th.hover() : th.panel2());
-        Ui.textCentered(ctx, textRenderer, "Reset positions", resetX() + 60, resetY() + 7, th.text());
+        Ui.textCentered(ctx, textRenderer, "Сбросить позиции", resetX() + 60, resetY() + 7, th.text());
     }
 
     @Override

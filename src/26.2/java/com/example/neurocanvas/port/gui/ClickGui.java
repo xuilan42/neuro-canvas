@@ -43,12 +43,13 @@ public final class ClickGui extends Screen {
     private final Screen parent;
     private int W = 720;
     private int H = 420;
-    private final TextField searchBox = new TextField("Search modules...", 40);
+    private final TextField searchBox = new TextField("Поиск модулей...", 40);
     private final Map<Setting, TextField> hexFields = new HashMap<>();
     private TextField activeField;
     private Setting dragging;
     private int dragChannel;
     private Module bindingFor;
+    private boolean swallowChar;
     private long lastNano = System.nanoTime();
     private float open;
     private final Map<String, Float> switchAnim = new HashMap<>();
@@ -119,7 +120,9 @@ public final class ClickGui extends Screen {
         String needle = searchBox.text().toLowerCase(Locale.ROOT);
         List<Module> out = new ArrayList<>();
         for (Module m : all()) {
-            if (m.name().toLowerCase(Locale.ROOT).contains(needle)) {
+            if (m.name().toLowerCase(Locale.ROOT).contains(needle)
+                    || Lang.tr(m.name()).toLowerCase(Locale.ROOT).contains(needle)
+                    || Lang.tr(m.description()).toLowerCase(Locale.ROOT).contains(needle)) {
                 out.add(m);
             }
         }
@@ -127,18 +130,18 @@ public final class ClickGui extends Screen {
     }
 
     private static String keyName(int key) {
-        return key < 0 ? "None" : InputConstants.Type.KEYSYM.getOrCreate(key).getDisplayName().getString();
+        return key < 0 ? "Нет" : InputConstants.Type.KEYSYM.getOrCreate(key).getDisplayName().getString();
     }
 
     private static String subtitle(Category c) {
         return switch (c) {
-            case VISUALS -> "Enhance your visual experience";
-            case HUD -> "Information on your screen";
-            case WORLD -> "Shape the world around you";
-            case COMBAT -> "Win every fight";
-            case MOVEMENT -> "Move faster and further";
-            case PLAYER -> "Tune how your player behaves";
-            case MISC -> "The menu itself and extras";
+            case VISUALS -> "Сделайте картинку красивее";
+            case HUD -> "Информация на экране";
+            case WORLD -> "Мир вокруг вас";
+            case COMBAT -> "Побеждайте в каждом бою";
+            case MOVEMENT -> "Двигайтесь быстрее и дальше";
+            case PLAYER -> "Настройка поведения игрока";
+            case MISC -> "Меню и прочее";
         };
     }
 
@@ -349,18 +352,18 @@ public final class ClickGui extends Screen {
         }
         boolean hover = Ui.inside(mx, my, sideX(), hudBtnY(), sideW(), 24);
         Ui.roundRect(g, sideX(), hudBtnY(), sideW(), 24, 7, hover ? th.hover() : th.panel2());
-        Ui.textCentered(g, font, "HUD editor", sideX() + sideW() / 2, hudBtnY() + 8, th.text());
+        Ui.textCentered(g, font, "Редактор HUD", sideX() + sideW() / 2, hudBtnY() + 8, th.text());
     }
 
     private void renderCards(GuiGraphicsExtractor g, Theme th, int mx, int my) {
         List<Module> mods = visible();
-        String title = searchBox.isEmpty() ? (tab == null ? "NeuroCanvas" : tab.displayName()) : "Search";
-        String sub = searchBox.isEmpty() ? (tab == null ? "" : subtitle(tab)) : mods.size() + " found";
+        String title = searchBox.isEmpty() ? (tab == null ? "NeuroCanvas" : tab.displayName()) : "Поиск";
+        String sub = searchBox.isEmpty() ? (tab == null ? "" : subtitle(tab)) : mods.size() + " найдено";
         Ui.text(g, font, title, cx0(), bodyTop() + 8, th.text());
         Ui.text(g, font, sub, cx0(), bodyTop() + 22, th.dim());
 
         if (mods.isEmpty()) {
-            Ui.textCentered(g, font, all().isEmpty() ? "No modules are available yet." : "Nothing found.",
+            Ui.textCentered(g, font, all().isEmpty() ? "Модулей пока нет." : "Ничего не найдено.",
                     mainX() + mainW() / 2, vy0() + 30, th.dim());
             return;
         }
@@ -396,8 +399,8 @@ public final class ClickGui extends Screen {
         boolean hover = Ui.inside(mx, my, cx0(), it.y, cx1() - cx0(), HEAD_H) && my >= vy0() && my < vy1();
         float on = switchAnim.getOrDefault(m.id(), m.enabled() ? 1f : 0f);
         Ui.roundRect(g, cx0(), it.y, cx1() - cx0(), it.h, 9, hover ? th.hover() : th.panel());
-        Ui.text(g, font, m.name(), cx0() + 12, it.y + 10, th.text());
-        Ui.text(g, font, Ui.fit(font, m.description(), toggleX() - cx0() - 24), cx0() + 12, it.y + 24, th.dim());
+        Ui.text(g, font, Lang.tr(m.name()), cx0() + 12, it.y + 10, th.text());
+        Ui.text(g, font, Ui.fit(font, Lang.tr(m.description()), toggleX() - cx0() - 24), cx0() + 12, it.y + 24, th.dim());
         Ui.roundRect(g, toggleX(), it.y + 13, 32, 18, 9, Ui.mix(th.hover(), th.accent(), on));
         int knob = toggleX() + 2 + Math.round(14 * on);
         Ui.roundRect(g, knob, it.y + 15, 14, 14, 7, 0xFFFFFFFF);
@@ -405,9 +408,9 @@ public final class ClickGui extends Screen {
 
     private void renderKey(GuiGraphicsExtractor g, Theme th, Item it, int mx, int my) {
         Module m = it.m;
-        Ui.text(g, font, "Keybind", rowX(), it.y + 10, th.dim());
+        Ui.text(g, font, "Клавиша", rowX(), it.y + 10, th.dim());
         boolean binding = bindingFor == m;
-        String label = binding ? "Press a key..." : keyName(m.keybind());
+        String label = binding ? "Нажмите клавишу..." : keyName(m.keybind());
         int bw = 110;
         int bx = rowX() + rowW() - bw;
         boolean hover = Ui.inside(mx, my, bx, it.y + 3, bw, KEY_H - 6);
@@ -416,12 +419,12 @@ public final class ClickGui extends Screen {
     }
 
     private void renderMode(GuiGraphicsExtractor g, Theme th, Item it, int mx, int my) {
-        Ui.text(g, font, "Key mode", rowX(), it.y + 10, th.dim());
+        Ui.text(g, font, "Режим клавиши", rowX(), it.y + 10, th.dim());
         int bw = 110;
         int bx = rowX() + rowW() - bw;
         boolean hover = Ui.inside(mx, my, bx, it.y + 3, bw, KEY_H - 6);
         Ui.roundRect(g, bx, it.y + 3, bw, KEY_H - 6, 6, hover ? th.hover() : th.panel2());
-        Ui.textCentered(g, font, it.m.hold() ? "Hold" : "Toggle", bx + bw / 2, it.y + 3 + (KEY_H - 6 - 8) / 2, th.text());
+        Ui.textCentered(g, font, it.m.hold() ? "Удержание" : "Переключение", bx + bw / 2, it.y + 3 + (KEY_H - 6 - 8) / 2, th.text());
     }
 
     private void renderRow(GuiGraphicsExtractor g, Theme th, Item it, int mx, int my) {
@@ -430,14 +433,14 @@ public final class ClickGui extends Screen {
         int w = rowW();
         switch (s.type()) {
             case BOOLEAN -> {
-                Ui.textMid(g, font, s.name(), x, it.y, it.h, th.text());
+                Ui.textMid(g, font, Lang.tr(s.name()), x, it.y, it.h, th.text());
                 boolean on = s.bool();
                 int tx = x + w - 32;
                 Ui.roundRect(g, tx, it.y + 5, 32, 18, 9, on ? th.accent() : th.hover());
                 Ui.roundRect(g, tx + (on ? 16 : 2), it.y + 7, 14, 14, 7, 0xFFFFFFFF);
             }
             case NUMBER -> {
-                Ui.text(g, font, s.name(), x, it.y + 4, th.text());
+                Ui.text(g, font, Lang.tr(s.name()), x, it.y + 4, th.text());
                 String v = numberText(s);
                 Ui.text(g, font, v, x + w - font.width(v), it.y + 4, th.dim());
                 int sy = sliderY(it);
@@ -450,15 +453,15 @@ public final class ClickGui extends Screen {
                 Ui.roundRect(g, x + fill - 5, sy - 2, 10, 10, 5, 0xFFFFFFFF);
             }
             case CHOICE -> {
-                Ui.textMid(g, font, s.name(), x, it.y, it.h, th.text());
+                Ui.textMid(g, font, Lang.tr(s.name()), x, it.y, it.h, th.text());
                 boolean hover = Ui.inside(mx, my, choiceX(), it.y + 3, CHOICE_W, it.h - 6);
                 Ui.roundRect(g, choiceX(), it.y + 3, CHOICE_W, it.h - 6, 6, hover ? th.hover() : th.panel2());
                 Ui.text(g, font, "<", choiceX() + 8, it.y + 10, th.dim());
                 Ui.text(g, font, ">", choiceX() + CHOICE_W - 8 - font.width(">"), it.y + 10, th.dim());
-                Ui.textCentered(g, font, Ui.fit(font, s.choice(), CHOICE_W - 36), choiceX() + CHOICE_W / 2, it.y + 10, th.text());
+                Ui.textCentered(g, font, Ui.fit(font, Lang.tr(s.choice()), CHOICE_W - 36), choiceX() + CHOICE_W / 2, it.y + 10, th.text());
             }
             case COLOR -> {
-                Ui.text(g, font, s.name(), x, it.y + 8, th.text());
+                Ui.text(g, font, Lang.tr(s.name()), x, it.y + 8, th.text());
                 int sx = x + w - 24;
                 Ui.roundRect(g, sx, it.y + 4, 24, 16, 5, 0xFF000000 | s.color());
                 TextField hex = hexField(s);
@@ -672,6 +675,7 @@ public final class ClickGui extends Screen {
                 bindingFor.setKeybind(key);
             }
             bindingFor = null;
+            swallowChar = true;
             return true;
         }
         if (activeField != null) {
@@ -694,6 +698,10 @@ public final class ClickGui extends Screen {
 
     @Override
     public boolean charTyped(CharacterEvent event) {
+        if (swallowChar) {
+            swallowChar = false;
+            return true;
+        }
         if (activeField != null && activeField.charTyped(event)) {
             if (activeField == searchBox) {
                 listScroll = 0;

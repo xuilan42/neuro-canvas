@@ -15,25 +15,25 @@ import net.minecraft.util.math.Box;
 
 /** Highlights nearby ore blocks with world-space boxes, refreshed periodically. */
 public final class OreESP extends Module {
-    private final Setting range = add(Setting.number("Range", 8, 32, 16));
-    private final Setting refresh = add(Setting.number("Refresh", 10, 120, 40));
-    private final Setting diamond = add(Setting.bool("Diamond", true));
-    private final Setting ancientDebris = add(Setting.bool("Ancient debris", true));
-    private final Setting emerald = add(Setting.bool("Emerald", true));
-    private final Setting gold = add(Setting.bool("Gold", true));
-    private final Setting iron = add(Setting.bool("Iron", false));
-    private final Setting redstone = add(Setting.bool("Redstone", false));
-    private final Setting lapis = add(Setting.bool("Lapis", false));
-    private final Setting copper = add(Setting.bool("Copper", false));
-    private final Setting coal = add(Setting.bool("Coal", false));
-    private final Setting color = add(Setting.color("Color", 0.11));
-    private final Setting width = add(Setting.number("Line width", 1, 4, 1.5));
+    private final Setting range = add(Setting.number("Радиус", 8, 32, 16));
+    private final Setting refresh = add(Setting.number("Обновление", 10, 120, 40));
+    private final Setting diamond = add(Setting.bool("Алмаз", true));
+    private final Setting ancientDebris = add(Setting.bool("Древние обломки", true));
+    private final Setting emerald = add(Setting.bool("Изумруд", true));
+    private final Setting gold = add(Setting.bool("Золото", true));
+    private final Setting iron = add(Setting.bool("Железо", false));
+    private final Setting redstone = add(Setting.bool("Редстоун", false));
+    private final Setting lapis = add(Setting.bool("Лазурит", false));
+    private final Setting copper = add(Setting.bool("Медь", false));
+    private final Setting coal = add(Setting.bool("Уголь", false));
+    private final Setting color = add(Setting.color("Цвет", 0.11));
+    private final Setting width = add(Setting.number("Толщина линии", 1, 4, 1.5));
 
     private final List<BlockPos> matches = new ArrayList<>();
     private long lastScanTick = Long.MIN_VALUE;
 
     public OreESP() {
-        super("OreESP", Category.VISUALS, "Highlights nearby ore blocks with boxes", false);
+        super("OreESP", Category.VISUALS, "Подсвечивает руду рядом боксами", false);
         aiControllable = false;
         color.setArgb(0xFFFFC857);
     }

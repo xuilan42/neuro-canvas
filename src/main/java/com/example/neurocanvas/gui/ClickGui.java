@@ -60,14 +60,15 @@ public final class ClickGui extends Screen {
     private int dragX0;
     private int dragW;
     private float open;
-    private final TextBox searchBox = new TextBox("Search modules...", 40, false);
-    private final TextBox nameBox = new TextBox("Preset name", 24, false).allow(c -> Character.isLetterOrDigit(c) || c == ' ' || c == '_' || c == '-', false);
-    private final TextBox friendBox = new TextBox("Add a friend by account name", 17, false).allow(c -> c < 128 && (Character.isLetterOrDigit(c) || c == '_'), false);
-    private final TextBox roomBox = new TextBox("Room name (3-40 letters, digits, _ or -; the same for both)", 40, false)
+    private final TextBox searchBox = new TextBox("Поиск модулей...", 40, false);
+    private final TextBox nameBox = new TextBox("Название пресета", 24, false).allow(c -> Character.isLetterOrDigit(c) || c == ' ' || c == '_' || c == '-', false);
+    private final TextBox friendBox = new TextBox("Добавить друга по имени аккаунта", 17, false).allow(c -> c < 128 && (Character.isLetterOrDigit(c) || c == '_'), false);
+    private final TextBox roomBox = new TextBox("Название комнаты (3-40 букв, цифр, _ или -; одинаковое для обоих)", 40, false)
             .allow(c -> c < 128 && (Character.isLetterOrDigit(c) || c == '_' || c == '-'), true);
-    private final TextBox packBox = new TextBox("Search on Modrinth", 40, false);
+    private final TextBox packBox = new TextBox("Поиск в Modrinth", 40, false);
     private final TextBox[] boxes = {searchBox, nameBox, friendBox, roomBox, packBox};
     private Module bindingFor;
+    private boolean swallowChar;
     private long lastNano = System.nanoTime();
     private long openedAt = System.currentTimeMillis();
     private final Map<Module, Float> switchAnim = new HashMap<>();
@@ -193,20 +194,20 @@ public final class ClickGui extends Screen {
     }
 
     private static String keyName(int key) {
-        return key < 0 ? "None" : InputUtil.fromKeyCode(key, 0).getLocalizedText().getString();
+        return key < 0 ? "Нет" : InputUtil.fromKeyCode(key, 0).getLocalizedText().getString();
     }
 
     private static String subtitle(Category c) {
         return switch (c) {
-            case VISUALS -> "Enhance your visual experience";
-            case COSMETICS -> "Dress up your character";
-            case COMBAT -> "See and understand every fight";
-            case WORLD -> "Shape the world around you";
-            case HUD -> "Information on your screen";
-            case FRIENDS -> "Play together with friends";
-            case MISC -> "The menu itself and extras";
-            case AI -> "Describe a look and let the AI set it up";
-            case CONFIG -> "Save, load and share all your settings";
+            case VISUALS -> "Сделайте картинку красивее";
+            case COSMETICS -> "Нарядить персонажа";
+            case COMBAT -> "Побеждайте в каждом бою";
+            case WORLD -> "Мир вокруг вас";
+            case HUD -> "Информация на экране";
+            case FRIENDS -> "Играть с друзьями";
+            case MISC -> "Меню и прочее";
+            case AI -> "Опишите образ — ИИ настроит его";
+            case CONFIG -> "Сохранить, загрузить и поделиться настройками";
         };
     }
 
@@ -547,7 +548,7 @@ public final class ClickGui extends Screen {
 
         int uy = userY();
         Ui.surface(ctx, x, uy, w, 42, 10, th.panel());
-        String name = client.getSession() == null ? "Player" : client.getSession().getUsername();
+        String name = client.getSession() == null ? "Игрок" : client.getSession().getUsername();
         int fx = x + 10;
         int fy = uy + 9;
         int fs = 24;
@@ -580,9 +581,9 @@ public final class ClickGui extends Screen {
         boolean hover = inside(mx, my, x, y, w, 40);
         Ui.roundRect(ctx, x, y, w, 40, 10, Ui.alpha(th.accent() & 0xFFFFFF, hover ? 0.42f : 0.28f));
         Ui.glow(ctx, x, y, w, 40, 10, th.accent(), 0.25f, 6f);
-        String title = linking ? "Waiting for the browser..." : "Sign in / Register";
+        String title = linking ? "Waiting for the browser..." : "Войти / Регистрация";
         String sub = linking ? "Code " + com.example.neurocanvas.client.AccountClient.linkCode() + "  (click: cancel)"
-                : (com.example.neurocanvas.client.AccountClient.note().isEmpty() ? "Online, friends, sharing" : com.example.neurocanvas.client.AccountClient.note());
+                : (com.example.neurocanvas.client.AccountClient.note().isEmpty() ? "Онлайн, друзья, шаринг" : com.example.neurocanvas.client.AccountClient.note());
         Ui.text(ctx, textRenderer, clip(title, w - 16), x + 8, y + 9, th.text());
         Ui.text(ctx, textRenderer, clip(sub, w - 16), x + 8, y + 23, th.dim());
     }
@@ -595,10 +596,10 @@ public final class ClickGui extends Screen {
             textScaled(ctx, tab.label, x + 28, y, 1.25f, th.text());
             Ui.text(ctx, textRenderer, subtitle(tab), x + 28, y + 17, th.dim());
         } else {
-            textScaled(ctx, "Search results", x, y, 1.25f, th.text());
+            textScaled(ctx, "Результаты поиска", x, y, 1.25f, th.text());
             Ui.text(ctx, textRenderer, "Modules matching \"" + searchBox.text() + "\"", x, y + 17, th.dim());
         }
-        String n = count + (count == 1 ? " module" : " modules");
+        String n = count + (count == 1 ? " модуль" : " модулей");
         Ui.text(ctx, textRenderer, n, mainX() + mainW() - 18 - Ui.width(textRenderer, n), y + 4, th.dim());
     }
 
@@ -718,10 +719,10 @@ public final class ClickGui extends Screen {
         int y = it.y();
         if (it.kind() == I_KEY || it.kind() == I_MODE) {
             boolean key = it.kind() == I_KEY;
-            Ui.text(ctx, textRenderer, key ? "Keybind" : "Bind mode", x0, y + (KEY_H - 8) / 2, th.text());
+            Ui.text(ctx, textRenderer, key ? "Клавиша" : "Режим привязки", x0, y + (KEY_H - 8) / 2, th.text());
             boolean listening = key && bindingFor == it.m();
             Ui.roundRect(ctx, x1 - CCW, y + 4, CCW, KEY_H - 8, 7, listening ? Ui.alpha(th.accent() & 0xFFFFFF, 0.35f) : th.hover());
-            String v = key ? (listening ? "Press a key..." : keyName(it.m().key)) : (it.m().hold ? "Hold" : "Toggle");
+            String v = key ? (listening ? "Нажмите клавишу..." : keyName(it.m().key)) : (it.m().hold ? "Удержание" : "Переключение");
             Ui.textCentered(ctx, textRenderer, v, x1 - CCW / 2, y + (KEY_H - 8) / 2, listening ? th.accent() : th.text());
             return;
         }
@@ -809,7 +810,7 @@ public final class ClickGui extends Screen {
         boolean hb = inside(mx, my, backX(), backY(), 58, 20);
         Ui.roundRect(ctx, backX(), backY(), 58, 20, 8, hb ? th.hover() : th.panel2());
         Ui.triangle(ctx, backX() + 13, backY() + 10, backX() + 18, backY() + 6, backX() + 18, backY() + 14, th.dim());
-        Ui.text(ctx, textRenderer, "Back", backX() + 24, backY() + 6, th.text());
+        Ui.text(ctx, textRenderer, "Назад", backX() + 24, backY() + 6, th.text());
         int tx = backX() + 70;
         Ui.text(ctx, textRenderer, fullView.name, tx, bodyTop() + 10, th.text());
         Ui.text(ctx, textRenderer, clip(fullView.description, pw - 70 - 2 * PAD), tx, bodyTop() + 24, th.dim());
@@ -847,7 +848,7 @@ public final class ClickGui extends Screen {
             y += 28;
         }
         String room = tags.room();
-        rows.add(new FRow(F_HEADER, y, 20, room.isEmpty() ? "Meet in a room (for friends on other addresses)" : "Room: " + room, null, false, false));
+        rows.add(new FRow(F_HEADER, y, 20, room.isEmpty() ? "Комната для друзей (на разных адресах)" : "Room: " + room, null, false, false));
         y += 20;
         rows.add(new FRow(F_ROOM, y, 28, "", null, false, false));
         y += 28;
@@ -862,10 +863,10 @@ public final class ClickGui extends Screen {
         rows.add(new FRow(F_HEADER, y, 20, "Online on this server (" + online.size() + ")", null, false, false));
         y += 20;
         if (!tags.connected()) {
-            rows.add(new FRow(F_NOTE, y, 22, "Turn NameTags on to see who else runs the mod here", null, false, false));
+            rows.add(new FRow(F_NOTE, y, 22, "Включите NameTags, чтобы видеть других с модом", null, false, false));
             y += 22;
         } else if (online.isEmpty()) {
-            rows.add(new FRow(F_NOTE, y, 22, "Nobody else is online here", null, false, false));
+            rows.add(new FRow(F_NOTE, y, 22, "Здесь больше никого нет", null, false, false));
             y += 22;
         }
         for (String n : online) {
@@ -996,7 +997,7 @@ public final class ClickGui extends Screen {
                     if (r.kind() == F_REQUEST) {
                         boolean ah = inside(mx, my, px + pw - 88, r.y() + 2, 56, 18);
                         Ui.roundRect(ctx, px + pw - 88, r.y() + 2, 56, 18, 5, ah ? th.accent2() : th.accent());
-                        Ui.textCentered(ctx, textRenderer, "Accept", px + pw - 60, r.y() + 7, th.bg() | 0xFF000000);
+                        Ui.textCentered(ctx, textRenderer, "Принять", px + pw - 60, r.y() + 7, th.bg() | 0xFF000000);
                     } else {
                         Ui.text(ctx, textRenderer, "waiting", px + pw - 26 - 8 - Ui.width(textRenderer, "waiting"), r.y() + 7, th.dim());
                     }
@@ -1009,7 +1010,7 @@ public final class ClickGui extends Screen {
                     boolean leave = roomBox.isEmpty() && !roomTags.room().isEmpty();
                     boolean rh = inside(mx, my, px + boxW + 8, r.y(), btnW, 24);
                     Ui.roundRect(ctx, px + boxW + 8, r.y(), btnW, 24, 6, rh ? th.accent2() : th.accent());
-                    Ui.textCentered(ctx, textRenderer, leave ? "Leave" : "Join", px + boxW + 8 + btnW / 2, r.y() + 8, th.bg() | 0xFF000000);
+                    Ui.textCentered(ctx, textRenderer, leave ? "Выйти" : "Присоединиться", px + boxW + 8 + btnW / 2, r.y() + 8, th.bg() | 0xFF000000);
                 }
                 case F_INPUT -> {
                     int addW = 60;
@@ -1205,7 +1206,7 @@ public final class ClickGui extends Screen {
                     y += PACK_H + 8;
                 }
                 if (m.packMore() && !m.packLoading()) {
-                    rows.add(new MRow(M_MORE, y, 26, "Load more", null, null, 0));
+                    rows.add(new MRow(M_MORE, y, 26, "Показать ещё", null, null, 0));
                     y += 34;
                 }
             }
@@ -1306,7 +1307,7 @@ public final class ClickGui extends Screen {
         packBox.drawText(ctx, textRenderer, th, px + 2, r.y(), boxW - 4, 30);
         boolean hover = inside(mx, my, px + boxW + 8, r.y(), btnW, 30);
         Ui.roundRect(ctx, px + boxW + 8, r.y(), btnW, 30, 8, hover ? th.accent2() : th.accent());
-        Ui.textCentered(ctx, textRenderer, m.packLoading() ? "..." : "Search", px + boxW + 8 + btnW / 2, r.y() + 11, th.bg() | 0xFF000000);
+        Ui.textCentered(ctx, textRenderer, m.packLoading() ? "..." : "Поиск", px + boxW + 8 + btnW / 2, r.y() + 11, th.bg() | 0xFF000000);
     }
 
     private static final int MARKET_CARD_H = 142;
@@ -1321,7 +1322,7 @@ public final class ClickGui extends Screen {
                 return t.label;
             }
         }
-        return folder.equals("configs") ? "Config" : folder;
+        return folder.equals("configs") ? "Конфиг" : folder;
     }
 
     private int marketButtonW() {
@@ -1352,7 +1353,7 @@ public final class ClickGui extends Screen {
             if (r.kind() == M_MORE) {
                 boolean mh = inside(mx, my, px, r.y(), pw, 26);
                 Ui.roundRect(ctx, px, r.y(), pw, 26, 8, mh ? th.hover() : th.panel2());
-                Ui.textCentered(ctx, textRenderer, "Load more", px + pw / 2, r.y() + 9, th.text());
+                Ui.textCentered(ctx, textRenderer, "Показать ещё", px + pw / 2, r.y() + 9, th.text());
                 continue;
             }
             if (r.kind() == M_SETTING) {
@@ -1401,7 +1402,7 @@ public final class ClickGui extends Screen {
             Ui.text(ctx, textRenderer, textRenderer.trimToWidth(e.author(), cw - bw - 24), cx + 8, by + 16, th.dim());
             boolean busy = m.busy(e);
             boolean have = m.installed(e);
-            String label = busy ? "..." : have ? "Wear" : "Get";
+            String label = busy ? "..." : have ? "Надеть" : "Get";
             int bx = cx + cw - bw - 8;
             boolean bh = inside(mx, my, bx, by + 2, bw, 24);
             Ui.roundRect(ctx, bx, by + 2, bw, 24, 6, busy ? th.hover() : (bh ? th.accent2() : th.accent()));
@@ -1688,25 +1689,25 @@ public final class ClickGui extends Screen {
         int y1 = rowsTop() + 40;
         int y2 = y1 + 32;
         int y3 = y2 + 32;
-        out.add(new Btn("Save", bx, y1, third, 24, this::savePreset, true));
-        out.add(new Btn("Load", bx + third + 8, y1, third, 24, this::loadPreset, false));
-        out.add(new Btn("Delete", bx + 2 * (third + 8), y1, third, 24, this::deletePreset, false));
-        out.add(new Btn("Copy share code", bx, y2, half, 24, this::copyCode, false));
-        out.add(new Btn("Import from clipboard", bx + half + 8, y2, half, 24, this::importCode, false));
-        out.add(new Btn("Edit HUD layout", bx, y3, full, 24, () -> client.setScreen(new HudEditor(this)), false));
+        out.add(new Btn("Сохранить", bx, y1, third, 24, this::savePreset, true));
+        out.add(new Btn("Загрузить", bx + third + 8, y1, third, 24, this::loadPreset, false));
+        out.add(new Btn("Удалить", bx + 2 * (third + 8), y1, third, 24, this::deletePreset, false));
+        out.add(new Btn("Копировать код", bx, y2, half, 24, this::copyCode, false));
+        out.add(new Btn("Импорт из буфера", bx + half + 8, y2, half, 24, this::importCode, false));
+        out.add(new Btn("Редактор HUD", bx, y3, full, 24, () -> client.setScreen(new HudEditor(this)), false));
         int y4 = y3 + 32;
         out.add(new Btn("Upload: get short code", bx, y4, half, 24, this::cloudUpload, true));
         out.add(new Btn("Download: code from clipboard", bx + half + 8, y4, half, 24, this::cloudDownload, false));
         int y5 = y4 + 32;
-        out.add(new Btn("Publish to Market", bx, y5, half, 24, this::publishConfig, true));
-        out.add(new Btn("Unpublish", bx + half + 8, y5, half, 24, this::unpublishConfig, false));
+        out.add(new Btn("Опубликовать в маркете", bx, y5, half, 24, this::publishConfig, true));
+        out.add(new Btn("Снять с публикации", bx + half + 8, y5, half, 24, this::unpublishConfig, false));
         return out;
     }
 
     private void savePreset() {
         String name = ModuleManager.cleanName(nameBox.text().isBlank() ? selectedPreset : nameBox.text());
         if (name.isEmpty()) {
-            status = "Type a name first";
+            status = "Введите имя";
             return;
         }
         try {
@@ -1722,7 +1723,7 @@ public final class ClickGui extends Screen {
 
     private void loadPreset() {
         if (selectedPreset.isEmpty()) {
-            status = "Select a preset on the left";
+            status = "Выберите пресет слева";
             return;
         }
         try {
@@ -1735,7 +1736,7 @@ public final class ClickGui extends Screen {
 
     private void deletePreset() {
         if (selectedPreset.isEmpty()) {
-            status = "Select a preset on the left";
+            status = "Выберите пресет слева";
             return;
         }
         try {
@@ -1765,7 +1766,7 @@ public final class ClickGui extends Screen {
             return;
         }
         if (name.isEmpty()) {
-            status = "Select a preset or type a name first";
+            status = "Сначала выберите пресет или введите название";
             return;
         }
         if (com.example.neurocanvas.client.SharedStore.find("configs", name) != null) {
@@ -1859,7 +1860,7 @@ public final class ClickGui extends Screen {
         int viewY = bodyTop();
         ctx.enableScissor(listX(), viewY, listX() + LIST_W, viewY + bodyH());
         if (presets.isEmpty()) {
-            Ui.text(ctx, textRenderer, "No presets yet", listX() + 4, viewY + 8, th.dim());
+            Ui.text(ctx, textRenderer, "Пресетов пока нет", listX() + 4, viewY + 8, th.dim());
         }
         for (int i = 0; i < presets.size(); i++) {
             String name = presets.get(i);
@@ -1875,10 +1876,10 @@ public final class ClickGui extends Screen {
         ctx.disableScissor();
 
         Ui.surface(ctx, panelX(), bodyTop(), panelW(), bodyH(), 8, th.panel());
-        Ui.text(ctx, textRenderer, "Configs", panelX() + PAD, bodyTop() + 9, th.text());
-        Ui.text(ctx, textRenderer, "Save, load and share all your settings", panelX() + PAD, bodyTop() + 24, th.dim());
+        Ui.text(ctx, textRenderer, "Конфиги", panelX() + PAD, bodyTop() + 9, th.text());
+        Ui.text(ctx, textRenderer, "Сохранить, загрузить и поделиться настройками", panelX() + PAD, bodyTop() + 24, th.dim());
 
-        Ui.textMid(ctx, textRenderer, "Name", panelX() + PAD, nameBoxY() - 2, 26, th.text());
+        Ui.textMid(ctx, textRenderer, "Имя", panelX() + PAD, nameBoxY() - 2, 26, th.text());
         nameBox.draw(ctx, textRenderer, th, nameBoxX(), nameBoxY(), nameBoxW(), 22);
 
         for (Btn b : configButtons()) {
@@ -2207,6 +2208,10 @@ public final class ClickGui extends Screen {
 
     @Override
     public boolean charTyped(char chr, int modifiers) {
+        if (bindingFor != null || swallowChar) {
+            swallowChar = false;
+            return true;
+        }
         if (aiView() && AI.charTyped(chr)) {
             return true;
         }
@@ -2239,6 +2244,7 @@ public final class ClickGui extends Screen {
                 bindingFor.key = keyCode == 259 || keyCode == 261 ? -1 : keyCode;
                 bindingFor = null;
             }
+            swallowChar = true;
             return true;
         }
         if (aiView() && AI.keyPressed(keyCode, modifiers)) {

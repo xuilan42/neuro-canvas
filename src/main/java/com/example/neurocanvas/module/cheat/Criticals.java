@@ -12,10 +12,10 @@ import net.minecraft.util.math.Vec3d;
 public final class Criticals extends Module {
     private static volatile Criticals active;
 
-    private final Setting mode = add(Setting.choice("Mode", 0, "Jump", "Packet"));
+    private final Setting mode = add(Setting.choice("Режим", 0, "Прыжок", "Пакет"));
 
     public Criticals() {
-        super("Criticals", Category.COMBAT, "Forces critical hits with a packet crit or a jump before attacking", false);
+        super("Criticals", Category.COMBAT, "Вынуждает криты пакетом или прыжком перед ударом", false);
         aiControllable = false;
     }
 
@@ -32,7 +32,7 @@ public final class Criticals extends Module {
         if (player.isTouchingWater() || player.isClimbing() || player.hasVehicle() || player.isSprinting()) {
             return;
         }
-        if ("Jump".equals(module.mode.option())) {
+        if ("Прыжок".equals(module.mode.option())) {
             if (player.isOnGround()) {
                 Vec3d v = player.getVelocity();
                 player.setVelocity(v.x, 0.42, v.z);

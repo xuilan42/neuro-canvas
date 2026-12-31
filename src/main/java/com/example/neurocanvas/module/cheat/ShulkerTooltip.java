@@ -18,11 +18,11 @@ import net.minecraft.util.collection.DefaultedList;
 
 /** Shows the contents of a held shulker box in the HUD. */
 public final class ShulkerTooltip extends Module {
-    private final Setting maxLines = add(Setting.number("Max lines", 1, 27, 9));
-    private final Setting showTitle = add(Setting.bool("Show title", true));
+    private final Setting maxLines = add(Setting.number("Макс. строк", 1, 27, 9));
+    private final Setting showTitle = add(Setting.bool("Показывать заголовок", true));
 
     public ShulkerTooltip() {
-        super("ShulkerTooltip", Category.HUD, "Shows the contents of a held shulker box in the HUD", false);
+        super("ShulkerTooltip", Category.HUD, "Показывает содержимое шалкера в руке на HUD", false);
         aiControllable = false;
     }
 

@@ -9,10 +9,10 @@ import net.minecraft.client.MinecraftClient;
 public final class NoSlow extends Module {
     private static volatile NoSlow active;
 
-    private final Setting useItem = add(Setting.bool("Use item", true));
+    private final Setting useItem = add(Setting.bool("Использование предметов", true));
 
     public NoSlow() {
-        super("NoSlow", Category.MISC, "Removes the movement slowdown applied while using items", false);
+        super("NoSlow", Category.MISC, "Убирает замедление при использовании предметов", false);
         aiControllable = false;
     }
 

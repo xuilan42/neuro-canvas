@@ -10,14 +10,14 @@ import net.minecraft.screen.slot.SlotActionType;
 
 /** Keeps a totem of undying in the offhand, swapping from the hotbar or main inventory. */
 public final class AntiTotem extends Module {
-    private final Setting mode = add(Setting.choice("Mode", 0, "OnDamage", "Always"));
-    private final Setting health = add(Setting.number("Health", 1, 20, 8));
-    private final Setting delay = add(Setting.number("Delay", 50, 800, 200));
+    private final Setting mode = add(Setting.choice("Режим", 0, "По урону", "Всегда"));
+    private final Setting health = add(Setting.number("Здоровье", 1, 20, 8));
+    private final Setting delay = add(Setting.number("Задержка", 50, 800, 200));
 
     private long nextActionMs;
 
     public AntiTotem() {
-        super("AntiTotem", Category.COMBAT, "Keeps a totem of undying in the offhand when health drops", false);
+        super("AntiTotem", Category.COMBAT, "Держит тотем в левой руке при низком здоровье", false);
         aiControllable = false;
     }
 
@@ -30,7 +30,7 @@ public final class AntiTotem extends Module {
         if (p.getOffHandStack().getItem() == Items.TOTEM_OF_UNDYING) {
             return;
         }
-        if (!"Always".equals(mode.option()) && p.getHealth() > health.value) {
+        if (!"Всегда".equals(mode.option()) && p.getHealth() > health.value) {
             return;
         }
         long now = System.currentTimeMillis();

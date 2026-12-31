@@ -11,20 +11,20 @@ import net.minecraft.client.MinecraftClient;
 public final class XRay extends Module {
     private static volatile XRay active;
 
-    private final Setting diamond = add(Setting.bool("Diamond", true));
-    private final Setting ancientDebris = add(Setting.bool("Ancient debris", true));
-    private final Setting emerald = add(Setting.bool("Emerald", true));
-    private final Setting gold = add(Setting.bool("Gold", true));
-    private final Setting iron = add(Setting.bool("Iron", false));
-    private final Setting redstone = add(Setting.bool("Redstone", false));
-    private final Setting lapis = add(Setting.bool("Lapis", false));
-    private final Setting copper = add(Setting.bool("Copper", false));
-    private final Setting coal = add(Setting.bool("Coal", false));
+    private final Setting diamond = add(Setting.bool("Алмаз", true));
+    private final Setting ancientDebris = add(Setting.bool("Древние обломки", true));
+    private final Setting emerald = add(Setting.bool("Изумруд", true));
+    private final Setting gold = add(Setting.bool("Золото", true));
+    private final Setting iron = add(Setting.bool("Железо", false));
+    private final Setting redstone = add(Setting.bool("Редстоун", false));
+    private final Setting lapis = add(Setting.bool("Лазурит", false));
+    private final Setting copper = add(Setting.bool("Медь", false));
+    private final Setting coal = add(Setting.bool("Уголь", false));
 
     private boolean wasEnabled;
 
     public XRay() {
-        super("XRay", Category.VISUALS, "Hides all blocks except the selected ores", false);
+        super("XRay", Category.VISUALS, "Скрывает все блоки, кроме выбранных руд", false);
         aiControllable = false;
     }
 

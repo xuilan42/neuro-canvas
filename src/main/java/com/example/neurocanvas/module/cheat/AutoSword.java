@@ -11,13 +11,13 @@ import net.minecraft.registry.Registries;
 
 /** Switches the hotbar to the best melee weapon when an entity is targeted. */
 public final class AutoSword extends Module {
-    private final Setting onlyWhenHovering = add(Setting.bool("Only when hovering", true));
-    private final Setting preferSword = add(Setting.bool("Prefer sword", true));
+    private final Setting onlyWhenHovering = add(Setting.bool("Только при наведении", true));
+    private final Setting preferSword = add(Setting.bool("Предпочитать меч", true));
 
     private long nextSwitchMs;
 
     public AutoSword() {
-        super("AutoSword", Category.COMBAT, "Switches the hotbar to the best melee weapon when an entity is targeted", false);
+        super("AutoSword", Category.COMBAT, "Переключает хотбар на лучшее оружие при наведении на сущность", false);
         aiControllable = false;
     }
 

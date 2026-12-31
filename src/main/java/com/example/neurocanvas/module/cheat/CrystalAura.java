@@ -18,16 +18,16 @@ import net.minecraft.block.Blocks;
 
 /** Places end crystals on obsidian/bedrock around the player and breaks crystals in range. */
 public final class CrystalAura extends Module {
-    private final Setting range = add(Setting.number("Range", 3.0, 6.0, 4.5));
-    private final Setting place = add(Setting.bool("Place", true));
-    private final Setting breakCrystals = add(Setting.bool("Break", true));
-    private final Setting delay = add(Setting.number("Delay", 50, 500, 150));
-    private final Setting onlyPlayers = add(Setting.bool("Only players", true));
+    private final Setting range = add(Setting.number("Радиус", 3.0, 6.0, 4.5));
+    private final Setting place = add(Setting.bool("Ставить", true));
+    private final Setting breakCrystals = add(Setting.bool("Ломать", true));
+    private final Setting delay = add(Setting.number("Задержка", 50, 500, 150));
+    private final Setting onlyPlayers = add(Setting.bool("Только по игрокам", true));
 
     private long nextActionMs;
 
     public CrystalAura() {
-        super("CrystalAura", Category.COMBAT, "Places end crystals on obsidian/bedrock and breaks crystals in range", false);
+        super("CrystalAura", Category.COMBAT, "Ставит кристаллы Края на обсидиан/бедрок и взрывает их в радиусе", false);
         aiControllable = false;
     }
 

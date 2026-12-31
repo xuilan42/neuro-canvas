@@ -9,7 +9,7 @@ import net.minecraft.util.math.Vec3d;
 
 /** Allows one extra jump while airborne on a fresh jump key press. */
 public final class AirJump extends Module {
-    private final Setting power = add(Setting.number("Power", 0.1, 1.0, 0.42));
+    private final Setting power = add(Setting.number("Сила", 0.1, 1.0, 0.42));
 
     private boolean jumpWasDown;
 

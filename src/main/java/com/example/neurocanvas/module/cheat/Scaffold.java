@@ -17,14 +17,14 @@ import net.minecraft.util.math.Vec3d;
 
 /** Places blocks below the player while moving, with optional rotation and tower mode. */
 public final class Scaffold extends Module {
-    private final Setting delay = add(Setting.number("Delay", 50, 250, 80));
-    private final Setting rotate = add(Setting.bool("Rotate", true));
+    private final Setting delay = add(Setting.number("Задержка", 50, 250, 80));
+    private final Setting rotate = add(Setting.bool("Крутить", true));
     private final Setting tower = add(Setting.bool("Tower", false));
 
     private long nextPlaceMs;
 
     public Scaffold() {
-        super("Scaffold", Category.MISC, "Places blocks below the player while moving; Tower mode builds up while jumping", false);
+        super("Scaffold", Category.MISC, "Ставит блоки под игрока на ходу; Tower строит вверх на прыжке", false);
         aiControllable = false;
     }
 

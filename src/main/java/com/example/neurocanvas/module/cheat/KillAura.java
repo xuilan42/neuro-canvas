@@ -14,18 +14,18 @@ import net.minecraft.util.math.Vec3d;
 
 /** Attacks the best target in range with humanised rotation, CPS and optional miss ticks. */
 public final class KillAura extends Module {
-    private final Setting range = add(Setting.number("Range", 3.0, 6.0, 3.5));
-    private final Setting cpsMin = add(Setting.number("CPS min", 2, 20, 8));
-    private final Setting cpsMax = add(Setting.number("CPS max", 2, 20, 11));
-    private final Setting target = add(Setting.choice("Target", 0, "Nearest", "LowestHealth", "Looking"));
-    private final Setting players = add(Setting.bool("Players", true));
-    private final Setting mobs = add(Setting.bool("Mobs", false));
-    private final Setting ignoreInvisible = add(Setting.bool("Ignore invisible", false));
-    private final Setting swing = add(Setting.bool("Swing", true));
-    private final Setting waitCooldown = add(Setting.bool("Wait cooldown", true));
-    private final Setting rotation = add(Setting.choice("Rotation", 0, "Silent", "Visible", "Off"));
-    private final Setting preset = add(Setting.choice("Preset", 0, "Legit", "Balanced", "Blatant"));
-    private final Setting missChance = add(Setting.number("Miss chance", 0, 50, 5));
+    private final Setting range = add(Setting.number("Радиус", 3.0, 6.0, 3.5));
+    private final Setting cpsMin = add(Setting.number("Мин. CPS", 2, 20, 8));
+    private final Setting cpsMax = add(Setting.number("Макс. CPS", 2, 20, 11));
+    private final Setting target = add(Setting.choice("Цель", 0, "Ближайшая", "Меньше HP", "По взгляду"));
+    private final Setting players = add(Setting.bool("Игроки", true));
+    private final Setting mobs = add(Setting.bool("Мобы", false));
+    private final Setting ignoreInvisible = add(Setting.bool("Игнорировать невидимых", false));
+    private final Setting swing = add(Setting.bool("Махать", true));
+    private final Setting waitCooldown = add(Setting.bool("Ждать кулдаун", true));
+    private final Setting rotation = add(Setting.choice("Ротация", 0, "Тихая", "Выкл"));
+    private final Setting preset = add(Setting.choice("Пресет", 0, "Легит", "Баланс", "Наглый"));
+    private final Setting missChance = add(Setting.number("Шанс промаха", 0, 50, 5));
 
     private Entity currentTarget;
     private long targetSince;
@@ -35,7 +35,7 @@ public final class KillAura extends Module {
     private boolean silentInit;
 
     public KillAura() {
-        super("KillAura", Category.COMBAT, "Automatically attacks the best target in range with humanised rotation and CPS", false);
+        super("KillAura", Category.COMBAT, "Автоматически атакует лучшую цель в радиусе с человеческой ротацией и CPS", false);
         aiControllable = false;
     }
 
@@ -72,8 +72,8 @@ public final class KillAura extends Module {
         double smooth;
         int reaction;
         switch (preset.option()) {
-            case "Balanced" -> { maxYaw = 45.0; smooth = 0.55; reaction = 80; }
-            case "Blatant" -> { maxYaw = 180.0; smooth = 0.0; reaction = 0; }
+            case "Баланс" -> { maxYaw = 45.0; smooth = 0.55; reaction = 80; }
+            case "Наглый" -> { maxYaw = 180.0; smooth = 0.0; reaction = 0; }
             default -> { maxYaw = 25.0; smooth = 0.75; reaction = 120; }
         }
         if (NeuroAura.ready()) {
@@ -84,7 +84,7 @@ public final class KillAura extends Module {
         float targetYaw = CheatUtil.yawTo(eye, point);
         float targetPitch = CheatUtil.pitchTo(eye, point);
         String rot = rotation.option();
-        boolean silent = "Silent".equals(rot);
+        boolean silent = "Тихая".equals(rot);
         if (silent && !silentInit) {
             silentYaw = p.getYaw();
             silentPitch = p.getPitch();
@@ -94,7 +94,7 @@ public final class KillAura extends Module {
         float basePitch = silent ? silentPitch : p.getPitch();
         float stepYaw = 0f;
         float stepPitch = 0f;
-        if (now - targetSince >= reaction && !"Off".equals(rot)) {
+        if (now - targetSince >= reaction && !"Выкл".equals(rot)) {
             float dYaw = MathHelper.wrapDegrees(targetYaw - baseYaw);
             float dPitch = targetPitch - basePitch;
             float alpha = (float) (1.0 - smooth);
@@ -112,9 +112,6 @@ public final class KillAura extends Module {
         if (silent) {
             silentYaw = newYaw;
             silentPitch = newPitch;
-        } else if ("Visible".equals(rot)) {
-            p.setYaw(newYaw);
-            p.setPitch(newPitch);
         }
 
         if (now < nextAttackMs || now - targetSince < reaction) {
@@ -127,22 +124,14 @@ public final class KillAura extends Module {
             nextAttackMs = now + 80L;
             return;
         }
-        float savedYaw = p.getYaw();
-        float savedPitch = p.getPitch();
         if (silent) {
             p.networkHandler.sendPacket(new PlayerMoveC2SPacket.LookAndOnGround(silentYaw, silentPitch, p.isOnGround()));
-            p.setYaw(silentYaw);
-            p.setPitch(silentPitch);
         }
         Criticals.beforeAttack(mc, p);
         if (swing.on()) {
             p.swingHand(Hand.MAIN_HAND);
         }
         mc.interactionManager.attackEntity(p, currentTarget);
-        if (silent) {
-            p.setYaw(savedYaw);
-            p.setPitch(savedPitch);
-        }
         nextAttackMs = now + nextIntervalMs();
     }
 

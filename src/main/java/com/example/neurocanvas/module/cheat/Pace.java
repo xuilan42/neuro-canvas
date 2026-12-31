@@ -11,10 +11,10 @@ public final class Pace extends Module {
     private static volatile Pace active;
     private static long nextAllowedMs;
 
-    private final Setting cpsCeiling = add(Setting.number("CPS ceiling", 1, 15, 8));
+    private final Setting cpsCeiling = add(Setting.number("Потолок CPS", 1, 15, 8));
 
     public Pace() {
-        super("Pace", Category.COMBAT, "Caps attacks per second inside a configured click window", false);
+        super("Pace", Category.COMBAT, "Ограничивает атаки в секунду заданным окном кликов", false);
         aiControllable = false;
     }
 

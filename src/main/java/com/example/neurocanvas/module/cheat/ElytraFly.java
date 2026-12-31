@@ -9,12 +9,12 @@ import net.minecraft.util.math.Vec3d;
 
 /** Drives delta movement along the look direction while gliding with an elytra. */
 public final class ElytraFly extends Module {
-    private final Setting mode = add(Setting.choice("Mode", 0, "Glide", "Boost"));
-    private final Setting speed = add(Setting.number("Speed", 0.5, 4.0, 1.5));
-    private final Setting vertical = add(Setting.number("Vertical", 0.0, 2.0, 0.5));
+    private final Setting mode = add(Setting.choice("Режим", 0, "Планирование", "Ускорение"));
+    private final Setting speed = add(Setting.number("Скорость", 0.5, 4.0, 1.5));
+    private final Setting vertical = add(Setting.number("Вертикально", 0.0, 2.0, 0.5));
 
     public ElytraFly() {
-        super("ElytraFly", Category.MISC, "Drives movement along the look direction while gliding with an elytra", false);
+        super("ElytraFly", Category.MISC, "Разгоняет в направлении взгляда при полёте на элитре", false);
         aiControllable = false;
     }
 
@@ -26,7 +26,7 @@ public final class ElytraFly extends Module {
         }
         Vec3d look = Vec3d.fromPolar(p.getPitch(), p.getYaw());
         double vx, vy, vz;
-        if ("Boost".equals(mode.option())) {
+        if ("Ускорение".equals(mode.option())) {
             Vec3d cur = p.getVelocity();
             vx = cur.x + look.x * 0.05 * speed.value;
             vy = cur.y + look.y * 0.05 * speed.value;

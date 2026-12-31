@@ -19,14 +19,14 @@ import net.minecraft.util.math.Vec3d;
 
 /** Places, charges and detonates respawn anchors near the player. */
 public final class AnchorAura extends Module {
-    private final Setting range = add(Setting.number("Range", 3.0, 6.0, 4.5));
-    private final Setting delay = add(Setting.number("Delay", 100, 800, 250));
-    private final Setting onlyPlayers = add(Setting.bool("Only players", true));
+    private final Setting range = add(Setting.number("Радиус", 3.0, 6.0, 4.5));
+    private final Setting delay = add(Setting.number("Задержка", 100, 800, 250));
+    private final Setting onlyPlayers = add(Setting.bool("Только по игрокам", true));
 
     private long nextActionMs;
 
     public AnchorAura() {
-        super("AnchorAura", Category.COMBAT, "Places, charges and detonates respawn anchors near the player", false);
+        super("AnchorAura", Category.COMBAT, "Ставит, заряжает и взрывает якоря возрождения рядом", false);
         aiControllable = false;
     }
 

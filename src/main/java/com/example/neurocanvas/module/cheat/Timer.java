@@ -9,10 +9,10 @@ import net.minecraft.client.MinecraftClient;
 public final class Timer extends Module {
     private static volatile Timer active;
 
-    private final Setting multiplier = add(Setting.number("Multiplier", 0.5, 5.0, 1.2));
+    private final Setting multiplier = add(Setting.number("Множитель", 0.5, 5.0, 1.2));
 
     public Timer() {
-        super("Timer", Category.MISC, "Scales client game time so ticks run faster or slower", false);
+        super("Timer", Category.MISC, "Масштабирует время клиента: тики быстрее или медленнее", false);
         aiControllable = false;
     }
 

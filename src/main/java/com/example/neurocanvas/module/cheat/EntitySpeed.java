@@ -10,12 +10,12 @@ import net.minecraft.util.math.Vec3d;
 
 /** Speeds up the vehicle the player is driving, with optional vertical boat-fly control. */
 public final class EntitySpeed extends Module {
-    private final Setting multiplier = add(Setting.number("Multiplier", 1.0, 3.0, 1.5));
-    private final Setting verticalSpeed = add(Setting.number("Vertical speed", 0.0, 1.0, 0.3));
-    private final Setting jumpControl = add(Setting.bool("Jump control", false));
+    private final Setting multiplier = add(Setting.number("Множитель", 1.0, 3.0, 1.5));
+    private final Setting verticalSpeed = add(Setting.number("Вертикальная скорость", 0.0, 1.0, 0.3));
+    private final Setting jumpControl = add(Setting.bool("Управление прыжком", false));
 
     public EntitySpeed() {
-        super("EntitySpeed", Category.MISC, "Speeds up the vehicle you drive; Jump control adds BoatFly vertical movement", false);
+        super("EntitySpeed", Category.MISC, "Ускоряет транспорт; JumpControl добавляет вертикальный полёт", false);
         aiControllable = false;
     }
 

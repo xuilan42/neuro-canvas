@@ -11,11 +11,11 @@ import net.minecraft.util.Hand;
 
 /** Attacks the entity under the crosshair while the attack key is held. */
 public final class AutoClicker extends Module {
-    private final Setting cpsMin = add(Setting.number("CPS min", 2, 20, 8));
-    private final Setting cpsMax = add(Setting.number("CPS max", 2, 20, 12));
-    private final Setting players = add(Setting.bool("Players", true));
-    private final Setting mobs = add(Setting.bool("Mobs", true));
-    private final Setting ignoreInvisible = add(Setting.bool("Ignore invisible", false));
+    private final Setting cpsMin = add(Setting.number("Мин. CPS", 2, 20, 8));
+    private final Setting cpsMax = add(Setting.number("Макс. CPS", 2, 20, 12));
+    private final Setting players = add(Setting.bool("Игроки", true));
+    private final Setting mobs = add(Setting.bool("Мобы", true));
+    private final Setting ignoreInvisible = add(Setting.bool("Игнорировать невидимых", false));
 
     private long nextClickMs;
 

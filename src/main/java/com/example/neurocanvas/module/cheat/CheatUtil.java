@@ -75,16 +75,16 @@ public final class CheatUtil {
                 continue;
             }
             Vec3d point = aimPoint(entity);
-            double angle = "Looking".equals(mode)
+            double angle = "По взгляду".equals(mode)
                     ? Math.abs(net.minecraft.util.math.MathHelper.wrapDegrees(
                             yawTo(eye, point) - player.getYaw()))
                     : 0.0;
-            if ("Looking".equals(mode) && maxAngle > 0.0 && angle > maxAngle) {
+            if ("По взгляду".equals(mode) && maxAngle > 0.0 && angle > maxAngle) {
                 continue;
             }
             double score = switch (mode) {
-                case "LowestHealth" -> ((LivingEntity) entity).getHealth();
-                case "Looking" -> angle;
+                case "Меньше HP" -> ((LivingEntity) entity).getHealth();
+                case "По взгляду" -> angle;
                 default -> distance;
             };
             if (score < bestScore) {

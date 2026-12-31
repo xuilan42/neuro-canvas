@@ -11,13 +11,13 @@ import net.minecraft.util.math.Vec3d;
 
 /** Emits small random rotations, swings or movement nudges so the player never looks idle. */
 public final class AntiAFK extends Module {
-    private final Setting interval = add(Setting.number("Interval", 500, 10000, 1500));
-    private final Setting mode = add(Setting.choice("Mode", 0, "Rotate", "Swing", "Walk"));
+    private final Setting interval = add(Setting.number("Интервал", 500, 10000, 1500));
+    private final Setting mode = add(Setting.choice("Режим", 0, "Крутить", "Махать", "Ходить"));
 
     private long nextActionMs;
 
     public AntiAFK() {
-        super("AntiAFK", Category.MISC, "Emits small random rotations, swings or movement nudges so you never look idle", false);
+        super("AntiAFK", Category.MISC, "Периодически крутит камеру, машет рукой или двигается, чтобы не выглядеть AFK", false);
         aiControllable = false;
     }
 
@@ -33,8 +33,8 @@ public final class AntiAFK extends Module {
         }
         ThreadLocalRandom random = ThreadLocalRandom.current();
         switch (mode.option()) {
-            case "Swing" -> p.swingHand(Hand.MAIN_HAND);
-            case "Walk" -> {
+            case "Махать" -> p.swingHand(Hand.MAIN_HAND);
+            case "Ходить" -> {
                 double yaw = Math.toRadians(p.getYaw() + random.nextDouble(-15.0, 15.0));
                 double speed = 0.08 + random.nextDouble() * 0.06;
                 Vec3d v = p.getVelocity();

@@ -10,15 +10,15 @@ import net.minecraft.util.Hand;
 
 /** Automatically eats food or drinks healing potions when health or hunger drops. */
 public final class AutoEat extends Module {
-    private final Setting health = add(Setting.number("Health", 1, 20, 8));
-    private final Setting hunger = add(Setting.number("Hunger", 1, 20, 16));
-    private final Setting potions = add(Setting.bool("Potions", true));
-    private final Setting delay = add(Setting.number("Delay", 100, 1500, 300));
+    private final Setting health = add(Setting.number("Здоровье", 1, 20, 8));
+    private final Setting hunger = add(Setting.number("Голод", 1, 20, 16));
+    private final Setting potions = add(Setting.bool("Зелья", true));
+    private final Setting delay = add(Setting.number("Задержка", 100, 1500, 300));
 
     private long nextUseMs;
 
     public AutoEat() {
-        super("AutoEat", Category.MISC, "Automatically eats food or drinks healing potions when health or hunger drops", false);
+        super("AutoEat", Category.MISC, "Автоматически ест еду и пьёт зелья при низком здоровье или голоде", false);
         aiControllable = false;
     }
 

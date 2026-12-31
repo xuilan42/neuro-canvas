@@ -9,10 +9,10 @@ import net.minecraft.client.MinecraftClient;
 public final class Reach extends Module {
     private static volatile Reach active;
 
-    private final Setting range = add(Setting.number("Range", 3.0, 6.0, 3.5));
+    private final Setting range = add(Setting.number("Радиус", 3.0, 6.0, 3.5));
 
     public Reach() {
-        super("Reach", Category.COMBAT, "Extends entity reach up to the configured distance", false);
+        super("Reach", Category.COMBAT, "Увеличивает дальность взаимодействия до заданной", false);
         aiControllable = false;
     }
 

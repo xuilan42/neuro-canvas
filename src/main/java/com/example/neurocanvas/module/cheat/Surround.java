@@ -18,13 +18,13 @@ import net.minecraft.util.math.Vec3d;
 
 /** Places blocks around the player's feet (and head with SelfTrap) one per interval. */
 public final class Surround extends Module {
-    private final Setting delay = add(Setting.number("Delay", 50, 300, 80));
-    private final Setting selfTrap = add(Setting.bool("Self trap", false));
+    private final Setting delay = add(Setting.number("Задержка", 50, 300, 80));
+    private final Setting selfTrap = add(Setting.bool("SelfTrap", false));
 
     private long nextActionMs;
 
     public Surround() {
-        super("Surround", Category.COMBAT, "Places obsidian around the player's feet and optionally the head", false);
+        super("Surround", Category.COMBAT, "Обкладывает ноги (и голову) игрока обсидианом", false);
         aiControllable = false;
     }
 

@@ -12,13 +12,13 @@ import net.minecraft.screen.slot.SlotActionType;
 
 /** Moves armor pieces from the hotbar into empty armor slots. */
 public final class AutoArmor extends Module {
-    private final Setting onlyEmpty = add(Setting.bool("Only empty", true));
-    private final Setting delay = add(Setting.number("Delay", 50, 500, 150));
+    private final Setting onlyEmpty = add(Setting.bool("Только пустые", true));
+    private final Setting delay = add(Setting.number("Задержка", 50, 500, 150));
 
     private long nextActionMs;
 
     public AutoArmor() {
-        super("AutoArmor", Category.COMBAT, "Moves armor pieces from the hotbar into empty armor slots", false);
+        super("AutoArmor", Category.COMBAT, "Надевает броню из хотбара в пустые слоты", false);
         aiControllable = false;
     }
 

@@ -12,10 +12,10 @@ import net.minecraft.util.math.MathHelper;
 public final class NeuroAura extends Module {
     private static volatile NeuroAura active;
 
-    private final Setting samples = add(Setting.number("Samples", 10, 200, 40));
-    private final Setting variation = add(Setting.number("Variation", 0, 1, 0.3));
-    private final Setting confidence = add(Setting.number("Confidence", 0, 100, 60));
-    private final Setting stressAdapt = add(Setting.bool("Stress adapt", true));
+    private final Setting samples = add(Setting.number("Сэмплы", 10, 200, 40));
+    private final Setting variation = add(Setting.number("Разброс", 0, 1, 0.3));
+    private final Setting confidence = add(Setting.number("Уверенность", 0, 100, 60));
+    private final Setting stressAdapt = add(Setting.bool("Адаптация к стрессу", true));
 
     private int attackSamples;
     private double intervalSum;
@@ -28,7 +28,7 @@ public final class NeuroAura extends Module {
     private boolean wasEnabled;
 
     public NeuroAura() {
-        super("NeuroAura", Category.COMBAT, "Learns your own attack rhythm and camera turn speed for KillAura", false);
+        super("NeuroAura", Category.COMBAT, "Изучает твой ритм атак и скорость поворота камеры для KillAura", false);
         aiControllable = false;
     }
 

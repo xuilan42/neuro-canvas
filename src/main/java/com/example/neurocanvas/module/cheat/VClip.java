@@ -10,12 +10,12 @@ import net.minecraft.util.math.Vec3d;
 
 /** Performs a one-shot clip along the look direction when enabled. */
 public final class VClip extends Module {
-    private final Setting distance = add(Setting.number("Distance", 1.0, 5.0, 2.0));
+    private final Setting distance = add(Setting.number("Дистанция", 1.0, 5.0, 2.0));
 
     private boolean wasEnabled;
 
     public VClip() {
-        super("VClip", Category.MISC, "One-shot clip along the look direction when enabled", false);
+        super("VClip", Category.MISC, "Одноразовый рывок по взгляду при включении", false);
         aiControllable = false;
     }
 

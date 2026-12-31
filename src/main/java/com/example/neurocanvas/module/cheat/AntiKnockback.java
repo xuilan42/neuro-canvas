@@ -10,13 +10,13 @@ import net.minecraft.client.MinecraftClient;
 public final class AntiKnockback extends Module {
     private static volatile AntiKnockback active;
 
-    private final Setting mode = add(Setting.choice("Mode", 0, "Reduce", "Cancel", "Reverse"));
-    private final Setting horizontal = add(Setting.number("Horizontal", 0, 100, 70));
-    private final Setting vertical = add(Setting.number("Vertical", 0, 100, 100));
-    private final Setting probability = add(Setting.number("Probability", 0, 100, 80));
+    private final Setting mode = add(Setting.choice("Режим", 0, "Уменьшать", "Отменять", "Разворачивать"));
+    private final Setting horizontal = add(Setting.number("Горизонтально", 0, 100, 70));
+    private final Setting vertical = add(Setting.number("Вертикально", 0, 100, 100));
+    private final Setting probability = add(Setting.number("Вероятность", 0, 100, 80));
 
     public AntiKnockback() {
-        super("AntiKnockback", Category.COMBAT, "Cancels or reverses incoming knockback for the local player", false);
+        super("AntiKnockback", Category.COMBAT, "Отменяет или разворачивает входящее отбрасывание игрока", false);
         aiControllable = false;
     }
 
@@ -37,8 +37,8 @@ public final class AntiKnockback extends Module {
         double h;
         double v;
         switch (module.mode.option()) {
-            case "Cancel" -> { h = 0.0; v = 0.0; }
-            case "Reverse" -> { h = -1.0; v = -1.0; }
+            case "Отменять" -> { h = 0.0; v = 0.0; }
+            case "Разворачивать" -> { h = -1.0; v = -1.0; }
             default -> { h = 1.0 - module.horizontal.value / 100.0; v = 1.0 - module.vertical.value / 100.0; }
         }
         return new double[] {x * h, y * v, z * h};

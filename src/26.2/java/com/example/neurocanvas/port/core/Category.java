@@ -2,13 +2,13 @@ package com.example.neurocanvas.port.core;
 
 /** Groups modules for menus and configuration views. */
 public enum Category {
-    VISUALS("Visuals"),
+    VISUALS("Визуалы"),
     HUD("HUD"),
-    WORLD("World"),
-    COMBAT("Combat"),
-    MOVEMENT("Movement"),
-    PLAYER("Player"),
-    MISC("Misc");
+    WORLD("Мир"),
+    COMBAT("Бой"),
+    MOVEMENT("Движение"),
+    PLAYER("Игрок"),
+    MISC("Разное");
 
     private final String displayName;
 

@@ -47,7 +47,7 @@ public final class KillAura extends Module {
         ignoreInvisible = add(Setting.bool("IgnoreInvisible", false));
         swing = add(Setting.bool("Swing", true));
         waitCooldown = add(Setting.bool("WaitCooldown", true));
-        rotationMode = add(Setting.choice("Rotation", "Silent", "Silent", "Visible", "Off"));
+        rotationMode = add(Setting.choice("Rotation", "Silent", "Silent", "Off"));
         rotationPreset = add(Setting.choice("RotationPreset", "Legit", "Legit", "Balanced", "Blatant"));
         missChance = add(Setting.number("MissChance", 5.0, 0.0, 50.0));
     }
@@ -116,9 +116,6 @@ public final class KillAura extends Module {
         if (silent) {
             silentYaw = step.yaw();
             silentPitch = step.pitch();
-        } else if (step.changed() && settings.mode() == RotationController.Mode.VISIBLE) {
-            player.setYRot(step.yaw());
-            player.setXRot(step.pitch());
         }
 
         if (now < nextAttackMs) {
@@ -135,23 +132,15 @@ public final class KillAura extends Module {
             return;
         }
 
-        float savedYaw = player.getYRot();
-        float savedPitch = player.getXRot();
         if (silent) {
             player.connection.send(new ServerboundMovePlayerPacket.Rot(
                     silentYaw, silentPitch, player.onGround(), player.horizontalCollision));
-            player.setYRot(silentYaw);
-            player.setXRot(silentPitch);
         }
         // Criticals runs from the MultiPlayerGameMode mixin for both manual and automated attacks.
         if (swing.bool()) {
             player.swing(InteractionHand.MAIN_HAND);
         }
         minecraft.gameMode.attack(player, currentTarget);
-        if (silent) {
-            player.setYRot(savedYaw);
-            player.setXRot(savedPitch);
-        }
         nextAttackMs = now + nextIntervalMs();
     }
 
@@ -168,11 +157,9 @@ public final class KillAura extends Module {
             default -> RotationController.Preset.LEGIT;
         };
         RotationController.Settings base = RotationController.Settings.preset(preset);
-        RotationController.Mode mode = switch (rotationMode.choice()) {
-            case "Visible" -> RotationController.Mode.VISIBLE;
-            case "Off" -> RotationController.Mode.OFF;
-            default -> RotationController.Mode.SILENT;
-        };
+        RotationController.Mode mode = "Off".equals(rotationMode.choice())
+                ? RotationController.Mode.OFF
+                : RotationController.Mode.SILENT;
         double yawSpeed = base.maxYawSpeed();
         if (NeuroAura.ready()) {
             yawSpeed = Math.min(yawSpeed, NeuroAura.turnSpeedCap());

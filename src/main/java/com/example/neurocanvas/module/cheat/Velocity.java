@@ -10,12 +10,12 @@ import net.minecraft.client.MinecraftClient;
 public final class Velocity extends Module {
     private static volatile Velocity active;
 
-    private final Setting horizontal = add(Setting.number("Horizontal", 0, 100, 50));
-    private final Setting vertical = add(Setting.number("Vertical", 0, 100, 0));
-    private final Setting probability = add(Setting.number("Probability", 0, 100, 80));
+    private final Setting horizontal = add(Setting.number("Горизонтально", 0, 100, 50));
+    private final Setting vertical = add(Setting.number("Вертикально", 0, 100, 0));
+    private final Setting probability = add(Setting.number("Вероятность", 0, 100, 80));
 
     public Velocity() {
-        super("Velocity", Category.COMBAT, "Reduces incoming knockback for the local player", false);
+        super("Velocity", Category.COMBAT, "Уменьшает входящее отбрасывание игрока", false);
         aiControllable = false;
     }
 

@@ -8,15 +8,15 @@ import net.minecraft.client.network.ClientPlayerEntity;
 
 /** Client-side glide flight: cancels gravity and drives velocity from movement input. */
 public final class Fly extends Module {
-    private final Setting speed = add(Setting.number("Speed", 0.2, 3.0, 0.5));
-    private final Setting vertical = add(Setting.number("Vertical speed", 0.05, 1.0, 0.4));
+    private final Setting speed = add(Setting.number("Скорость", 0.2, 3.0, 0.5));
+    private final Setting vertical = add(Setting.number("Вертикальная скорость", 0.05, 1.0, 0.4));
 
     private ClientPlayerEntity appliedTo;
     private boolean previousNoGravity;
     private boolean wasEnabled;
 
     public Fly() {
-        super("Fly", Category.MISC, "Client-side glide flight controlled by the normal movement keys", false);
+        super("Fly", Category.MISC, "Полёт на клиенте с управлением обычными клавишами", false);
         aiControllable = false;
     }
 

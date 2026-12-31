@@ -9,10 +9,10 @@ import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 
 /** Sends on-ground packets while falling so the server keeps resetting fall distance. */
 public final class NoFall extends Module {
-    private final Setting minFall = add(Setting.number("Min fall distance", 0.5, 10.0, 1.5));
+    private final Setting minFall = add(Setting.number("Мин. высота падения", 0.5, 10.0, 1.5));
 
     public NoFall() {
-        super("NoFall", Category.MISC, "Sends ground-flagged packets while falling to negate fall damage", false);
+        super("NoFall", Category.MISC, "Шлёт пакеты с onGround=true в падении, снимая урон", false);
         aiControllable = false;
     }
 

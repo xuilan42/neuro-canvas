@@ -12,20 +12,20 @@ import net.minecraft.util.math.Vec3d;
 
 /** Smoothly pulls the camera towards the closest target inside a cone. */
 public final class AimAssist extends Module {
-    private final Setting range = add(Setting.number("Range", 3.0, 6.0, 4.0));
-    private final Setting fov = add(Setting.number("FOV", 10, 180, 70));
-    private final Setting speed = add(Setting.number("Speed", 5, 90, 25));
-    private final Setting smoothness = add(Setting.number("Smoothness", 0, 95, 60));
-    private final Setting jitter = add(Setting.number("Jitter", 0, 1, 0.05));
-    private final Setting players = add(Setting.bool("Players", true));
-    private final Setting mobs = add(Setting.bool("Mobs", false));
-    private final Setting ignoreInvisible = add(Setting.bool("Ignore invisible", false));
-    private final Setting activation = add(Setting.choice("Activation", 0, "OnAttack", "Always"));
+    private final Setting range = add(Setting.number("Радиус", 3.0, 6.0, 4.0));
+    private final Setting fov = add(Setting.number("Угол обзора", 10, 180, 70));
+    private final Setting speed = add(Setting.number("Скорость", 5, 90, 25));
+    private final Setting smoothness = add(Setting.number("Плавность", 0, 95, 60));
+    private final Setting jitter = add(Setting.number("Дрожание", 0, 1, 0.05));
+    private final Setting players = add(Setting.bool("Игроки", true));
+    private final Setting mobs = add(Setting.bool("Мобы", false));
+    private final Setting ignoreInvisible = add(Setting.bool("Игнорировать невидимых", false));
+    private final Setting activation = add(Setting.choice("Активация", 0, "При атаке", "Всегда"));
 
     private long acquiredAtMs;
 
     public AimAssist() {
-        super("AimAssist", Category.COMBAT, "Smoothly pulls the camera towards the closest target inside a cone", false);
+        super("AimAssist", Category.COMBAT, "Плавно доводит прицел к ближайшей цели в конусе", false);
         aiControllable = false;
     }
 
@@ -35,11 +35,11 @@ public final class AimAssist extends Module {
         if (p == null || mc.world == null || p.isSpectator() || !p.isAlive() || mc.currentScreen != null) {
             return;
         }
-        if ("OnAttack".equals(activation.option()) && !mc.options.attackKey.isPressed()) {
+        if ("При атаке".equals(activation.option()) && !mc.options.attackKey.isPressed()) {
             return;
         }
         double maxRange = Math.max(range.value, Reach.reachRange());
-        Entity target = CheatUtil.findBest(mc, p, maxRange, players.on(), mobs.on(), ignoreInvisible.on(), "Looking", fov.value);
+        Entity target = CheatUtil.findBest(mc, p, maxRange, players.on(), mobs.on(), ignoreInvisible.on(), "По взгляду", fov.value);
         if (target == null) {
             return;
         }

@@ -19,15 +19,15 @@ import net.minecraft.network.packet.Packet;
 public final class PacketLogger extends Module {
     private static volatile PacketLogger active;
 
-    private final Setting outgoing = add(Setting.bool("Outgoing", true));
-    private final Setting incoming = add(Setting.bool("Incoming", true));
-    private final Setting toFile = add(Setting.bool("To file", false));
-    private final Setting maxEntries = add(Setting.number("Max entries", 50, 5000, 500));
+    private final Setting outgoing = add(Setting.bool("Исходящие", true));
+    private final Setting incoming = add(Setting.bool("Входящие", true));
+    private final Setting toFile = add(Setting.bool("В файл", false));
+    private final Setting maxEntries = add(Setting.number("Макс. записей", 50, 5000, 500));
 
     private final Deque<String> entries = new ArrayDeque<>();
 
     public PacketLogger() {
-        super("PacketLogger", Category.MISC, "Dev tool logging sent and received packet class names", false);
+        super("PacketLogger", Category.MISC, "Dev-инструмент: логирует классы отправленных и полученных пакетов", false);
         aiControllable = false;
     }
 
