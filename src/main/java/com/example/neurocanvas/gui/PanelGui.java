@@ -191,11 +191,13 @@ public final class PanelGui extends Screen {
             int py = pos[1];
             int color = categoryColor(category);
             int ph = panelHeight(category);
+            boolean panelHover = inside(mouseX, mouseY, px, py, W, ph);
+            int border = panelHover ? (0x99000000 | (color & 0xFFFFFF)) : BORDER;
             ctx.fill(px, py, px + W, py + ph, BG);
-            ctx.fill(px, py, px + W, py + 1, BORDER);
-            ctx.fill(px, py + ph - 1, px + W, py + ph, BORDER);
-            ctx.fill(px, py, px + 1, py + ph, BORDER);
-            ctx.fill(px + W - 1, py, px + W, py + ph, BORDER);
+            ctx.fill(px, py, px + W, py + 1, border);
+            ctx.fill(px, py + ph - 1, px + W, py + ph, border);
+            ctx.fill(px, py, px + 1, py + ph, border);
+            ctx.fill(px + W - 1, py, px + W, py + ph, border);
             ctx.fill(px + 1, py + 1, px + W - 1, py + HEAD, draggingPanel == category ? 0xFF252A35 : HEADER);
             ctx.fill(px + 1, py + 1, px + 3, py + HEAD, color);
             Ui.text(ctx, textRenderer, category.label, px + 7, py + 4, color);
@@ -273,8 +275,20 @@ public final class PanelGui extends Screen {
         }
     }
 
+    private int topBarWidth() {
+        int total = 48;
+        for (String tab : TOP_TABS) {
+            total += Ui.width(textRenderer, tab) + 14 + 2;
+        }
+        return total;
+    }
+
+    private int topBarStart() {
+        return Math.max(8, (width - topBarWidth()) / 2);
+    }
+
     private void renderTopBar(DrawContext ctx, int mouseX, int mouseY, int acc) {
-        int x = 8;
+        int x = topBarStart();
         for (int i = 0; i < TOP_TABS.length; i++) {
             String tab = TOP_TABS[i];
             int w = Ui.width(textRenderer, tab) + 14;
@@ -286,11 +300,11 @@ public final class PanelGui extends Screen {
             Ui.textCentered(ctx, textRenderer, tab, x + w / 2, 6, active ? acc : (hover ? TEXT : DIM));
             x += w + 2;
         }
-        renderTopButton(ctx, mouseX, mouseY, width - 54, 4, 48, "Окно");
+        renderTopButton(ctx, mouseX, mouseY, x, 4, 48, "Окно");
     }
 
-    private boolean clickTopTab(double mx, double my) {
-        int x = 8;
+    private boolean clickTopBar(double mx, double my) {
+        int x = topBarStart();
         for (int i = 0; i < TOP_TABS.length; i++) {
             String tab = TOP_TABS[i];
             int w = Ui.width(textRenderer, tab) + 14;
@@ -315,6 +329,10 @@ public final class PanelGui extends Screen {
             }
             x += w + 2;
         }
+        if (inside(mx, my, x, 4, 48, 14)) {
+            client.setScreen(new ClickGui(parent));
+            return true;
+        }
         return false;
     }
 
@@ -334,11 +352,7 @@ public final class PanelGui extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        if (inside(mx, my, width - 54, 4, 48, 14)) {
-            client.setScreen(new ClickGui(parent));
-            return true;
-        }
-        if (my < 20 && clickTopTab(mx, my)) {
+        if (my < 20 && clickTopBar(mx, my)) {
             return true;
         }
         for (Category category : categories()) {

@@ -158,7 +158,7 @@ public final class PanelGui extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Font f = font;
-        renderTopButton(g, mouseX, mouseY, width - 54, 4, 48, "Окно");
+        renderTopBar(g, mouseX, mouseY, f);
 
         for (Category category : categories()) {
             int[] pos = POSITIONS.get(category);
@@ -169,11 +169,13 @@ public final class PanelGui extends Screen {
             int py = pos[1];
             int color = categoryColor(category);
             int ph = panelHeight(category);
+            boolean panelHover = Ui.inside(mouseX, mouseY, px, py, W, ph);
+            int border = panelHover ? (0x99000000 | (color & 0xFFFFFF)) : BORDER;
             g.fill(px, py, px + W, py + ph, BG);
-            g.fill(px, py, px + W, py + 1, BORDER);
-            g.fill(px, py + ph - 1, px + W, py + ph, BORDER);
-            g.fill(px, py, px + 1, py + ph, BORDER);
-            g.fill(px + W - 1, py, px + W, py + ph, BORDER);
+            g.fill(px, py, px + W, py + 1, border);
+            g.fill(px, py + ph - 1, px + W, py + ph, border);
+            g.fill(px, py, px + 1, py + ph, border);
+            g.fill(px + W - 1, py, px + W, py + ph, border);
             g.fill(px + 1, py + 1, px + W - 1, py + HEAD, draggingPanel == category ? 0xFF252A35 : HEADER);
             g.fill(px + 1, py + 1, px + 3, py + HEAD, color);
             Ui.text(g, f, category.displayName(), px + 7, py + 4, color);
@@ -252,6 +254,20 @@ public final class PanelGui extends Screen {
         }
     }
 
+    private int topBarStart() {
+        int total = font.width("Модули") + 14 + 2 + 48;
+        return Math.max(8, (width - total) / 2);
+    }
+
+    private void renderTopBar(GuiGraphicsExtractor g, int mouseX, int mouseY, Font f) {
+        int x = topBarStart();
+        int tabW = f.width("Модули") + 14;
+        boolean hover = Ui.inside(mouseX, mouseY, x, 3, tabW, 14);
+        g.fill(x, 3, x + tabW, 17, 0x33000000 | 0xFF4DD2FF & 0xFFFFFF);
+        Ui.textCentered(g, f, "Модули", x + tabW / 2, 6, 0xFF4DD2FF);
+        renderTopButton(g, mouseX, mouseY, x + tabW + 2, 4, 48, "Окно");
+    }
+
     private void renderTopButton(GuiGraphicsExtractor g, int mouseX, int mouseY, int x, int y, int w, String label) {
         boolean hover = Ui.inside(mouseX, mouseY, x, y, w, 14);
         g.fill(x, y, x + w, y + 14, hover ? 0xCC252A35 : 0xCC151820);
@@ -267,7 +283,8 @@ public final class PanelGui extends Screen {
         double mx = event.x();
         double my = event.y();
         int button = event.button();
-        if (Ui.inside(mx, my, width - 54, 4, 48, 14)) {
+        int tabW = font.width("Модули") + 14;
+        if (Ui.inside(mx, my, topBarStart() + tabW + 2, 4, 48, 14)) {
             minecraft.setScreenAndShow(new ClickGui(parent));
             return true;
         }

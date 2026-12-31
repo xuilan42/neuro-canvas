@@ -68,3 +68,19 @@ jar {
         into "licenses"
     }
 }
+
+tasks.register('deployToPrism') {
+    dependsOn 'jar'
+    doLast {
+        def dir = new File('/home/dbnz/.local/share/PrismLauncher/instances/26.2/minecraft/mods')
+        if (dir.isDirectory()) {
+            def built = tasks.named('jar').get().archiveFile.get().asFile
+            copy {
+                from built
+                into dir
+                rename { "neuro-canvas-26.2-${project.version}.jar" }
+            }
+        }
+    }
+}
+tasks.named('build') { finalizedBy 'deployToPrism' }
