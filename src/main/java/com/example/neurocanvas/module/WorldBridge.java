@@ -42,7 +42,6 @@ public final class WorldBridge extends Module {
     public WorldBridge() {
         super("WorldBridge", Category.FRIENDS, "Opens your single-player world to friends through the project's server (address xxxx.neuro-connect.x-vare.com, up to 20 players, 5 hours)", false);
         aiControllable = false;
-        risky = true;
         hook();
     }
 

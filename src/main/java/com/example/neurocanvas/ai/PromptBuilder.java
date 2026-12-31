@@ -34,7 +34,7 @@ public final class PromptBuilder {
                 .append("To revert, set settings back or tell the player to press Undo under your message.\n\n")
                 .append("Modules you may change (\"on\"/\"off\" is the current state):\n");
         for (Module m : modules.all()) {
-            if (!m.aiControllable || m.hiddenByServer()) {
+            if (!m.aiControllable) {
                 continue;
             }
             sb.append("\n").append(m.name).append(m.enabled ? " [on]" : " [off]").append(" - ").append(m.description).append('\n');

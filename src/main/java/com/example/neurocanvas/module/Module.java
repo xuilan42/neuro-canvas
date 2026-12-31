@@ -20,8 +20,6 @@ public abstract class Module {
     public boolean customKey;
     /** True for modules that are just settings (no on/off switch, no key): they are always on. */
     public boolean alwaysOn;
-    /** True for modules that can count as an advantage on strict servers (see-through boxes, free camera, zoom...): Safe mode switches them off. */
-    public boolean risky;
     public boolean keyDown;
     public final List<Setting> settings = new ArrayList<>();
 
@@ -66,11 +64,6 @@ public abstract class Module {
         if (hudSize != null) {
             hudSize.value = Math.max(hudSize.min, Math.min(hudSize.max, Math.round((hudSize.value + delta) * 20) / 20.0));
         }
-    }
-
-    /** True when a server's API blocks this module: it is not shown in the menu or offered to the AI at all. */
-    public final boolean hiddenByServer() {
-        return com.example.neurocanvas.client.HolyApi.hidden(this);
     }
 
     /** True for a setting that is not shown (and not offered to the AI) right now. */

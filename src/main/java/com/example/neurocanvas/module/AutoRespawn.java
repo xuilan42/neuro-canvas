@@ -10,7 +10,6 @@ public final class AutoRespawn extends Module {
 
     public AutoRespawn() {
         super("AutoRespawn", Category.MISC, "Respawn automatically after dying", false);
-        risky = true;
         aiControllable = false;
     }
 

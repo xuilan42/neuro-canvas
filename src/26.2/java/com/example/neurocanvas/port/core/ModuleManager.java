@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.io.Reader;
@@ -28,6 +29,7 @@ public final class ModuleManager {
     private final Path configFile;
     private final Map<String, Module> modules = new LinkedHashMap<>();
     private final HudLayout hudLayout = new HudLayout();
+    private final EventBus eventBus = new EventBus();
 
     public ModuleManager(Path gameDir) {
         this.configFile = Objects.requireNonNull(gameDir, "gameDir").resolve("neurocanvas").resolve(FILE_NAME);
@@ -41,11 +43,16 @@ public final class ModuleManager {
         return hudLayout;
     }
 
+    public EventBus eventBus() {
+        return eventBus;
+    }
+
     public void register(Module module) {
         Objects.requireNonNull(module, "module");
         if (modules.putIfAbsent(module.id(), module) != null) {
             throw new IllegalArgumentException("Duplicate module id: " + module.id());
         }
+        module.attachBus(eventBus);
     }
 
     public Module get(String id) {
@@ -66,7 +73,7 @@ public final class ModuleManager {
                 throw new IOException("Module config root must be an object");
             }
             apply(root.getAsJsonObject());
-        } catch (IllegalStateException | IllegalArgumentException exception) {
+        } catch (IllegalStateException | IllegalArgumentException | JsonParseException exception) {
             throw new IOException("Invalid module config", exception);
         }
     }
@@ -124,10 +131,6 @@ public final class ModuleManager {
     }
 
     private static void applyModule(Module module, JsonObject state) {
-        JsonElement enabled = state.get("enabled");
-        if (enabled != null && enabled.isJsonPrimitive() && enabled.getAsJsonPrimitive().isBoolean()) {
-            module.setEnabled(enabled.getAsBoolean());
-        }
         JsonElement keybind = state.get("keybind");
         if (keybind != null && keybind.isJsonPrimitive() && keybind.getAsJsonPrimitive().isNumber()) {
             int key = keybind.getAsInt();
@@ -136,15 +139,19 @@ public final class ModuleManager {
             }
         }
         JsonElement savedSettings = state.get("settings");
-        if (savedSettings == null || !savedSettings.isJsonObject()) {
-            return;
-        }
-        JsonObject settings = savedSettings.getAsJsonObject();
-        for (Setting setting : module.settings()) {
-            JsonElement value = settings.get(setting.name());
-            if (value != null && !value.isJsonNull()) {
-                setting.applyPersistedValue(readValue(value));
+        if (savedSettings != null && savedSettings.isJsonObject()) {
+            JsonObject settings = savedSettings.getAsJsonObject();
+            for (Setting setting : module.settings()) {
+                JsonElement value = settings.get(setting.name());
+                if (value != null && !value.isJsonNull()) {
+                    setting.applyPersistedValue(readValue(value));
+                }
             }
+        }
+        // Enable last so onEnable() sees the persisted keybind and setting values.
+        JsonElement enabled = state.get("enabled");
+        if (enabled != null && enabled.isJsonPrimitive() && enabled.getAsJsonPrimitive().isBoolean()) {
+            module.setEnabled(enabled.getAsBoolean());
         }
     }
 

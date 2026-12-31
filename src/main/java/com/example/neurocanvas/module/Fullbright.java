@@ -6,7 +6,6 @@ public final class Fullbright extends Module {
 
     public Fullbright() {
         super("Fullbright", Category.VISUALS, "See clearly in the dark", false);
-        risky = true;
     }
 
     public double gamma() {

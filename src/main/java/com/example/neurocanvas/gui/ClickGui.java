@@ -172,7 +172,7 @@ public final class ClickGui extends Screen {
     private List<Module> modulesIn(Category c) {
         List<Module> out = new ArrayList<>();
         for (Module m : NeuroCanvasClient.modules().all()) {
-            if (m.category == c && !m.hiddenByServer()) {
+            if (m.category == c) {
                 out.add(m);
             }
         }
@@ -185,7 +185,7 @@ public final class ClickGui extends Screen {
         }
         List<Module> out = new ArrayList<>();
         for (Module m : NeuroCanvasClient.modules().all()) {
-            if (!m.hiddenByServer() && m.name.toLowerCase().contains(searchBox.text().toLowerCase())) {
+            if (m.name.toLowerCase().contains(searchBox.text().toLowerCase())) {
                 out.add(m);
             }
         }
@@ -677,12 +677,8 @@ public final class ClickGui extends Screen {
         Ui.textCentered(ctx, textRenderer, m.name.substring(0, 1).toUpperCase(), bx + 14, by + 10, on ? th.accent() : th.dim());
 
         int right = x + w - 12;
-        boolean blocked = com.example.neurocanvas.module.SafeMode.blocks(m);
         int controlsW = 0;
-        if (blocked) {
-            controlsW = Ui.width(textRenderer, "safe mode");
-            Ui.text(ctx, textRenderer, "safe mode", right - controlsW, y + (HEAD_H - 8) / 2, th.dim());
-        } else if (!m.alwaysOn) {
+        if (!m.alwaysOn) {
             controlsW = 32;
             drawSwitch(ctx, th, right - 32, y + (HEAD_H - 16) / 2, switchAnim.getOrDefault(m, on ? 1f : 0f));
         }
@@ -2039,12 +2035,7 @@ public final class ClickGui extends Screen {
     }
 
     private void headClicked(Module m, double mx, int button) {
-        boolean blocked = com.example.neurocanvas.module.SafeMode.blocks(m);
         boolean onSwitch = mx >= toggleX() - 6;
-        if (blocked && (onSwitch || button == 1)) {
-            Interface.click(0.6f);
-            return;
-        }
         if (!m.alwaysOn && (onSwitch || button == 1)) {
             m.enabled = !m.enabled;
             Interface.click(m.enabled ? 1.3f : 0.8f);

@@ -3,7 +3,7 @@
   "id": "neurocanvas",
   "version": "${version}",
   "name": "Neuro Canvas",
-  "description": "Client-side visual mod for Minecraft 26.2.",
+  "description": "Cheat client for Minecraft 26.2.",
   "authors": ["xuilan42"],
   "license": "GPL-3.0-only",
   "environment": "client",

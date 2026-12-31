@@ -12,7 +12,6 @@ public final class Zoom extends Module {
 
     public Zoom() {
         super("Zoom", Category.VISUALS, "Zoom in while the key is held (default C)", false);
-        risky = true;
         key = 67;
         hold = true;
     }

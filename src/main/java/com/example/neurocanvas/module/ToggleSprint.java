@@ -10,7 +10,6 @@ public final class ToggleSprint extends Module {
 
     public ToggleSprint() {
         super("ToggleSprint", Category.MISC, "Sprint automatically while moving forward", false);
-        risky = true;
         aiControllable = false;
     }
 

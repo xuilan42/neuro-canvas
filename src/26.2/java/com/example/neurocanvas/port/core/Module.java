@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /** Base unit of a feature toggle and its settings. */
 public abstract class Module {
@@ -12,6 +13,8 @@ public abstract class Module {
     private final String description;
     private final Category category;
     private final List<Setting> settings = new ArrayList<>();
+    private final List<EventBus.Subscription> subscriptions = new ArrayList<>();
+    private EventBus eventBus;
     private boolean enabled;
     private int keybind = -1;
 
@@ -46,12 +49,43 @@ public abstract class Module {
         if (this.enabled == enabled) {
             return;
         }
-        this.enabled = enabled;
         if (enabled) {
-            onEnable();
+            this.enabled = true;
+            try {
+                onEnable();
+            } catch (RuntimeException exception) {
+                this.enabled = false;
+                cancelSubscriptions();
+                throw exception;
+            }
         } else {
+            this.enabled = false;
+            cancelSubscriptions();
             onDisable();
         }
+    }
+
+    /** Injected by {@link ModuleManager#register(Module)} so modules can listen for events. */
+    public final void attachBus(EventBus eventBus) {
+        this.eventBus = Objects.requireNonNull(eventBus, "eventBus");
+    }
+
+    /** Registers an event listener that is cancelled automatically when the module is disabled. */
+    protected final <T> void listen(Class<T> eventType, Consumer<T> listener) {
+        if (eventBus == null) {
+            throw new IllegalStateException("Module " + id + " is not registered with a ModuleManager");
+        }
+        if (!enabled) {
+            throw new IllegalStateException("Module " + id + " subscribed while disabled");
+        }
+        subscriptions.add(eventBus.subscribe(eventType, listener));
+    }
+
+    private void cancelSubscriptions() {
+        for (EventBus.Subscription subscription : subscriptions) {
+            subscription.cancel();
+        }
+        subscriptions.clear();
     }
 
     public final void toggle() {

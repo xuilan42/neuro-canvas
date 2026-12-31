@@ -3,5 +3,22 @@
   "minVersion": "0.8",
   "package": "com.example.neurocanvas.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": []
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "BlockMixin",
+    "CameraMixin",
+    "ClientCommonPacketListenerImplMixin",
+    "ClientInputMixin",
+    "ClientPacketListenerMixin",
+    "ConnectionMixin",
+    "DeltaTrackerTimerMixin",
+    "EntityMixin",
+    "KeyboardInputMixin",
+    "LightmapRenderStateExtractorMixin",
+    "LocalPlayerMixin",
+    "MultiPlayerGameModeMixin",
+    "PlayerReachMixin"
+  ]
 }
