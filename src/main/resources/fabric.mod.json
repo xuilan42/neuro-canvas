@@ -3,7 +3,7 @@
   "id": "neurocanvas",
   "version": "${version}",
   "name": "Neuro Canvas",
-  "description": "Client-side visual mod: a menu of effects (target ring, particles, fog, sky, crosshair, HUD and more) and an AI chat that configures them for you.",
+  "description": "Cheat client for Minecraft 1.20.1.",
   "authors": [
     "xuilan42"
   ],

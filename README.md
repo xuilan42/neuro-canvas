@@ -1,18 +1,29 @@
 # Neuro Canvas
 
-A client-side **Fabric 1.20.1** visual mod: a clean in-game menu with 60+ modules (target ring, hit particles,
-fog, sky, crosshair, HUD panels and more), presets, and an **AI chat** that sets them up for you.
-Everything runs on the client: it works in singleplayer and on servers, and needs no server-side part.
+A client-side **cheat client** for Minecraft: a native **Fabric 26.2** port with 48 modules (KillAura, AimAssist,
+Criticals, Velocity, Reach, Fly, Speed, Scaffold, XRay, FreeCam, ESP, AntiBot, NeuroAura and more) and a legacy
+**Fabric 1.20.1** build of the mod (visuals, HUD and AI chat). Everything runs on the client: it works in
+singleplayer and on servers, and needs no server-side part.
 
 > Русская версия: [README.ru.md](README.ru.md)
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 1.20.1 and [Fabric API](https://modrinth.com/mod/fabric-api).
-2. Put `neuro-canvas-<version>.jar` into your `mods` folder.
-3. Start the game and press **Right Shift** (rebindable in Controls) to open the menu.
+Builds exist for two Minecraft versions:
 
-Java 17 or newer is required.
+- **26.2** — repo root build, jar `build/libs/neuro-canvas-1.56.0.jar` (Java 25, Fabric Loader 0.19.5, Fabric API 0.161.0+26.2).
+  Modules and keybinds live in `neurocanvas/modules-26.2.json` (`keybind`, default `-1`).
+- **1.20.1** — legacy build from `legacy-1.20.1/`, jar `legacy-1.20.1/build/libs/neuro-canvas-1.56.0.jar`
+  (Java 17, Fabric Loader 0.16.14, Fabric API 0.92.12+1.20.1). Press **Right Shift** in game to open the menu.
+
+Put the jar for your Minecraft version into the `mods` folder with Fabric Loader and Fabric API installed.
+
+### 26.2 cheat modules
+
+- **Combat:** KillAura (humanised rotation, CPS + jitter, reaction delay, miss chance, silent/visible rotation), AimAssist, AutoClicker, Criticals, Velocity, AntiKnockback, AntiHunger, Reach, AntiBot, AutoSword, AutoArmor, AntiTotem, Pace, NeuroAura, CrystalAura, AnchorAura, Surround.
+- **Movement:** Fly, Speed, AutoSprint, Step, NoSlow, Timer, Scaffold/Tower, ElytraFly, AirJump, NoFall, Spider, EntitySpeed/BoatFly, VClip, Blink.
+- **Visuals/HUD:** ESP, Tracers, Glow, OreESP, ItemESP, XRay, FreeCam, FullBright, NameTags, HUD Info, ArrayList, ShulkerTooltip.
+- **Misc:** AutoTool, ChestStealer, AntiAFK, AutoEat/AutoPot, PacketLogger.
 
 ## The menu
 
@@ -258,10 +269,12 @@ All files are created inside the game directory in `neurocanvas/`:
 ## Build
 
 ```
-./gradlew build
+./gradlew build                        # Minecraft 26.2 (Java 25+)
+cd legacy-1.20.1 && ./gradlew build    # Minecraft 1.20.1 (Loom needs JDK 21, bytecode target 17)
 ```
 
-The jar appears in `build/libs/`. Requires JDK 17.
+- 26.2 jar: `build/libs/neuro-canvas-1.56.0.jar`
+- 1.20.1 jar: `legacy-1.20.1/build/libs/neuro-canvas-1.56.0.jar`
 
 ## Compatibility
 

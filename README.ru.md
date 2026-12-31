@@ -1,18 +1,29 @@
 # Neuro Canvas
 
-Клиентский визуальный мод для **Fabric 1.20.1**: аккуратное меню в игре с 40+ модулями (кольцо на цели, частицы при ударе, туман, небо,
-прицел, панели HUD и другое), пресеты и **ИИ-чат**, который настраивает всё за вас. Мод работает только на клиенте: подходит для
-одиночной игры и серверов, серверная часть не нужна.
+Клиентский **чит-клиент** для Minecraft: нативный порт под **Fabric 26.2** с 48 модулями (KillAura, AimAssist,
+Criticals, Velocity, Reach, Fly, Speed, Scaffold, XRay, FreeCam, ESP, AntiBot, NeuroAura и другие) и легаси-сборка
+под **Fabric 1.20.1** (визуал, HUD и ИИ-чат). Всё работает на клиенте: подходит для одиночной игры и серверов,
+серверная часть не нужна.
 
 > English version: [README.md](README.md)
 
 ## Установка
 
-1. Установите [Fabric Loader](https://fabricmc.net/use/) для Minecraft 1.20.1 и [Fabric API](https://modrinth.com/mod/fabric-api).
-2. Положите `neuro-canvas-<версия>.jar` в папку `mods`.
-3. Запустите игру и нажмите **Right Shift** (меняется в настройках управления), откроется меню.
+Сборки есть под две версии Minecraft:
 
-Нужна Java 17 или новее.
+- **26.2** — сборка из корня репозитория, jar `build/libs/neuro-canvas-1.56.0.jar` (Java 25, Fabric Loader 0.19.5, Fabric API 0.161.0+26.2).
+  Модули и клавиши лежат в `neurocanvas/modules-26.2.json` (`keybind`, по умолчанию `-1`).
+- **1.20.1** — легаси-сборка из `legacy-1.20.1/`, jar `legacy-1.20.1/build/libs/neuro-canvas-1.56.0.jar`
+  (Java 17, Fabric Loader 0.16.14, Fabric API 0.92.12+1.20.1). В игре меню открывается на **Right Shift**.
+
+Положите jar для нужной версии Minecraft в `mods` вместе с Fabric Loader и Fabric API.
+
+### Чит-модули 26.2
+
+- **Combat:** KillAura (человеческая ротация, CPS + jitter, reaction delay, miss chance, silent/visible), AimAssist, AutoClicker, Criticals, Velocity, AntiKnockback, AntiHunger, Reach, AntiBot, AutoSword, AutoArmor, AntiTotem, Pace, NeuroAura, CrystalAura, AnchorAura, Surround.
+- **Movement:** Fly, Speed, AutoSprint, Step, NoSlow, Timer, Scaffold/Tower, ElytraFly, AirJump, NoFall, Spider, EntitySpeed/BoatFly, VClip, Blink.
+- **Visuals/HUD:** ESP, Tracers, Glow, OreESP, ItemESP, XRay, FreeCam, FullBright, NameTags, HUD Info, ArrayList, ShulkerTooltip.
+- **Misc:** AutoTool, ChestStealer, AntiAFK, AutoEat/AutoPot, PacketLogger.
 
 ## Меню
 
@@ -254,10 +265,12 @@
 ## Сборка
 
 ```
-./gradlew build
+./gradlew build                        # Minecraft 26.2 (Java 25+)
+cd legacy-1.20.1 && ./gradlew build    # Minecraft 1.20.1 (Loom требует JDK 21, байткод под 17)
 ```
 
-Jar появится в `build/libs/`. Нужен JDK 17.
+- jar для 26.2: `build/libs/neuro-canvas-1.56.0.jar`
+- jar для 1.20.1: `legacy-1.20.1/build/libs/neuro-canvas-1.56.0.jar`
 
 ## Совместимость
 
