@@ -1,7 +1,6 @@
 package com.example.neurocanvas.port;
 
 import com.example.neurocanvas.port.core.EventBus;
-import com.example.neurocanvas.port.core.KeybindManager;
 import com.example.neurocanvas.port.core.ModuleManager;
 import com.example.neurocanvas.port.core.event.ClientTickEvent;
 import com.example.neurocanvas.port.core.event.RenderHudEvent;
@@ -82,20 +81,20 @@ public final class NeuroCanvas26Client implements ClientModInitializer {
 
     private static ModuleManager modules;
     private static EventBus events;
-    private static KeybindManager keybinds;
 
     @Override
     public void onInitializeClient() {
         Minecraft minecraft = Minecraft.getInstance();
         modules = new ModuleManager(minecraft.gameDirectory.toPath());
         events = modules.eventBus();
-        keybinds = new KeybindManager();
         registerModules(modules);
         try {
             modules.load();
         } catch (IOException exception) {
             LOGGER.error("Failed to load module config {}", modules.configFile(), exception);
         }
+        com.example.neurocanvas.port.gui.GuiHost.install(modules);
+        com.example.neurocanvas.port.gui.GuiKeys.register();
 
         ClientTickEvents.START_CLIENT_TICK.register(NeuroCanvas26Client::tick);
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> saveConfig());
@@ -167,9 +166,6 @@ public final class NeuroCanvas26Client implements ClientModInitializer {
     }
 
     private static void tick(Minecraft client) {
-        if (keybinds.poll(client, modules.modules())) {
-            saveConfig();
-        }
         events.post(new ClientTickEvent(client));
     }
 

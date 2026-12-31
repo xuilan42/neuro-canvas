@@ -17,6 +17,7 @@ public abstract class Module {
     private EventBus eventBus;
     private boolean enabled;
     private int keybind = -1;
+    private boolean hold;
 
     protected Module(String id, String name, String description, Category category) {
         this.id = requireText(id, "id");
@@ -102,6 +103,15 @@ public abstract class Module {
             throw new IllegalArgumentException("Keybind must be -1 or a non-negative key code");
         }
         this.keybind = keybind;
+    }
+
+    /** True when the keybind enables the module only while the key is held; false toggles on each press. */
+    public final boolean hold() {
+        return hold;
+    }
+
+    public final void setHold(boolean hold) {
+        this.hold = hold;
     }
 
     public final List<Setting> settings() {
