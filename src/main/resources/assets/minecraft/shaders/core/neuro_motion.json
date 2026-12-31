@@ -1,0 +1,9 @@
+{
+  "vertex": "neuro_motion",
+  "fragment": "neuro_motion",
+  "attributes": [ "Position" ],
+  "samplers": [ { "name": "Sampler0" } ],
+  "uniforms": [
+    { "name": "Alpha", "type": "float", "count": 1, "values": [ 1.0 ] }
+  ]
+}

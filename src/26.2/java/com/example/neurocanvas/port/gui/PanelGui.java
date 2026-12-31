@@ -53,6 +53,8 @@ public final class PanelGui extends Screen {
     private int dragX0;
     private int dragW;
     private boolean swallowChar;
+    private float open;
+    private long lastNano = System.nanoTime();
 
     public PanelGui(Screen parent) {
         super(Component.literal("NeuroCanvas"));
@@ -158,7 +160,16 @@ public final class PanelGui extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         Font f = font;
+        long now = System.nanoTime();
+        float dt = Math.min(0.1f, (now - lastNano) / 1e9f);
+        lastNano = now;
+        open = Math.min(1f, open + dt * 7f);
+        float ease = 1f - (1f - open) * (1f - open) * (1f - open);
+        int slide = Math.round((1f - ease) * 22f);
         g.fill(0, 0, width, height, 0x4010141A);
+        g.pose().pushMatrix();
+        g.pose().translate((float) slide, 0f);
+        mouseX -= slide;
         renderTopBar(g, mouseX, mouseY, f);
 
         for (Category category : categories()) {
@@ -254,6 +265,7 @@ public final class PanelGui extends Screen {
                 y += 2;
             }
         }
+        g.pose().popMatrix();
     }
 
     private int topBarStart() {

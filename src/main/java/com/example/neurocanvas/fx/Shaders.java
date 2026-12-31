@@ -24,6 +24,7 @@ public final class Shaders {
 
     static {
         KNOWN.put("neuro_blur", VertexFormats.POSITION);
+        KNOWN.put("neuro_motion", VertexFormats.POSITION);
         KNOWN.put("neuro_ui", VertexFormats.POSITION);
         KNOWN.put("neuro_bg", VertexFormats.POSITION);
         KNOWN.put("neuro_glow", VertexFormats.POSITION_TEXTURE_COLOR);

@@ -16,6 +16,17 @@ public abstract class MinecraftClientMixin {
     }
 
     /** ESP "Outline" mode: ask the game to give the chosen entities its glow outline. */
+    @Inject(method = "render(FJZ)V", at = @At("TAIL"), require = 0)
+    private void neurocanvas$motionBlur(float tickDelta, long limitTime, boolean renderWorld, CallbackInfo ci) {
+        if (NeuroCanvasClient.modules() == null) {
+            return;
+        }
+        float strength = com.example.neurocanvas.module.Interface.motionBlur();
+        if (strength > 0.005f) {
+            com.example.neurocanvas.gui.GuiFx.motionBlur(MinecraftClient.getInstance(), strength);
+        }
+    }
+
     @Inject(method = "hasOutline", at = @At("HEAD"), cancellable = true, require = 0)
     private void neurocanvas$espOutline(net.minecraft.entity.Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if (NeuroCanvasClient.modules() != null

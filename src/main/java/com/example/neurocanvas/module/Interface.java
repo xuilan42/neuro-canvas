@@ -56,6 +56,7 @@ public final class Interface extends Module {
     private final Setting guiTitle = add(Setting.bool("GUI title screen", true));
     private final Setting guiHud = add(Setting.bool("GUI hotbar and HUD", true));
     private final Setting guiBlur = add(Setting.number("GUI blur", 0, 2, 0.9));
+    private final Setting motionBlur = add(Setting.number("Моушен блюр", 0, 0.85, 0.5));
     private final Setting glassThrough = add(Setting.bool("Effects through glass", true));
     private final Setting sounds = add(Setting.bool("Sounds", true));
     private final Setting updates = add(Setting.bool("Check for updates", true));
@@ -215,6 +216,8 @@ public final class Interface extends Module {
     public static boolean shaderEffects() { return instance.effects.on(); }
     /** World visuals (lines, boxes, rings, ribbons) drawn by the mod's own shader instead of the game's basic shapes. */
     /** How bright the shader visuals are (1 is the normal look): particles, glow lines, rings, the aurora. */
+    /** Frame-blend strength for the UI motion blur (0 turns it off). */
+    public static float motionBlur() { return instance == null ? 0f : instance.motionBlur.f(); }
     public static float brightness() { return instance == null ? 1f : instance.brightness.f(); }
     /** How solid the glass theme is: 0 shows the blurred scene almost untouched, 1 is nearly opaque tinted glass. */
     public static float glassOpacity() { return instance == null ? 0.6f : instance.glassOpacity.f(); }

@@ -26,12 +26,97 @@ public final class GuiFx {
     private static boolean blurFailed;
     private static boolean uiFailed;
     private static boolean blurReady;
+    private static ShaderProgram motion;
+    private static Framebuffer motionFb;
+    private static boolean motionFailed;
 
     private GuiFx() { }
 
     public static boolean blurAvailable() {
         return blurReady;
     }
+
+    /**
+     * Frame-blend motion blur for the whole rendered frame: the previous frame is blended over the
+     * current one with the given weight and saved for the next frame. Animated windows, toasts and
+     * sliding panels leave a short trail instead of teleporting between positions.
+     */
+    public static void motionBlur(MinecraftClient mc, float strength) {
+        if (motionFailed || strength <= 0.005f) {
+            return;
+        }
+        strength = Math.min(0.85f, strength);
+        try {
+            if (motion == null) {
+                motion = com.example.neurocanvas.fx.Shaders.get("neuro_motion");
+                if (motion == null) {
+                    motionFailed = true;
+                    return;
+                }
+            }
+            Framebuffer main = mc.getFramebuffer();
+            int w = main.textureWidth;
+            int h = main.textureHeight;
+            if (w < 2 || h < 2) {
+                return;
+            }
+            if (motionFb == null || motionFb.textureWidth != w || motionFb.textureHeight != h) {
+                if (motionFb != null) {
+                    motionFb.delete();
+                }
+                motionFb = new SimpleFramebuffer(w, h, false, MinecraftClient.IS_SYSTEM_MAC);
+                motionFb.setTexFilter(9729);
+                RenderSystem.disableDepthTest();
+                RenderSystem.disableBlend();
+                copyFrame(motion, main.getColorAttachment(), motionFb);
+                main.beginWrite(true);
+                RenderSystem.enableDepthTest();
+                RenderSystem.enableBlend();
+                RenderSystem.defaultBlendFunc();
+                com.example.neurocanvas.fx.Shaders.finish();
+                return;
+            }
+            RenderSystem.disableDepthTest();
+            main.beginWrite(true);
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            drawFrame(motion, motionFb.getColorAttachment(), strength);
+            RenderSystem.disableBlend();
+            copyFrame(motion, main.getColorAttachment(), motionFb);
+            main.beginWrite(true);
+            RenderSystem.enableDepthTest();
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            com.example.neurocanvas.fx.Shaders.finish();
+        } catch (Throwable e) {
+            motionFailed = true;
+            try {
+                MinecraftClient.getInstance().getFramebuffer().beginWrite(true);
+                RenderSystem.enableBlend();
+                RenderSystem.enableDepthTest();
+            } catch (Throwable ignored) {
+                // Best effort restore.
+            }
+        }
+    }
+
+    private static void copyFrame(ShaderProgram program, int textureId, Framebuffer target) {
+        target.setClearColor(0f, 0f, 0f, 1f);
+        target.clear(false);
+        target.beginWrite(true);
+        drawFrame(program, textureId, 1f);
+    }
+
+    private static void drawFrame(ShaderProgram program, int textureId, float alpha) {
+        GlUniform a = program.getUniform("Alpha");
+        if (a != null) {
+            a.set(alpha);
+        }
+        RenderSystem.setShaderTexture(0, textureId);
+        RenderSystem.setShader(() -> program);
+        fullscreenQuad();
+    }
+
 
     private static void fullscreenQuad() {
         Tessellator tess = Tessellator.getInstance();

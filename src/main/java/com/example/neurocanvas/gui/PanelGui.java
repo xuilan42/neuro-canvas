@@ -63,6 +63,8 @@ public final class PanelGui extends Screen {
     private boolean swallowChar;
 
     private final TextBox presetBox = new TextBox("Название пресета", 24, false);
+    private float open;
+    private long lastNano = System.nanoTime();
     private String selectedPreset = "";
     private String configStatus = "";
     private final List<String> presets = new ArrayList<>();
@@ -214,15 +216,25 @@ public final class PanelGui extends Screen {
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
+        long now = System.nanoTime();
+        float dt = Math.min(0.1f, (now - lastNano) / 1e9f);
+        lastNano = now;
+        open = Math.min(1f, open + dt * 7f);
+        float ease = 1f - (1f - open) * (1f - open) * (1f - open);
+        int slide = Math.round((1f - ease) * 22f);
         // Full-screen backdrop: gives a calm dark canvas and repaints the whole area each frame.
         ctx.fill(0, 0, width, height, 0x4010141A);
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(slide, 0, 0);
         int acc = Interface.theme().accent();
-        renderTopBar(ctx, mouseX, mouseY, acc);
+        renderTopBar(ctx, mouseX - slide, mouseY, acc);
 
         if (activeTab == 4) {
-            renderConfigs(ctx, mouseX, mouseY);
+            renderConfigs(ctx, mouseX - slide, mouseY);
+            ctx.getMatrices().pop();
             return;
         }
+        mouseX -= slide;
 
         for (Category category : visibleCategories()) {
             int[] pos = POSITIONS.get(category);
@@ -316,6 +328,7 @@ public final class PanelGui extends Screen {
                 y += 2;
             }
         }
+        ctx.getMatrices().pop();
     }
 
     // ---- configs tab -----------------------------------------------------------------------------
