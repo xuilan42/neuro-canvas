@@ -131,6 +131,17 @@ public final class PanelGui extends Screen {
         };
     }
 
+    private void clampPanel(Category category) {
+        int[] pos = POSITIONS.get(category);
+        if (pos == null) {
+            return;
+        }
+        int ph = panelHeight(category);
+        pos[0] = Math.max(0, Math.min(Math.max(0, width - W), pos[0]));
+        int maxY = Math.max(22, height - ph);
+        pos[1] = Math.max(22, Math.min(maxY, pos[1]));
+    }
+
     private int panelHeight(Category category) {
         int h = HEAD + 3;
         for (Module m : modulesIn(category)) {
@@ -177,6 +188,7 @@ public final class PanelGui extends Screen {
             if (pos == null) {
                 continue;
             }
+            clampPanel(category);
             int px = pos[0];
             int py = pos[1];
             int color = categoryColor(category);
@@ -269,7 +281,7 @@ public final class PanelGui extends Screen {
     }
 
     private int topBarStart() {
-        int total = font.width("Модули") + 14 + 2 + 48;
+        int total = font.width("Модули") + 14;
         return Math.max(8, (width - total) / 2);
     }
 
@@ -277,18 +289,7 @@ public final class PanelGui extends Screen {
         int x = topBarStart();
         int tabW = f.width("Модули") + 14;
         g.fill(x, 3, x + tabW, 17, 0x55000000 | (0xFF4DD2FF & 0xFFFFFF));
-        Ui.textCentered(g, f, "Модули", x + tabW / 2, 6, 0xFF4DD2FF);
-        renderTopButton(g, mouseX, mouseY, x + tabW + 2, 4, 48, "Окно");
-    }
-
-    private void renderTopButton(GuiGraphicsExtractor g, int mouseX, int mouseY, int x, int y, int w, String label) {
-        boolean hover = Ui.inside(mouseX, mouseY, x, y, w, 14);
-        g.fill(x, y, x + w, y + 14, hover ? 0xCC252A35 : 0xCC151820);
-        g.fill(x, y, x + w, y + 1, BORDER);
-        g.fill(x, y + 13, x + w, y + 14, BORDER);
-        g.fill(x, y, x + 1, y + 14, BORDER);
-        g.fill(x + w - 1, y, x + w, y + 14, BORDER);
-        Ui.textCentered(g, font, label, x + w / 2, y + 3, hover ? TEXT : DIM);
+        Ui.textCentered(g, f, "Модули", x + tabW / 2, 6, 0xFFFFFFFF);
     }
 
     @Override
@@ -296,16 +297,12 @@ public final class PanelGui extends Screen {
         double mx = event.x();
         double my = event.y();
         int button = event.button();
-        int tabW = font.width("Модули") + 14;
-        if (Ui.inside(mx, my, topBarStart() + tabW + 2, 4, 48, 14)) {
-            minecraft.setScreenAndShow(new ClickGui(parent));
-            return true;
-        }
         for (Category category : categories()) {
             int[] pos = POSITIONS.get(category);
             if (pos == null) {
                 continue;
             }
+            clampPanel(category);
             int px = pos[0];
             int py = pos[1];
             int ph = panelHeight(category);
@@ -399,8 +396,10 @@ public final class PanelGui extends Screen {
         if (draggingPanel != null) {
             int[] pos = POSITIONS.get(draggingPanel);
             if (pos != null) {
-                pos[0] = (int) Math.max(0, Math.min(width - W, event.x() - dragOffsetX));
-                pos[1] = (int) Math.max(0, Math.min(height - HEAD, event.y() - dragOffsetY));
+                int ph = panelHeight(draggingPanel);
+                int maxY = Math.max(22, height - ph);
+                pos[0] = (int) Math.max(0, Math.min(Math.max(0, width - W), event.x() - dragOffsetX));
+                pos[1] = (int) Math.max(22, Math.min(maxY, event.y() - dragOffsetY));
             }
             return true;
         }

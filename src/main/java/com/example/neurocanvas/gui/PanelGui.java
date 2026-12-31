@@ -192,6 +192,18 @@ public final class PanelGui extends Screen {
         return h + 2;
     }
 
+    /** Keeps a panel fully inside the screen when it fits; tall panels stay at the top edge. */
+    private void clampPanel(Category category) {
+        int[] pos = POSITIONS.get(category);
+        if (pos == null) {
+            return;
+        }
+        int ph = panelHeight(category);
+        pos[0] = Math.max(0, Math.min(Math.max(0, width - W), pos[0]));
+        int maxY = Math.max(22, height - ph);
+        pos[1] = Math.max(22, Math.min(maxY, pos[1]));
+    }
+
     private String clip(String text, int maxWidth) {
         if (Ui.width(textRenderer, text) <= maxWidth) {
             return text;
@@ -241,6 +253,7 @@ public final class PanelGui extends Screen {
             if (pos == null) {
                 continue;
             }
+            clampPanel(category);
             int px = pos[0];
             int py = pos[1];
             int color = categoryColor(category);
@@ -465,11 +478,11 @@ public final class PanelGui extends Screen {
     // ---- top bar ---------------------------------------------------------------------------------
 
     private int topBarWidth() {
-        int total = 48;
+        int total = 0;
         for (String tab : TOP_TABS) {
             total += Ui.width(textRenderer, tab) + 14 + 2;
         }
-        return total;
+        return Math.max(0, total - 2);
     }
 
     private int topBarStart() {
@@ -488,10 +501,9 @@ public final class PanelGui extends Screen {
             } else if (hover) {
                 ctx.fill(x, 3, x + w, 17, 0x44FFFFFF);
             }
-            Ui.textCentered(ctx, textRenderer, tab, x + w / 2, 6, active ? acc : (hover ? 0xFFFFFFFF : DIM));
+            Ui.textCentered(ctx, textRenderer, tab, x + w / 2, 6, active ? 0xFFFFFFFF : (hover ? 0xFFFFFFFF : DIM));
             x += w + 2;
         }
-        renderTopButton(ctx, mouseX, mouseY, x, 4, 48, "Окно");
     }
 
     private boolean clickTopBar(double mx, double my) {
@@ -511,21 +523,7 @@ public final class PanelGui extends Screen {
             }
             x += w + 2;
         }
-        if (inside(mx, my, x, 4, 48, 14)) {
-            client.setScreen(new ClickGui(parent));
-            return true;
-        }
         return false;
-    }
-
-    private void renderTopButton(DrawContext ctx, int mouseX, int mouseY, int x, int y, int w, String label) {
-        boolean hover = inside(mouseX, mouseY, x, y, w, 14);
-        ctx.fill(x, y, x + w, y + 14, hover ? 0xCC2E3442 : 0xCC151820);
-        ctx.fill(x, y, x + w, y + 1, hover ? 0x99FFFFFF : BORDER);
-        ctx.fill(x, y + 13, x + w, y + 14, hover ? 0x99FFFFFF : BORDER);
-        ctx.fill(x, y, x + 1, y + 14, hover ? 0x99FFFFFF : BORDER);
-        ctx.fill(x + w - 1, y, x + w, y + 14, hover ? 0x99FFFFFF : BORDER);
-        Ui.textCentered(ctx, textRenderer, label, x + w / 2, y + 3, hover ? 0xFFFFFFFF : DIM);
     }
 
     private static boolean inside(double mx, double my, int x, int y, int w, int h) {
@@ -548,6 +546,7 @@ public final class PanelGui extends Screen {
             if (pos == null) {
                 continue;
             }
+            clampPanel(category);
             int px = pos[0];
             int py = pos[1];
             int ph = panelHeight(category);
@@ -681,8 +680,10 @@ public final class PanelGui extends Screen {
         if (draggingPanel != null) {
             int[] pos = POSITIONS.get(draggingPanel);
             if (pos != null) {
-                pos[0] = (int) Math.max(0, Math.min(width - W, mx - dragOffsetX));
-                pos[1] = (int) Math.max(22, Math.min(height - HEAD, my - dragOffsetY));
+                int ph = panelHeight(draggingPanel);
+                int maxY = Math.max(22, height - ph);
+                pos[0] = (int) Math.max(0, Math.min(Math.max(0, width - W), mx - dragOffsetX));
+                pos[1] = (int) Math.max(22, Math.min(maxY, my - dragOffsetY));
             }
             return true;
         }
