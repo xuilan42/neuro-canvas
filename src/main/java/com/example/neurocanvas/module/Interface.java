@@ -39,6 +39,7 @@ public final class Interface extends Module {
     private final Setting font = add(Setting.choice("Font", FONTS.length - 1, FONTS));
     private final Setting menuView = add(Setting.choice("Вид меню", 0, "Столбики", "Окно"));
     private final Setting animations = add(Setting.bool("Animations", true));
+    private final Setting moduleNotifications = add(Setting.bool("Уведомления модулей", true));
     private final Setting openAnimation = add(Setting.choice("Open animation", 0, "Slide", "Zoom", "Pop"));
     private final Setting background = add(Setting.choice("Background", 0, "Dim", "Gradient", "Glow"));
     private final Setting effects = add(Setting.bool("Shader effects", true));
@@ -213,6 +214,7 @@ public final class Interface extends Module {
 
     public static int listSort() { return instance == null ? 0 : instance.listSort.index(); }
     public static boolean animations() { return instance.animations.on(); }
+    public static boolean moduleNotifications() { return instance != null && instance.moduleNotifications.on(); }
     public static boolean shaderEffects() { return instance.effects.on(); }
     /** World visuals (lines, boxes, rings, ribbons) drawn by the mod's own shader instead of the game's basic shapes. */
     /** How bright the shader visuals are (1 is the normal look): particles, glow lines, rings, the aurora. */

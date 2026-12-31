@@ -11,7 +11,7 @@ import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.render.Tessellator;
 import net.minecraft.client.render.VertexFormat;
 import net.minecraft.client.render.VertexFormats;
-import net.minecraft.client.util.InputUtil;
+import com.example.neurocanvas.client.ModuleKeys;
 import net.minecraft.text.Text;
 import org.joml.Matrix4f;
 
@@ -49,7 +49,7 @@ public final class PingWheelScreen extends Screen {
     @Override
     public void tick() {
         long window = client.getWindow().getHandle();
-        if (page == 0 && !InputUtil.isKeyPressed(window, keyCode)) {
+        if (page == 0 && !ModuleKeys.down(window, keyCode)) {
             choose();
         }
     }

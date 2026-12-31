@@ -5,6 +5,7 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.lit
 
 import com.example.neurocanvas.ai.AiConfig;
 import com.example.neurocanvas.gui.ClickGui;
+import com.example.neurocanvas.gui.ModuleToasts;
 import com.example.neurocanvas.module.HitBubbles;
 import com.example.neurocanvas.module.HitColor;
 import com.example.neurocanvas.module.HitParticles;
@@ -79,7 +80,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.util.InputUtil;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.math.Vec3d;
@@ -190,7 +190,7 @@ public class NeuroCanvasClient implements ClientModInitializer {
         modules.register(new com.example.neurocanvas.module.AccountModule());
         modules.register(new com.example.neurocanvas.module.cheat.AntiBot());
         modules.register(new com.example.neurocanvas.module.cheat.Pace());
-        modules.register(new com.example.neurocanvas.module.cheat.NeuroAura());
+        modules.register(new com.example.neurocanvas.module.cheat.NeuroAura(dir.resolve("neuroaura-profiles.json")));
         modules.register(new com.example.neurocanvas.module.cheat.Criticals());
         modules.register(new com.example.neurocanvas.module.cheat.Velocity());
         modules.register(new com.example.neurocanvas.module.cheat.AntiKnockback());
@@ -236,9 +236,14 @@ public class NeuroCanvasClient implements ClientModInitializer {
             LOGGER.error("Cannot load config", e);
         }
 
+        ModuleToasts.reset(modules.all());
         openGui = KeyBindingHelper.registerKeyBinding(
                 new KeyBinding("key.neurocanvas.gui", GLFW.GLFW_KEY_RIGHT_SHIFT, "key.categories.misc"));
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
+            net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.afterRender(screen).register((s, ctx, mx, my, td) -> {
+                ModuleToasts.observe(modules.all());
+                ModuleToasts.render(ctx, mc);
+            });
             if (screen instanceof net.minecraft.client.gui.screen.ChatScreen) {
                 modules.get(com.example.neurocanvas.module.ViewModel.class).hookChat(screen);
                 return;
@@ -268,7 +273,7 @@ public class NeuroCanvasClient implements ClientModInitializer {
                 openMenu(null);
             }
             PingWheel pings = modules.get(PingWheel.class);
-            boolean pingDown = pings.key >= 0 && mc.getWindow() != null && InputUtil.isKeyPressed(mc.getWindow().getHandle(), pings.key);
+            boolean pingDown = pings.key >= 0 && mc.getWindow() != null && ModuleKeys.down(mc.getWindow().getHandle(), pings.key);
             if (pingDown && !pingKeyDown && pings.enabled && mc.player != null && mc.currentScreen == null) {
                 mc.setScreen(new com.example.neurocanvas.gui.PingWheelScreen(pings, PingWheel.capture(mc), pings.key));
             }
@@ -281,6 +286,7 @@ public class NeuroCanvasClient implements ClientModInitializer {
                     }
                 }
             }
+            ModuleToasts.observe(modules.all());
         });
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
             if (world.isClient) {
@@ -507,6 +513,10 @@ public class NeuroCanvasClient implements ClientModInitializer {
                     ctx.getMatrices().pop();
                 }
             }
+            if (mc.currentScreen == null) {
+                ModuleToasts.observe(modules.all());
+                ModuleToasts.render(ctx, mc);
+            }
         });
     }
 
@@ -530,18 +540,20 @@ public class NeuroCanvasClient implements ClientModInitializer {
     }
 
     private void pollKeybinds(MinecraftClient mc) {
-        if (mc.currentScreen != null || mc.getWindow() == null) {
+        if (mc.getWindow() == null) {
             return;
         }
         long window = mc.getWindow().getHandle();
+        boolean inGame = mc.currentScreen == null && mc.player != null;
         for (Module m : modules.all()) {
-            if (m.key < 0 || m.customKey) {
+            if (m.key < 0 || m.customKey || m.alwaysOn) {
+                m.keyDown = false;
                 continue;
             }
-            boolean down = InputUtil.isKeyPressed(window, m.key);
+            boolean down = ModuleKeys.down(window, m.key);
             if (m.hold) {
-                m.enabled = down;
-            } else if (down && !m.keyDown) {
+                m.enabled = inGame && down;
+            } else if (inGame && down && !m.keyDown) {
                 m.enabled = !m.enabled;
             }
             m.keyDown = down;

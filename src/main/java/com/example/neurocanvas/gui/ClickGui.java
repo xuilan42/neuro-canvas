@@ -1,6 +1,7 @@
 package com.example.neurocanvas.gui;
 
 import com.example.neurocanvas.client.NeuroCanvasClient;
+import com.example.neurocanvas.client.ModuleKeys;
 import com.example.neurocanvas.client.Updater;
 import com.example.neurocanvas.module.Category;
 import com.example.neurocanvas.module.Interface;
@@ -211,7 +212,7 @@ public final class ClickGui extends Screen {
     }
 
     private static String keyName(int key) {
-        return key < 0 ? "Нет" : InputUtil.fromKeyCode(key, 0).getLocalizedText().getString();
+        return ModuleKeys.name(key);
     }
 
     private static String subtitle(Category c) {
@@ -1979,6 +1980,12 @@ public final class ClickGui extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (bindingFor != null) {
+            bindingFor.key = ModuleKeys.mouse(button);
+            bindingFor.keyDown = true;
+            bindingFor = null;
+            return true;
+        }
         if (Updater.latest() != null && inside(mx, my, (width - bannerW()) / 2, wy() + H + 10, bannerW(), 20)) {
             net.minecraft.util.Util.getOperatingSystem().open(java.net.URI.create(Updater.url()));
             return true;
@@ -2292,6 +2299,7 @@ public final class ClickGui extends Screen {
                 bindingFor = null;
             } else {
                 bindingFor.key = keyCode == 259 || keyCode == 261 ? -1 : keyCode;
+                bindingFor.keyDown = true;
                 bindingFor = null;
             }
             swallowChar = true;

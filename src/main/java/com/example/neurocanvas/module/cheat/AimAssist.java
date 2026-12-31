@@ -22,7 +22,32 @@ public final class AimAssist extends Module {
     private final Setting ignoreInvisible = add(Setting.bool("Игнорировать невидимых", false));
     private final Setting activation = add(Setting.choice("Активация", 0, "При атаке", "Всегда"));
 
+    private final Setting turnCamera = add(Setting.bool("Поворачивать камеру", false));
     private long acquiredAtMs;
+    private ClientPlayerEntity posePlayer;
+    private boolean posing;
+    private float poseYaw, posePitch, prevPoseYaw, prevPosePitch;
+
+    public boolean hasRenderRotation(ClientPlayerEntity player) {
+        return enabled && !turnCamera.on() && posing && posePlayer == player;
+    }
+
+    public float renderYaw(float delta) {
+        return MathHelper.lerpAngleDegrees(delta, prevPoseYaw, poseYaw);
+    }
+
+    public float renderPitch(float delta) {
+        return MathHelper.lerp(delta, prevPosePitch, posePitch);
+    }
+
+    @Override
+    public void tickAlways(MinecraftClient mc) {
+        if (!enabled || mc.player != posePlayer || mc.currentScreen != null) {
+            posing = false;
+            acquiredAtMs = 0;
+            posePlayer = mc.player;
+        }
+    }
 
     public AimAssist() {
         super("AimAssist", Category.COMBAT, "Плавно доводит прицел к ближайшей цели в конусе", false);
@@ -33,14 +58,20 @@ public final class AimAssist extends Module {
     public void tick(MinecraftClient mc) {
         ClientPlayerEntity p = mc.player;
         if (p == null || mc.world == null || p.isSpectator() || !p.isAlive() || mc.currentScreen != null) {
+            posing = false;
+            acquiredAtMs = 0;
             return;
         }
         if ("При атаке".equals(activation.option()) && !mc.options.attackKey.isPressed()) {
+            posing = false;
+            acquiredAtMs = 0;
             return;
         }
         double maxRange = Math.max(range.value, Reach.reachRange());
         Entity target = CheatUtil.findBest(mc, p, maxRange, players.on(), mobs.on(), ignoreInvisible.on(), "По взгляду", fov.value);
         if (target == null) {
+            posing = false;
+            acquiredAtMs = 0;
             return;
         }
         long now = System.currentTimeMillis();
@@ -52,8 +83,13 @@ public final class AimAssist extends Module {
         }
         Vec3d eye = p.getEyePos();
         Vec3d point = CheatUtil.aimPoint(target);
-        float dYaw = MathHelper.wrapDegrees(CheatUtil.yawTo(eye, point) - p.getYaw());
-        float dPitch = CheatUtil.pitchTo(eye, point) - p.getPitch();
+        boolean camera = turnCamera.on();
+        if (!posing || camera) {
+            poseYaw = p.getYaw();
+            posePitch = p.getPitch();
+        }
+        float dYaw = MathHelper.wrapDegrees(CheatUtil.yawTo(eye, point) - poseYaw);
+        float dPitch = CheatUtil.pitchTo(eye, point) - posePitch;
         float alpha = (float) (1.0 - smoothness.value / 100.0);
         float maxStep = speed.f();
         float yawStep = MathHelper.clamp(dYaw * alpha, -maxStep, maxStep);
@@ -64,7 +100,14 @@ public final class AimAssist extends Module {
         if (Math.abs(dPitch) > 0.01f) {
             pitchStep += (float) (ThreadLocalRandom.current().nextGaussian() * jitter.value * 0.6);
         }
-        p.setYaw(p.getYaw() + yawStep);
-        p.setPitch(MathHelper.clamp(p.getPitch() + pitchStep, -89f, 89f));
+        prevPoseYaw = poseYaw;
+        prevPosePitch = posePitch;
+        poseYaw += yawStep;
+        posePitch = MathHelper.clamp(posePitch + pitchStep, -89f, 89f);
+        posing = !camera;
+        if (camera) {
+            p.setYaw(poseYaw);
+            p.setPitch(posePitch);
+        }
     }
 }

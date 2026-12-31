@@ -1,7 +1,6 @@
 package com.example.neurocanvas.mixin;
 
 import com.example.neurocanvas.module.cheat.Criticals;
-import com.example.neurocanvas.module.cheat.NeuroAura;
 import com.example.neurocanvas.module.cheat.Pace;
 import com.example.neurocanvas.module.cheat.Reach;
 import net.minecraft.client.MinecraftClient;
@@ -15,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Attack hooks: Pace rate limit, Criticals prep, NeuroAura samples and Reach. */
+/** Attack hooks: Pace rate limit, Criticals prep and Reach. */
 @Mixin(ClientPlayerInteractionManager.class)
 public abstract class CheatInteractionMixin {
     @Inject(method = "attackEntity(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/entity/Entity;)V",
@@ -27,14 +26,6 @@ public abstract class CheatInteractionMixin {
         }
         if (player instanceof ClientPlayerEntity local) {
             Criticals.beforeAttack(MinecraftClient.getInstance(), local);
-        }
-    }
-
-    @Inject(method = "attackEntity(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/entity/Entity;)V",
-            at = @At("TAIL"), require = 0)
-    private void cheat$postAttack(PlayerEntity player, Entity target, CallbackInfo ci) {
-        if (player instanceof ClientPlayerEntity) {
-            NeuroAura.recordAttack();
         }
     }
 

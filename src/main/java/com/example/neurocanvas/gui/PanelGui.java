@@ -1,6 +1,7 @@
 package com.example.neurocanvas.gui;
 
 import com.example.neurocanvas.client.NeuroCanvasClient;
+import com.example.neurocanvas.client.ModuleKeys;
 import com.example.neurocanvas.module.Category;
 import com.example.neurocanvas.module.Interface;
 import com.example.neurocanvas.module.Module;
@@ -78,7 +79,7 @@ public final class PanelGui extends Screen {
     private Setting draggingSetting;
     private int dragX0;
     private int dragW;
-    private boolean swallowChar;
+    private Module bindingFor;
 
     private final TextBox presetBox = new TextBox("Название пресета", 24, false);
     private float open;
@@ -305,8 +306,16 @@ public final class PanelGui extends Screen {
         return value;
     }
 
+    private int bindRows(Module m) {
+        return m.alwaysOn ? 0 : m.customKey ? 1 : 2;
+    }
+
+    private boolean expandable(Module m) {
+        return !m.settings.isEmpty() || bindRows(m) > 0;
+    }
+
     private int settingsHeight(Module m) {
-        int h = 2;
+        int h = 2 + bindRows(m) * SET_H;
         for (Setting s : m.settings) {
             h += s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
         }
@@ -376,7 +385,7 @@ public final class PanelGui extends Screen {
     }
 
     private String keyName(int key) {
-        return key < 0 ? "" : InputUtil.fromKeyCode(key, 0).getLocalizedText().getString();
+        return ModuleKeys.name(key);
     }
 
     private void glass(DrawContext ctx, int x, int y, int w, int h, int color, float focus) {
@@ -495,7 +504,7 @@ public final class PanelGui extends Screen {
                         textW -= keyW + 4;
                     }
                     Ui.textMid(ctx, textRenderer, clip(m.name, Math.max(10, textW)), px + 18, y, ROW, Ui.mix(TEXT, color, on));
-                    if (!m.settings.isEmpty()) {
+                    if (expandable(m)) {
                         int cx = px + W - 10;
                         int cy = y + ROW / 2;
                         ctx.fill(cx - 2, cy, cx + 3, cy + 1, DIM);
@@ -515,6 +524,11 @@ public final class PanelGui extends Screen {
                     int sx = px + 15;
                     int sw = W - 25;
                     int sy = y;
+                    for (int row = 0; row < bindRows(m); row++, sy += SET_H) {
+                        if (sy + SET_H > viewTop && sy < Math.min(viewBottom, end)) {
+                            renderBind(ctx, m, row, sx, sy, sw, color);
+                        }
+                    }
                     for (Setting s : m.settings) {
                         int sh = s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
                         if (sy + sh > viewTop && sy < Math.min(viewBottom, end)) {
@@ -540,6 +554,25 @@ public final class PanelGui extends Screen {
 
     private static boolean myIn(int mouseY, int y, int h, int end) {
         return mouseY >= y && mouseY < Math.min(y + h, end);
+    }
+
+    private void renderBind(DrawContext ctx, Module m, int row, int x, int y, int w, int accent) {
+        boolean listening = row == 0 && bindingFor == m;
+        String label = row == 0 ? "Клавиша" : "Режим";
+        String value = row == 0 ? (listening ? "Ввод..." : keyName(m.key)) : (m.hold ? "Удержание" : "Перекл.");
+        int vw = Math.min(w - 26, Ui.width(textRenderer, value) + 10);
+        Ui.textMid(ctx, textRenderer, clip(label, Math.max(10, w - vw - 4)), x, y, SET_H, DIM);
+        Ui.roundRect(ctx, x + w - vw, y + 1, vw, SET_H - 2, 4, Ui.alpha(accent, listening ? 0.35f : 0.14f));
+        Ui.textCentered(ctx, textRenderer, clip(value, vw - 4), x + w - vw / 2, y + (SET_H - 8) / 2, listening ? accent : TEXT);
+    }
+
+    private void finishBind(int code) {
+        if (bindingFor != null) {
+            bindingFor.key = code;
+            bindingFor.keyDown = code >= 0 && ModuleKeys.down(client.getWindow().getHandle(), code);
+            bindingFor = null;
+            saveConfig();
+        }
     }
 
     private void renderSetting(DrawContext ctx, Setting s, int sx, int y, int sw, int sh, int acc, boolean hover) {
@@ -771,6 +804,10 @@ public final class PanelGui extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (bindingFor != null) {
+            finishBind(ModuleKeys.mouse(button));
+            return true;
+        }
         if (my < PANEL_TOP && clickTopBar(mx, my)) {
             return true;
         }
@@ -814,13 +851,13 @@ public final class PanelGui extends Screen {
             for (Module m : modulesIn(category)) {
                 if (inside(mx, my, px, y, W, ROW)) {
                     if (button == 1 || mx >= px + W - 14) {
-                        if (!m.settings.isEmpty()) {
+                        if (expandable(m)) {
                             expansion.putIfAbsent(m.name, EXPANDED.contains(m.name) ? 1f : 0f);
                             if (!EXPANDED.remove(m.name)) {
                                 EXPANDED.add(m.name);
                             }
                         }
-                    } else if (button == 0) {
+                    } else if (button == 0 && !m.alwaysOn) {
                         m.enabled = !m.enabled;
                         saveConfig();
                     }
@@ -833,6 +870,17 @@ public final class PanelGui extends Screen {
                     if (EXPANDED.contains(m.name)) {
                         int sx = px + 15;
                         int sw = W - 25;
+                        for (int row = 0; row < bindRows(m); row++, y += SET_H) {
+                            if (my >= y && my < y + SET_H) {
+                                if (row == 0) {
+                                    bindingFor = m;
+                                } else {
+                                    m.hold = !m.hold;
+                                    saveConfig();
+                                }
+                                return true;
+                            }
+                        }
                         for (Setting s : m.settings) {
                             int sh = s.kind == Setting.Kind.NUMBER ? NUM_H : SET_H;
                             if (inside(mx, my, px + 4, y, W - 8, sh)) {
@@ -986,8 +1034,14 @@ public final class PanelGui extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (swallowChar) {
-            swallowChar = false;
+        if (bindingFor != null) {
+            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+                bindingFor = null;
+            } else if (keyCode == GLFW.GLFW_KEY_BACKSPACE || keyCode == GLFW.GLFW_KEY_DELETE) {
+                finishBind(-1);
+            } else if (keyCode >= GLFW.GLFW_KEY_SPACE && keyCode <= GLFW.GLFW_KEY_LAST) {
+                finishBind(keyCode);
+            }
             return true;
         }
         if (activeTab == 4 && presetBox.focused) {

@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.util.InputUtil;
+import com.example.neurocanvas.client.ModuleKeys;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
@@ -53,7 +53,7 @@ public final class Graffiti extends CosmeticModule {
     @Override
     protected void tickCosmetic(MinecraftClient mc) {
         sprays.removeIf(sp -> java.util.Arrays.stream(slots).noneMatch(w -> sp.image.equals(w.image)));
-        boolean down = key >= 0 && mc.currentScreen == null && InputUtil.isKeyPressed(mc.getWindow().getHandle(), key);
+        boolean down = key >= 0 && mc.currentScreen == null && ModuleKeys.down(mc.getWindow().getHandle(), key);
         if (down && !keyWasDown) {
             spray(mc, active);
         }

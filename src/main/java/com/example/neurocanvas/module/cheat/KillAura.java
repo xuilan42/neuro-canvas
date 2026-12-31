@@ -7,7 +7,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.network.packet.c2s.play.PlayerMoveC2SPacket;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -24,7 +23,7 @@ public final class KillAura extends Module {
     private final Setting onlyVisible = add(Setting.bool("Только видимые", false));
     private final Setting swing = add(Setting.bool("Взмах", true));
     private final Setting waitCooldown = add(Setting.bool("Ждать кулдаун", true));
-    private final Setting rotation = add(Setting.choice("Ротация", 0, "Тихая", "Выкл"));
+    private final Setting rotation = add(Setting.choice("Ротация", 0, "Только модель", "Выкл"));
     private final Setting rotSpeed = add(Setting.number("Скорость поворота", 5, 90, 25));
     private final Setting rotSpeedSpread = add(Setting.number("Разброс скорости", 0, 100, 25));
     private final Setting smoothness = add(Setting.number("Плавность", 0, 95, 75));
@@ -44,12 +43,41 @@ public final class KillAura extends Module {
     private long nextAttackMs;
     private float silentYaw;
     private float silentPitch;
+    private float previousSilentYaw;
+    private float previousSilentPitch;
+    private ClientPlayerEntity rotationPlayer;
     private boolean silentInit;
     private boolean engaged;
 
     public KillAura() {
         super("KillAura", Category.COMBAT, "Автоматически атакует лучшую цель в радиусе с человеческой ротацией и CPS", false);
         aiControllable = false;
+    }
+
+    @Override
+    public void tickAlways(MinecraftClient mc) {
+        if (!enabled || mc.player != rotationPlayer || mc.world == null) {
+            clearTarget();
+            rotationPlayer = mc.player;
+        }
+        if (!enabled) {
+            nextAttackMs = 0;
+            lastSwitchMs = 0;
+        }
+    }
+
+    /** Local model pose only; never writes the player's camera or position. */
+    public boolean hasRenderRotation(ClientPlayerEntity player) {
+        return enabled && silentInit && engaged && currentTarget != null && rotationPlayer == player
+                && player.isAlive() && !player.hasVehicle() && rotation.index() == 0;
+    }
+
+    public float renderYaw(float tickDelta) {
+        return MathHelper.lerpAngleDegrees(tickDelta, previousSilentYaw, silentYaw);
+    }
+
+    public float renderPitch(float tickDelta) {
+        return MathHelper.lerp(tickDelta, previousSilentPitch, silentPitch);
     }
 
     @Override
@@ -100,8 +128,7 @@ public final class KillAura extends Module {
         float targetYaw = CheatUtil.yawTo(eye, point);
         float targetPitch = CheatUtil.pitchTo(eye, point);
         String rot = rotation.option();
-        boolean silent = "Тихая".equals(rot);
-        boolean sentRotation = false;
+        boolean silent = rotation.index() == 0;
         double angle = CheatUtil.angle(p.getYaw(), p.getPitch(), targetYaw, targetPitch);
         if (fov.value > 0.0 && !engaged && angle > fov.value) {
             return;
@@ -109,6 +136,8 @@ public final class KillAura extends Module {
         if (silent && !silentInit) {
             silentYaw = p.getYaw();
             silentPitch = p.getPitch();
+            previousSilentYaw = silentYaw;
+            previousSilentPitch = silentPitch;
             silentInit = true;
         }
         float baseYaw = silent ? silentYaw : p.getYaw();
@@ -133,15 +162,12 @@ public final class KillAura extends Module {
             }
         }
         if (silent) {
+            previousSilentYaw = silentYaw;
+            previousSilentPitch = silentPitch;
             float nextYaw = baseYaw + stepYaw;
             float nextPitch = MathHelper.clamp(basePitch + stepPitch, -89f, 89f);
-            boolean moved = Math.abs(nextYaw - silentYaw) > 0.001f || Math.abs(nextPitch - silentPitch) > 0.001f;
             silentYaw = nextYaw;
             silentPitch = nextPitch;
-            if (moved) {
-                p.networkHandler.sendPacket(new PlayerMoveC2SPacket.LookAndOnGround(silentYaw, silentPitch, p.isOnGround()));
-                sentRotation = true;
-            }
         }
 
         if (now < nextAttackMs || now - targetSince < (long) reaction.value) {
@@ -154,14 +180,11 @@ public final class KillAura extends Module {
             nextAttackMs = now + 80L;
             return;
         }
-        if (silent && !sentRotation) {
-            p.networkHandler.sendPacket(new PlayerMoveC2SPacket.LookAndOnGround(silentYaw, silentPitch, p.isOnGround()));
-        }
-        Criticals.beforeAttack(mc, p);
-        if (swing.on()) {
+        mc.interactionManager.attackEntity(p, currentTarget);
+        // Let the current visual swing finish instead of restarting it halfway through.
+        if (swing.on() && !p.handSwinging) {
             p.swingHand(Hand.MAIN_HAND);
         }
-        mc.interactionManager.attackEntity(p, currentTarget);
         nextAttackMs = now + nextIntervalMs();
     }
 

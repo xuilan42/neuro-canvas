@@ -42,6 +42,11 @@ public abstract class MinecraftClientMixin {
         }
     }
 
+    @Inject(method = "doAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerInteractionManager;attackEntity(Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/entity/Entity;)V"), require = 1)
+    private void neurocanvas$manualAttack(CallbackInfoReturnable<Boolean> cir) {
+        com.example.neurocanvas.module.cheat.NeuroAura.recordManualAttack(MinecraftClient.getInstance());
+    }
+
     @Inject(method = "doItemUse", at = @At("HEAD"), cancellable = true, require = 0)
     private void neurocanvas$noUse(CallbackInfo ci) {
         if (neurocanvas$flying()) {
